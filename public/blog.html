@@ -33,13 +33,17 @@
       gtag('js', new Date());
       gtag('config', 'G-4DHBTHBCLD');
     </script>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/israelstay-ui.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="alternate" type="application/rss+xml" title="IsraelStay Weekly Guides RSS" href="https://israel-hotel.com/rss.xml">
     <style>
-        .blog-header { padding: 120px 5% 60px; text-align: center; background: var(--bg-light); }
-        .blog-header h1 { font-size: 3rem; margin-bottom: 20px; }
-        .guide-grid { max-width: 1400px; margin: 0 auto; padding: 0 5% 60px; }
+        .blog-header { padding: 42px 5% 32px; text-align: center; background: var(--sand); border-bottom: 1px solid var(--hairline); }
+        .blog-header h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; color: var(--ink); margin-bottom: 10px; font-family: inherit; }
+        .blog-header p { color: var(--muted); max-width: 680px; margin: 0 auto; }
+        .weekly-sec { max-width: 1400px; margin: 34px auto 10px; padding: 0 5%; }
+        .guide-grid { max-width: 1400px; margin: 20px auto 0; padding: 0 5% 60px; }
     </style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -248,22 +252,40 @@
     </script>
 </head>
 <body>
-    <nav class="navbar" style="background: rgba(11, 25, 44, 0.98);">
-        <a href="/" class="logo"><i class="fa-solid fa-hotel"></i> IsraelStay.</a>
-        <button class="nav-toggle" aria-label="Open menu" onclick="var n=this.parentNode.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));if(!n.dataset.w){n.dataset.w=1;n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})}"><i class="fa-solid fa-bars"></i></button>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/hotels/">Hotel Guides</a>
-            <a href="/trip-match.html">Trip Match</a>
-            <a href="/neighborhood-matcher.html">Neighborhoods</a>
-            <a href="/blog.html">Travel Blog</a>
-            <a href="/he/" hreflang="he" class="lang-toggle">עב</a>
+    <header class="site-header compact">
+      <div class="header-top">
+        <a href="/" class="brand"><img class="brand-img" src="/images/logo-israelstay.webp" alt="IsraelStay" /></a>
+        <nav class="mode-tabs">
+          <a href="/" class="mode-tab">Stays</a>
+          <a href="/hotels/" class="mode-tab">Hotel Guides</a>
+          <a href="/trip-match.html" class="mode-tab">Trip Match</a>
+          <a href="/neighborhood-matcher.html" class="mode-tab">Neighborhoods</a>
+          <a href="/blog.html" class="mode-tab active">Blog</a>
+        </nav>
+        <div class="header-util">
+          <a href="/shortlist.html" class="util-pill">♥ Shortlist</a>
+          <button type="button" class="util-pill auth-primary" id="blogAuthBtn" onclick="ISAccount.openAuthModal('login')">Sign in</button>
+          <a href="/he/" hreflang="he" class="util-circle">עב</a>
         </div>
-    </nav>
-    <header class="blog-header">
-        <h1>Israel Travel Guides</h1>
-        <p>Explore all our in-depth guides, itineraries, and reviews.</p>
+      </div>
     </header>
+    <header class="blog-header">
+        <span class="weekly-badge">✦ Auto-updated weekly every Sunday · <a href="/rss.xml" style="text-decoration:underline;">RSS</a></span>
+        <h1>Israel Travel Guides &amp; Weekly Blog</h1>
+        <p>Fresh weekly Israel hotel &amp; neighborhood breakdowns plus our complete evergreen library of itineraries and regional guides.</p>
+    </header>
+    <section class="weekly-sec">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <h2 style="font-size:1.35rem;font-weight:800;color:var(--ink);">Latest Weekly Auto-Published Editions · מהדורות שבועיות אחרונות</h2>
+          <a href="/rss.xml" class="util-pill" target="_blank" rel="noopener">Subscribe via RSS</a>
+        </div>
+        <div class="weekly-grid" id="weeklyBlogGrid">
+          <p style="color:var(--muted);padding:16px 0;">Loading latest weekly editions...</p>
+        </div>
+    </section>
+    <div style="max-width:1400px;margin:34px auto 0;padding:0 5%;">
+      <h2 style="font-size:1.3rem;font-weight:800;color:var(--ink);">Evergreen Israel City &amp; Travel Guides</h2>
+    </div>
     <div class="guide-grid">
 
         <article class="guide-card">
@@ -521,6 +543,52 @@
             <p>&copy; 2026 IsraelStay. All rights reserved.</p>
         </div>
     </footer>
-<script src="https://israel-hotel.com/js/shortlist.js?v=3" defer></script>
+<script src="/js/stays-data.js?v=4"></script>
+<script src="/js/firebase-account.js?v=4"></script>
+<script src="/js/shortlist.js?v=4" defer></script>
+<script>
+(function () {
+  function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  async function loadWeekly() {
+    var grid = document.getElementById('weeklyBlogGrid');
+    if (!grid) return;
+    try {
+      var r = await fetch('/api/weekly-posts?limit=12');
+      if (!r.ok) throw new Error('status ' + r.status);
+      var d = await r.json();
+      var posts = d.posts || [];
+      if (!posts.length) { grid.innerHTML = '<p style="color:var(--muted);">Weekly editions publish every Sunday at 07:00 Israel time.</p>'; return; }
+      grid.innerHTML = posts.map(function (p) {
+        var dt = p.publishedIso ? new Date(p.publishedIso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        return '<a class="weekly-card" href="/weekly-guide.html?slug=' + encodeURIComponent(p.slug) + '">' +
+          '<img src="' + esc(p.coverImage || '/images/stays/dest-tlv.webp') + '" alt="' + esc(p.titleEn) + '" loading="lazy" />' +
+          '<div class="weekly-card-body">' +
+            '<div>' +
+              '<div style="font-size:0.74rem;font-weight:700;color:var(--blue);margin-bottom:4px;">' + esc(p.categoryEn) + ' · ' + esc(p.weekKey || '') + ' · ' + esc(dt) + '</div>' +
+              '<h3>' + esc(p.titleEn) + '</h3>' +
+              '<div dir="rtl" style="font-size:0.86rem;font-weight:700;color:var(--ink);margin-top:6px;">' + esc(p.titleHe) + '</div>' +
+              '<p style="margin-top:6px;">' + esc(p.excerptEn) + '</p>' +
+            '</div>' +
+            '<div style="font-size:0.82rem;font-weight:700;color:var(--blue);">Read Bilingual Guide (HE / EN) →</div>' +
+          '</div></a>';
+      }).join('');
+    } catch (e) {
+      grid.innerHTML = '<p style="color:var(--muted);">Weekly guides are temporarily loading. Explore our evergreen library below.</p>';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    loadWeekly();
+    if (window.ISAccount) {
+      window.ISAccount.onChange(function (st) {
+        var b = document.getElementById('blogAuthBtn');
+        if (b) {
+          b.className = st.user ? 'util-pill auth-signed' : 'util-pill auth-primary';
+          b.textContent = st.user ? ('● ' + (st.user.displayName || st.user.email).split(' ')[0]) : 'Sign in';
+        }
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>

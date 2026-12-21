@@ -1,12 +1,12 @@
 :root {
-    --primary-color: #0b192c; /* Deep Blue */
-    --secondary-color: #d4af37; /* Vibrant Gold */
-    --text-dark: #1a1a1a;
+    --primary-color: #0E1F3A; /* Deep Mediterranean Marine Navy */
+    --secondary-color: #0D63E5; /* Israeli Coastal Cobalt Blue */
+    --text-dark: #0E1F3A;
     --text-light: #ffffff;
-    --bg-light: #f8f9fa;
-    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    --font-main: 'Outfit', sans-serif;
-    --font-heading: 'Playfair Display', serif;
+    --bg-light: #F4F9FF;
+    --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --font-main: 'Noto Sans Hebrew', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Noto Sans Hebrew', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -34,7 +34,7 @@ a {
     transition: var(--transition);
 }
 
-/* Navigation */
+/* Navigation — Sunlit Blue & White */
 .navbar {
     position: fixed;
     top: 0;
@@ -42,34 +42,41 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 5%;
+    padding: 0.9rem 5%;
     z-index: 1000;
     transition: var(--transition);
-    background: rgba(11, 25, 44, 0.95);
-    backdrop-filter: blur(10px);
-    color: var(--text-light);
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(12px);
+    color: var(--primary-color) !important;
+    border-bottom: 1px solid #E2ECF7;
+    box-shadow: 0 4px 18px rgba(14, 31, 58, 0.05);
 }
 
 .logo {
-    font-size: 1.8rem;
-    font-family: var(--font-heading);
-    font-weight: 700;
+    font-size: 1.45rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--secondary-color);
+    color: var(--secondary-color) !important;
 }
+.logo img { height: 32px; width: auto; display: block; }
 
 .nav-links {
     display: flex;
-    gap: 2rem;
+    gap: 1.4rem;
     align-items: center;
 }
 
+.nav-links a {
+    color: var(--primary-color) !important;
+}
 .nav-links a:not(.btn-primary) {
     font-weight: 600;
     position: relative;
 }
+.nav-toggle { color: var(--primary-color) !important; }
 
 .nav-links a:not(.btn-primary)::after {
     content: '';
@@ -87,17 +94,17 @@ a {
 }
 
 .btn-primary {
-    background: var(--secondary-color);
-    color: var(--primary-color);
+    background: linear-gradient(135deg, #1A7BFF 0%, #0A52C7 100%);
+    color: #ffffff !important;
     padding: 0.75rem 1.5rem;
-    border-radius: 30px;
-    font-weight: 800;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 5px 16px rgba(13, 99, 229, 0.28);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    box-shadow: 0 8px 22px rgba(13, 99, 229, 0.38);
 }
 
 /* Hero Section */

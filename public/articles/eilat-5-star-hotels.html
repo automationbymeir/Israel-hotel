@@ -15,8 +15,8 @@
     <title>Best 5-Star Hotels in Eilat: Where Luxury Actually Lives | IsraelStay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .article-hero {
@@ -54,7 +54,7 @@
         .article-cta h3 { font-size: 1.8rem; margin-bottom: 1rem; }
         .article-cta p { color: #ddd; margin-bottom: 1.5rem; }
         .article-cta small { display: block; margin-top: 1rem; opacity: 0.7; }
-        .cluster-links { background: #f5f1e8; border: 1px solid #e8e3da; border-radius: 15px; padding: 1.6rem 1.8rem; margin-top: 3rem; }
+        .cluster-links { background: #F2F7FD; border: 1px solid #e8e3da; border-radius: 15px; padding: 1.6rem 1.8rem; margin-top: 3rem; }
         .cluster-links h3 { font-size: 1.2rem; margin: 0 0 0.8rem; color: var(--primary-color); }
         .cluster-links a { display: block; color: var(--primary-color); font-weight: 600; text-decoration: none; padding: 0.35rem 0; }
         .cluster-links a:hover { color: var(--secondary-color); }
@@ -174,9 +174,9 @@
 </head>
 <body>
 
-    <nav class="navbar" style="background: rgba(11, 25, 44, 0.98);">
+    <nav class="navbar" >
         <a href="/" class="logo">
-            <i class="fa-solid fa-hotel"></i> IsraelStay.
+            <img src="/images/logo-israelstay.webp" alt="IsraelStay" style="height:30px;width:auto;display:block;">
         </a>
         <button class="nav-toggle" aria-label="Open menu" onclick="var n=this.parentNode.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));if(!n.dataset.w){n.dataset.w=1;n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})}"><i class="fa-solid fa-bars"></i></button>
         <div class="nav-links">
@@ -240,7 +240,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-brand">
-                <h3><i class="fa-solid fa-hotel"></i> IsraelStay.</h3>
+                <h3><img src="/images/logo-israelstay.webp" alt="IsraelStay" style="height:30px;width:auto;display:block;"></h3>
                 <p>Smart hotel picks and travel guides for Israel. Compare live prices with booking partners.</p>
             </div>
             <div class="footer-links">
@@ -258,6 +258,8 @@
         </div>
     </footer>
 
-<script src="https://israel-hotel.com/js/shortlist.js?v=3" defer></script>
+<script src="/js/stays-data.js?v=4"></script>
+<script src="/js/firebase-account.js?v=4"></script>
+<script src="/js/shortlist.js?v=4" defer></script>
 </body>
 </html>

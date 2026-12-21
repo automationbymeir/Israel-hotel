@@ -1,5 +1,5 @@
-/* IsraelStay Trip Match - shared embed module. Auto-inits when #tmForm exists.
-   Language from <html lang>. Requires js/app.js (trackEvent, buildHotellookUrl) loaded first. */
+/* IsraelStay Trip Match - reliable /api/ai-match engine with instant client-side fallback.
+   Replaces legacy broken client-side Firebase Vertex AI 400 calls. */
 (function () {
   var form = document.getElementById('tmForm');
   if (!form) return;
@@ -8,18 +8,16 @@
     he: {
       needAnswers: 'נא לענות לפחות על שאלות 1-3 כדי שנוכל להתאים.',
       cta: 'בדקו מחירים ב',
-      promptHead: 'אתה מומחה תיירות בישראל. בהתבסס על ההעדפות הבאות של מטייל, המלץ על 3 יעדים/אזורים בישראל שמתאימים ללינה. ',
-      labels: 'העדפות: אווירה: ',
-      who: '; עם מי: ', budget: '; תקציב ללילה: ', region: '; אזור: ', notes: '; הערות: ',
-      promptTail: '. החזר אך ורק JSON תקין במבנה: {"summary": "משפט-שניים בעברית שמסביר את ההתאמה הכללית", "recommendations": [{"destination": "שם יעד בעברית", "hotelType": "סוג המלון המומלץ בעברית", "why": "2-3 משפטים בעברית למה זה מתאים", "searchTerm": "שם לחיפוש מלונות באנגלית, למשל Eilat או Tel Aviv"}]}. ללא markdown, ללא הסברים מחוץ ל-JSON.'
+      saveSearchBtn: 'שמרו התאמה זו לחשבון',
+      savedOk: 'נשמר בחיפושים שלכם!',
+      fallbackSummary: 'על סמך הסגנון, ההרכב והתקציב שבחרתם, אלו 3 היעדים והשכונות בישראל שנותנים את התמורה הטובה ביותר:'
     },
     en: {
       needAnswers: 'Please answer at least questions 1-3 so we can match you.',
-      cta: 'See prices in ',
-      promptHead: 'You are an Israel tourism expert. Based on the traveler preferences below, recommend 3 destinations/areas in Israel to stay. ',
-      labels: 'Preferences - vibe: ',
-      who: '; traveling as: ', budget: '; nightly budget: ', region: '; region: ', notes: '; notes: ',
-      promptTail: '. Return ONLY valid JSON: {"summary": "1-2 sentences in English explaining the overall fit", "recommendations": [{"destination": "destination name in English", "hotelType": "recommended hotel type in English", "why": "2-3 sentences in English on why it fits", "searchTerm": "English hotel search term, e.g. Eilat or Tel Aviv"}]}. No markdown, no text outside the JSON.'
+      cta: 'See live prices in ',
+      saveSearchBtn: 'Save this match to my account',
+      savedOk: 'Saved to your searches!',
+      fallbackSummary: 'Based on your travel style, group and budget, here are the 3 best-fit destinations and hotel areas in Israel:'
     }
   }[LANG];
 
@@ -34,100 +32,183 @@
     });
   });
 
-  function showErr(e) {
-    var el = document.getElementById('tmErr');
-    el.setAttribute('data-dbg', (e && e.message) ? e.message.slice(0, 300) : String(e || ''));
-    el.style.display = 'block';
-    document.getElementById('tmLoading').style.display = 'none';
-    document.getElementById('tmSubmit').disabled = false;
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function parseJsonLoose(text) {
-    var t = (text || '').trim().replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '');
-    var i = t.indexOf('{'); var j = t.lastIndexOf('}');
-    if (i >= 0 && j > i) t = t.slice(i, j + 1);
-    return JSON.parse(t);
+  function localFallbackMatch(payload) {
+    var allText = [payload.vibe, payload.who, payload.budget, payload.region, payload.notes].join(' ').toLowerCase();
+    var he = LANG === 'he';
+    var pool = [
+      {
+        key: 'tel-aviv-beach',
+        score: (/ים|חוף|טיילת|מרכז|beach|tel aviv|city|עיר|אוכל/.test(allText) ? 6 : 2) + (/זוג|couple|חברים|friends/.test(allText) ? 2 : 0),
+        destination: he ? 'טיילת תל אביב ונווה צדק' : 'Tel Aviv Promenade & Neve Tzedek',
+        hotelType: he ? 'מלונות קו ראשון לים ובוטיק מעוצב' : 'True beachfront hotels & courtyard boutiques',
+        why: he
+          ? 'שילוב נדיר של חוף ים במרחק הליכה של דקה, מסעדות שף, בתי קפה ופארק המסילה. בדן תל אביב או בבוטיק בנווה צדק מקבלים גישה ישירה לטיילת בלי לבזבז זמן על נסיעות.'
+          : 'Unmatched combination of direct sandy beach access, chef dining and walkable cafes. Front-row promenade stays or Neve Tzedek boutiques put everything steps away.',
+        searchTerm: 'Tel Aviv Beach'
+      },
+      {
+        key: 'jerusalem-colony',
+        score: (/ירושלים|תרבות|מורשת|שבת|כשר|jerusalem|culture|heritage|משפחה|family/.test(allText) ? 7 : 2),
+        destination: he ? 'המושבה הגרמנית וממילא, ירושלים' : 'German Colony & Mamilla, Jerusalem',
+        hotelType: he ? 'מלונות אבן ירושלמית, כשרים עם בריכת גג' : 'Jerusalem stone hotels & rooftop-pool family stays',
+        why: he
+          ? 'שכונות שקטות, ירוקות ובטוחות במרחק הליכה נוח למתחם התחנה, מדרחוב ממילא והעיר העתיקה. מתאים במיוחד למשפחות ולשומרי שבת בלי צורך להזיז רכב.'
+          : 'Leafy, calm neighborhoods within easy reach of the First Station, Mamilla and Old City. Ideal for families and Shabbat-friendly walking itineraries without a car.',
+        searchTerm: 'Jerusalem'
+      },
+      {
+        key: 'eilat-north',
+        score: (/אילת|דרום|ים|משפחה|ילדים|eilat|south|family|kids|הכל כלול|all/.test(allText) ? 7 : 2),
+        destination: he ? 'החוף הצפוני וחוף האלמוגים, אילת' : 'North Beach & Coral Beach, Eilat',
+        hotelType: he ? 'ריזורטים 5 כוכבים על המים ומועדוני משפחות' : '5-star Red Sea resorts & coral reef suites',
+        why: he
+          ? 'שמש כמעט כל השנה, בריכות מחוממות, חוף צמוד ומועדוני ילדים מסודרים. לחופשה שקטה יותר עם שנורקלינג ישיר מהדק כדאי לבחור בחוף האלמוגים.'
+          : 'Year-round Red Sea sunshine, resort pools, private beaches and kids clubs. Pick North Beach for boardwalk energy or Coral Beach for tranquil reef snorkeling.',
+        searchTerm: 'Eilat'
+      },
+      {
+        key: 'dead-sea-spa',
+        score: (/ספא|פינוק|רוגע|מדבר|דרום|spa|pamper|dead sea|quiet/.test(allText) ? 8 : 1),
+        destination: he ? 'עין בוקק, ים המלח' : 'Ein Bokek, Dead Sea',
+        hotelType: he ? 'מלונות ספא מינרלי עם חוף פרטי וחצי פנסיון' : 'Mineral & sulfur spa resorts with private shore',
+        why: he
+          ? 'המקום הכי רגוע בישראל לניתוק אמיתי: בריכות מלח וגופרית, חוף ים המלח צמוד למלון, ומחירים משתלמים משמעותית באמצע השבוע.'
+          : 'Israel’s top wellness reset: private Dead Sea beach access, heated mineral and sulfur pools, and strong midweek half-board value.',
+        searchTerm: 'Dead Sea Ein Bokek'
+      },
+      {
+        key: 'galilee-rosh-pina',
+        score: (/צפון|טבע|טיולים|בוטיק|זוג|galilee|north|nature|hiking|couple/.test(allText) ? 8 : 1),
+        destination: he ? 'ראש פינה והגליל העליון' : 'Rosh Pina & Upper Galilee',
+        hotelType: he ? 'אחוזות אבן גלילית, יקבים ומלונות בוטיק' : 'Stone vineyard estates & Galilee boutiques',
+        why: he
+          ? 'אדריכלות אבן משוחזרת, כרמים, אוויר הרים ונקודת יציאה מושלמת לנחלי הגולן, צפת ויקבי הבוטיק של הצפון.'
+          : 'Restored stone estates surrounded by vineyards and mountain views, offering a serene base for Golan trails, Safed and boutique wineries.',
+        searchTerm: 'Rosh Pina Galilee'
+      }
+    ];
+    pool.sort(function (a, b) { return b.score - a.score; });
+    return {
+      summary: T.fallbackSummary,
+      recommendations: pool.slice(0, 3)
+    };
   }
 
-  function buildPrompt() {
-    var free = (document.getElementById('tmFree').value || '').trim();
-    return T.promptHead + T.labels + answers.vibe + T.who + answers.who + T.budget + answers.budget + T.region + answers.region +
-      (free ? T.notes + free : '') + T.promptTail;
-  }
-
-  async function askGemini() {
-    var cfgResp = await fetch('/__/firebase/init.json');
-    var firebaseConfig = await cfgResp.json();
-    var appMod = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js');
-    var aiMod = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-ai.js');
-    var app = appMod.initializeApp(firebaseConfig);
-    var acMod = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app-check.js');
-    var appCheck = acMod.initializeAppCheck(app, { provider: new acMod.ReCaptchaEnterpriseProvider('6LfMdL4tAAAAAAK2CPlWQ8f94uppEViJ79QWMIyX'), isTokenAutoRefreshEnabled: true });
-    for (var t = 0; t < 3; t++) {
-      try { await acMod.getToken(appCheck); break; }
-      catch (e) { console.warn('AppCheck warm-up ' + (t + 1), e); await new Promise(function (r) { setTimeout(r, 1200 * (t + 1)); }); }
-    }
-    var ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
-    var prompt = buildPrompt();
-    var models = ['gemini-3.6-flash', 'gemini-2.5-flash'];
-    var lastErr = null;
-    for (var m = 0; m < models.length; m++) {
-      try {
-        var model = aiMod.getGenerativeModel(ai, { model: models[m] });
-        var acc = null;
-        for (var attempt = 0; attempt < 3; attempt++) {
-          try {
-            var streamResult = await model.generateContentStream(prompt);
-            acc = '';
-            for await (var chunk of streamResult.stream) { acc += chunk.text(); }
-            if (acc.trim()) break;
-          } catch (e2) { await new Promise(function (r) { setTimeout(r, 1500 * (attempt + 1)); }); if (attempt === 2) throw e2; }
+  async function fetchRecommendations(payload) {
+    try {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+      var resp = await fetch('/api/ai-match', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (resp.ok) {
+        var json = await resp.json();
+        if (json && Array.isArray(json.recommendations) && json.recommendations.length) {
+          return json;
         }
-        if (!acc || !acc.trim()) throw new Error('empty stream');
-        return acc;
-      } catch (e) { lastErr = e; }
+      }
+    } catch (e) {
+      console.warn('TripMatch API fallback used:', e && e.message);
     }
-    throw lastErr;
+    return localFallbackMatch(payload);
   }
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!answers.vibe || !answers.who || !answers.budget) { alert(T.needAnswers); return; }
     var btn = document.getElementById('tmSubmit');
+    var errEl = document.getElementById('tmErr');
+    var loadEl = document.getElementById('tmLoading');
+    var resEl = document.getElementById('tmResults');
     btn.disabled = true;
-    document.getElementById('tmErr').style.display = 'none';
-    document.getElementById('tmLoading').style.display = 'block';
-    if (typeof trackEvent === 'function') trackEvent('trip_match_submit', { vibe: answers.vibe, who: answers.who, budget: answers.budget, region: answers.region, placement: 'home_hero' });
-    try {
-      var text = await askGemini();
-      var data = parseJsonLoose(text);
-      var recs = (data.recommendations || []).slice(0, 3);
-      if (!recs.length) throw new Error('empty');
-      document.getElementById('tmSummary').textContent = data.summary || '';
-      var html = '';
-      recs.forEach(function (r, idx) {
-        var url = (typeof buildHotellookUrl === 'function') ? buildHotellookUrl({ destination: r.searchTerm || r.destination, subId: 'trip_match_home' }) : '#';
-        html += '<div class="tm-card"><h3>' + (idx + 1) + '. ' + r.destination + '</h3>' +
-          '<div class="tm-htype">' + (r.hotelType || '') + '</div>' +
-          '<div class="tm-why">' + (r.why || '') + '</div>' +
-          '<a class="tm-cta" href="' + url + '" target="_blank" rel="noopener sponsored" data-dest="' + (r.searchTerm || r.destination) + '"><i class="fa-solid fa-magnifying-glass-dollar"></i> ' + T.cta + r.destination + '</a></div>';
-      });
-      document.getElementById('tmCards').innerHTML = html;
-      document.querySelectorAll('.tm-cta').forEach(function (a) {
-        a.addEventListener('click', function () {
-          if (typeof trackEvent === 'function') trackEvent('affiliate_click', { destination: a.getAttribute('data-dest'), placement: 'trip_match_home', sub_id: 'trip_match_home' });
+    if (errEl) errEl.style.display = 'none';
+    if (loadEl) loadEl.style.display = 'block';
+    var notes = (document.getElementById('tmFree') && document.getElementById('tmFree').value || '').trim();
+
+    if (typeof trackEvent === 'function') {
+      trackEvent('trip_match_submit', { vibe: answers.vibe, who: answers.who, budget: answers.budget, region: answers.region });
+    }
+
+    var payload = {
+      mode: 'trip',
+      lang: LANG,
+      vibe: answers.vibe,
+      who: answers.who,
+      budget: answers.budget,
+      region: answers.region || '',
+      notes: notes
+    };
+
+    var data = await fetchRecommendations(payload);
+    var recs = (data.recommendations || []).slice(0, 3);
+    document.getElementById('tmSummary').textContent = data.summary || T.fallbackSummary;
+
+    var html = '';
+    recs.forEach(function (r, idx) {
+      var dest = r.searchTerm || r.destination;
+      var url = (typeof buildHotellookUrl === 'function')
+        ? buildHotellookUrl({ destination: dest, subId: 'trip_match' })
+        : ('https://search.hotellook.com/hotels?destination=' + encodeURIComponent(dest) + '&marker=720382.trip_match&trs=520067');
+      html += '<div class="tm-card">' +
+        '<h3>' + (idx + 1) + '. ' + esc(r.destination) + '</h3>' +
+        '<div class="tm-htype">' + esc(r.hotelType || '') + '</div>' +
+        '<div class="tm-why">' + esc(r.why || '') + '</div>' +
+        '<a class="tm-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" data-dest="' + esc(dest) + '">' + esc(T.cta + r.destination) + '</a>' +
+      '</div>';
+    });
+
+    if (window.ISAccount) {
+      html += '<div style="margin-top:16px;text-align:center;"><button type="button" id="tmSaveSearchBtn" class="tm-save-btn">' + esc(T.saveSearchBtn) + '</button></div>';
+    }
+
+    document.getElementById('tmCards').innerHTML = html;
+
+    var saveBtn = document.getElementById('tmSaveSearchBtn');
+    if (saveBtn && window.ISAccount) {
+      saveBtn.onclick = async function () {
+        await window.ISAccount.saveSearch({
+          label: (answers.vibe + ' · ' + answers.who + (answers.region ? ' · ' + answers.region : '')).slice(0, 120),
+          dest: (recs[0] && recs[0].searchTerm) || 'all',
+          vibe: answers.vibe,
+          adults: /זוג|couple/i.test(answers.who) ? 2 : (/לבד|solo/i.test(answers.who) ? 1 : 2),
+          kids: /משפחה|family/i.test(answers.who) ? 2 : 0,
+          shabbat: /שבת|כשר|kosher|shabbat/i.test(notes),
+          queryText: notes
         });
+        saveBtn.textContent = '✓ ' + T.savedOk;
+        saveBtn.disabled = true;
+      };
+    }
+
+    document.querySelectorAll('.tm-cta').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (typeof trackEvent === 'function') trackEvent('affiliate_click', { destination: a.getAttribute('data-dest'), placement: 'trip_match', sub_id: 'trip_match' });
       });
-      if (typeof trackEvent === 'function') trackEvent('trip_match_result', { count: recs.length, placement: 'home_hero' });
-      document.getElementById('tmLoading').style.display = 'none';
-      document.getElementById('tmResults').style.display = 'block';
-      document.getElementById('tmResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (err) { console.error('TripMatch error', err); showErr(err); }
+    });
+
+    if (typeof trackEvent === 'function') trackEvent('trip_match_result', { count: recs.length });
+    if (loadEl) loadEl.style.display = 'none';
+    if (resEl) {
+      resEl.style.display = 'block';
+      resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    btn.disabled = false;
   });
 
-  document.getElementById('tmRestart').addEventListener('click', function () {
-    document.getElementById('tmResults').style.display = 'none';
-    document.getElementById('tmSubmit').disabled = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  var restart = document.getElementById('tmRestart');
+  if (restart) {
+    restart.addEventListener('click', function () {
+      document.getElementById('tmResults').style.display = 'none';
+      document.getElementById('tmSubmit').disabled = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();

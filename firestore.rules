@@ -1,0 +1,285 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — IsraelStay (Firebase project: israel-hotel)
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: users
+// Document ID: {userId} (matches Firebase Auth request.auth.uid)
+// Access: Private owner-only (get, create, update, delete). No collection list.
+//         Contains PII (email); never readable by other users.
+// Fields:
+//   - displayName: string (optional, 0..80 chars) - user display name
+//   - email: string (optional, 3..254 chars, valid email format) - contact email
+//   - lang: string (optional, enum: 'he' | 'en') - preferred UI language
+//   - weeklyDigestOptIn: bool (optional) - weekly hotel digest opt-in flag
+//   - createdAt: timestamp (optional on create, immutable once set on update)
+//   - updatedAt: timestamp (required) - last profile update timestamp
+//
+// Subcollection: users/{userId}/savedHotels
+// Document ID: {hotelId} (1..80 chars, must match data.id)
+// Access: Private owner-only (read [get + list], create, update, delete).
+// Fields:
+//   - id: string (required, immutable, 1..80 chars, must equal hotelId)
+//   - nameHe: string (required, 0..160 chars) - Hebrew hotel name
+//   - nameEn: string (required, 0..160 chars) - English hotel name
+//   - city: string (required, 0..60 chars) - city/destination slug or label
+//   - subHe: string (optional, 0..220 chars) - Hebrew subtitle/location
+//   - subEn: string (optional, 0..220 chars) - English subtitle/location
+//   - photo: string (optional, 0..500 chars, empty / http(s) URL / safe relative path)
+//   - price: number (optional, 0..50000) - nightly price estimate
+//   - url: string (optional, 0..1000 chars, empty / http(s) URL / safe relative path)
+//   - note: string (optional, 0..500 chars) - personal traveler note
+//   - savedAt: timestamp (required) - when hotel was saved/updated
+//
+// Subcollection: users/{userId}/savedSearches
+// Document ID: {searchId} (1..80 chars, must match data.id)
+// Access: Private owner-only (read [get + list], create, update, delete).
+// Fields:
+//   - id: string (required, immutable, 1..80 chars, must equal searchId)
+//   - label: string (required, 1..160 chars) - user-facing search label
+//   - dest: string (required, 1..60 chars) - destination slug/name
+//   - vibe: string (optional, 0..60 chars) - mood/vibe filter
+//   - checkin: string (optional, 0..20 chars) - check-in date string
+//   - checkout: string (optional, 0..20 chars) - check-out date string
+//   - adults: int (required, 1..16) - number of adult guests
+//   - kids: int (required, 0..12) - number of child guests
+//   - shabbat: bool (required) - Shabbat/kosher filter flag
+//   - queryText: string (optional, 0..240 chars) - free-text/AI query
+//   - savedAt: timestamp (required) - when search was saved/updated
+//
+// Collection: weekly_posts
+// Document ID: {postId}
+// Access: Public read (get and bounded list <= 50) ONLY when published == true.
+//         ZERO client writes; authored exclusively via Admin SDK / Cloud Functions.
+//         Must contain ONLY public editorial content (never user PII).
+// Fields (managed server-side):
+//   - published: bool - gates public visibility (must be strictly true for reads)
+//   - publishedAt: timestamp - sort key for published feed queries
+//   - (additional editorial fields managed exclusively by Admin SDK)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated caller owns the path scoped to userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify uid field (if present) matches caller on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field (if present) is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate that the document contains only explicitly allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist on the document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate a required string field and its length bounds
+    function isValidString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen;
+    }
+
+    // Validate an optional string field (absent, or string within length bounds)
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    // Validate standard email format and RFC length bounds (3..254 chars)
+    function isValidEmail(email) {
+      return isValidString(email, 3, 254) &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate absolute http(s) URL format
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // Validate empty string, http(s) URL, or safe relative path (blocks javascript:/data:/protocol-relative/traversal)
+    function isValidSafeHref(val, maxLen) {
+      return isValidString(val, 0, maxLen) &&
+        (val == '' ||
+         isValidUrl(val) ||
+         (val.matches("^/?[a-zA-Z0-9._/%+?=&;#-]+$") &&
+          !val.matches(".*\\.\\..*") &&
+          !val.matches("^//.*")));
+    }
+
+    // Validate that specified immutable fields are unchanged on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Ensure createdAt cannot be altered or removed once set on an existing document
+    function isCreatedAtImmutable() {
+      return !('createdAt' in resource.data) ||
+        ('createdAt' in request.resource.data &&
+         request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // ===============================================================
+    // Domain Validators (MUST be invoked in BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields(data, [
+               'displayName',
+               'email',
+               'lang',
+               'weeklyDigestOptIn',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             hasRequiredFields(data, ['updatedAt']) &&
+             isValidOptionalString(data, 'displayName', 0, 80) &&
+             (!('email' in data) || isValidEmail(data.email)) &&
+             (!('lang' in data) || (data.lang is string && data.lang in ['he', 'en'])) &&
+             (!('weeklyDigestOptIn' in data) || data.weeklyDigestOptIn is bool) &&
+             (!('createdAt' in data) || data.createdAt is timestamp) &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidSavedHotel(data, hotelId) {
+      return hasOnlyAllowedFields(data, [
+               'id',
+               'nameHe',
+               'nameEn',
+               'city',
+               'subHe',
+               'subEn',
+               'photo',
+               'price',
+               'url',
+               'note',
+               'savedAt'
+             ]) &&
+             hasRequiredFields(data, ['id', 'nameHe', 'nameEn', 'city', 'savedAt']) &&
+             isValidString(data.id, 1, 80) &&
+             data.id == hotelId &&
+             isValidString(data.nameHe, 0, 160) &&
+             isValidString(data.nameEn, 0, 160) &&
+             isValidString(data.city, 0, 60) &&
+             isValidOptionalString(data, 'subHe', 0, 220) &&
+             isValidOptionalString(data, 'subEn', 0, 220) &&
+             (!('photo' in data) || isValidSafeHref(data.photo, 500)) &&
+             (!('price' in data) || (data.price is number && data.price >= 0 && data.price <= 50000)) &&
+             (!('url' in data) || isValidSafeHref(data.url, 1000)) &&
+             isValidOptionalString(data, 'note', 0, 500) &&
+             data.savedAt is timestamp;
+    }
+
+    function isValidSavedSearch(data, searchId) {
+      return hasOnlyAllowedFields(data, [
+               'id',
+               'label',
+               'dest',
+               'vibe',
+               'checkin',
+               'checkout',
+               'adults',
+               'kids',
+               'shabbat',
+               'queryText',
+               'savedAt'
+             ]) &&
+             hasRequiredFields(data, ['id', 'label', 'dest', 'adults', 'kids', 'shabbat', 'savedAt']) &&
+             isValidString(data.id, 1, 80) &&
+             data.id == searchId &&
+             isValidString(data.label, 1, 160) &&
+             isValidString(data.dest, 1, 60) &&
+             isValidOptionalString(data, 'vibe', 0, 60) &&
+             isValidOptionalString(data, 'checkin', 0, 20) &&
+             isValidOptionalString(data, 'checkout', 0, 20) &&
+             data.adults is int && data.adults >= 1 && data.adults <= 16 &&
+             data.kids is int && data.kids >= 0 && data.kids <= 12 &&
+             data.shabbat is bool &&
+             isValidOptionalString(data, 'queryText', 0, 240) &&
+             data.savedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. User Profiles (PII-protected, strict owner-only, no collection listing)
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) &&
+                       uidUnchanged() &&
+                       isValidUser(request.resource.data);
+      allow update: if isOwner(userId) &&
+                       uidNotModified() &&
+                       isValidUser(request.resource.data) &&
+                       isCreatedAtImmutable();
+      allow delete: if isOwner(userId);
+
+      // 2. Owner's Saved Hotels
+      match /savedHotels/{hotelId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidSavedHotel(request.resource.data, hotelId);
+        allow update: if isOwner(userId) &&
+                         isValidSavedHotel(request.resource.data, hotelId) &&
+                         areImmutableFieldsUnchanged(['id']);
+        allow delete: if isOwner(userId);
+      }
+
+      // 3. Owner's Saved Searches
+      match /savedSearches/{searchId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidSavedSearch(request.resource.data, searchId);
+        allow update: if isOwner(userId) &&
+                         isValidSavedSearch(request.resource.data, searchId) &&
+                         areImmutableFieldsUnchanged(['id']);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // 4. Weekly Editorial Blog Posts (publicly readable ONLY when published == true; zero client writes)
+    match /weekly_posts/{postId} {
+      allow get: if resource != null && resource.data.published == true;
+      allow list: if resource.data.published == true &&
+                     request.query.limit != null &&
+                     request.query.limit > 0 &&
+                     request.query.limit <= 50;
+      allow write: if false;
+    }
+
+    // 5. Default Deny — explicitly block all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

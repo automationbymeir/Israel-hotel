@@ -69,3 +69,9 @@
 - [About IsraelStay](https://israel-hotel.com/about.html): IsraelStay helps travelers choose where to stay in Israel: curated picks, honest guides and live price checks with booking partners.
 - [Contact Us](https://israel-hotel.com/contact.html): Questions about a hotel, a guide, or the site? Contact the IsraelStay team by email.
 - [Privacy Policy & Affiliate Disclosure](https://israel-hotel.com/privacy.html): IsraelStay privacy policy and affiliate disclosure.
+
+
+## Weekly Automated Blog & Personal Shortlist
+- [Weekly Auto-Updated Guides RSS](https://israel-hotel.com/rss.xml): New bilingual Israel hotel & neighborhood guide published automatically every Sunday.
+- [Weekly Guide Reader](https://israel-hotel.com/weekly-guide.html): Latest seasonal guide with verified hotel links and FAQs.
+- [Saved Hotels & Searches Hub](https://israel-hotel.com/shortlist.html): Free account sync for saved Israeli hotels, searches, personal notes and WhatsApp sharing.

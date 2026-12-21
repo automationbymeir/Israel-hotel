@@ -27,3 +27,7 @@ generate_guides.py
 safe_fix_blog.py
 safe_fix_index.py
 update_images.py
+
+# Temporary redesign preview
+.preview_build/
+firebase.preview.json

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+    (function () {
+        var script = document.createElement("script");
+        script.async = 1;
+        script.setAttribute("data-cmp-ab","2");
+        script.src = 'https://tp-em.com/NTIwMDY3.js?t=520067';
+        document.head.appendChild(script);
+    })();
+  </script>
+  <title>המדריך השבועי | IsraelStay</title>
+  <meta name="description" content="מדריך שבועי מעודכן מבית IsraelStay על מלונות, שכונות, חניה, שבת וכשרות בישראל." />
+  <link rel="canonical" href="https://israel-hotel.com/weekly-guide.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/israelstay-ui.css?v=4" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHBTHBCLD"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4DHBTHBCLD');</script>
+  <style>
+    .wg-wrap { max-width: 860px; margin: 28px auto 80px; padding: 0 22px; }
+    .wg-cover { width: 100%; height: 360px; object-fit: cover; border-radius: 24px; margin: 18px 0 24px; }
+    .wg-section { margin: 26px 0; }
+    .wg-section h2 { font-size: 1.32rem; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+    .wg-section p { font-size: 1rem; line-height: 1.78; color: #243852; }
+    .wg-hotel-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 18px; background: var(--sand); border: 1px solid var(--hairline); margin-bottom: 10px; }
+    .wg-faq { background: #fff; border: 1px solid var(--hairline); border-radius: 16px; padding: 16px 18px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header class="site-header compact">
+    <div class="header-top">
+      <a href="/he/" class="brand"><img class="brand-img" src="/images/logo-israelstay.webp" alt="IsraelStay" /></a>
+      <nav class="mode-tabs">
+        <a href="/he/" class="mode-tab">מלונות</a>
+        <a href="/neighborhood-matcher.html" class="mode-tab">שכונות</a>
+        <a href="/trip-match.html" class="mode-tab">התאמה חכמה</a>
+        <a href="/blog.html" class="mode-tab active">בלוג</a>
+      </nav>
+      <div class="header-util">
+        <a href="/shortlist.html" class="util-pill">♥ שמורים</a>
+        <button type="button" class="util-pill auth-primary" id="wgAuthBtn" onclick="ISAccount.openAuthModal('login')">התחברות</button>
+        <button type="button" class="util-circle" id="wgLangBtn" onclick="toggleWgLang()">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wg-wrap" id="wgContent">
+    <p style="padding:60px 0;text-align:center;color:var(--muted);">טוען את המדריך השבועי...</p>
+  </main>
+
+  <script src="/js/stays-data.js?v=4"></script>
+  <script src="/js/app.js?v=4"></script>
+  <script src="/js/firebase-account.js?v=4"></script>
+  <script>
+    var wgLang = 'he';
+    var currentPost = null;
+
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function toggleWgLang() {
+      wgLang = wgLang === 'he' ? 'en' : 'he';
+      document.documentElement.lang = wgLang;
+      document.documentElement.dir = wgLang === 'he' ? 'rtl' : 'ltr';
+      document.getElementById('wgLangBtn').textContent = wgLang === 'he' ? 'EN' : 'עב';
+      renderPost();
+    }
+
+    function renderPost() {
+      var el = document.getElementById('wgContent');
+      var he = wgLang === 'he';
+      if (!currentPost) {
+        el.innerHTML = '<div style="text-align:center;padding:60px 20px;"><h1>' + (he ? 'המדריך לא נמצא' : 'Guide not found') + '</h1><p style="margin:12px 0 20px;color:var(--muted);">' + (he ? 'חזרו לעמוד הבלוג לצפייה בכל המדריכים השבועיים.' : 'Return to the blog to view all weekly guides.') + '</p><a href="/blog.html" class="search-go">' + (he ? 'לכל המאמרים בבלוג' : 'All Blog Guides') + '</a></div>';
+        return;
+      }
+      var p = currentPost;
+      var title = he ? p.titleHe : p.titleEn;
+      var dateStr = p.publishedIso ? new Date(p.publishedIso).toLocaleDateString(he ? 'he-IL' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      document.title = title + ' | IsraelStay';
+
+      el.innerHTML =
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">' +
+          '<span class="weekly-badge" style="margin:0;">✦ ' + esc(he ? p.categoryHe : p.categoryEn) + ' · ' + esc(p.weekKey || '') + '</span>' +
+          '<span style="font-size:0.82rem;color:var(--muted);">' + esc(dateStr) + ' · ' + (p.readMinutes || 5) + (he ? ' דק׳ קריאה' : ' min read') + '</span>' +
+        '</div>' +
+        '<h1 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.25;">' + esc(title) + '</h1>' +
+        '<p style="font-size:1.05rem;color:var(--muted);margin-top:10px;">' + esc(he ? p.introHe : p.introEn) + '</p>' +
+        '<img class="wg-cover" src="' + esc(p.coverImage || '/images/stays/dest-tlv.webp') + '" alt="' + esc(title) + '" />' +
+        (p.sections || []).map(function (sec) {
+          return '<section class="wg-section"><h2>' + esc(he ? sec.hHe : sec.hEn) + '</h2><p>' + esc(he ? sec.pHe : sec.pEn) + '</p></section>';
+        }).join('') +
+        '<section class="wg-section">' +
+          '<h2>' + (he ? 'מלונות מומלצים במדריך זה (בדיקת מחיר חי)' : 'Recommended Stays in This Guide (Live Rates)') + '</h2>' +
+          (p.hotels || []).map(function (h) {
+            return '<div class="wg-hotel-row">' +
+              '<div><strong style="font-size:1rem;">' + esc(he ? h.nameHe : h.nameEn) + '</strong><div style="font-size:0.82rem;color:var(--blue-dark);">' + esc(he ? h.tagHe : h.tagEn) + '</div></div>' +
+              '<div style="display:flex;gap:8px;align-items:center;">' +
+                '<button type="button" class="util-pill" onclick="saveGuideHotel(\'' + esc(h.nameHe) + '\',\'' + esc(h.nameEn) + '\',\'' + esc(h.url) + '\')">♥ ' + (he ? 'שמור' : 'Save') + '</button>' +
+                '<a href="' + esc(h.url) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" style="height:40px;font-size:0.84rem;">' + (he ? 'בדקו מחיר חי' : 'Check live rate') + '</a>' +
+              '</div></div>';
+          }).join('') +
+        '</section>' +
+        ((p.faq && p.faq.length) ? (
+          '<section class="wg-section"><h2>' + (he ? 'שאלות נפוצות' : 'Frequently Asked Questions') + '</h2>' +
+          p.faq.map(function (f) {
+            return '<div class="wg-faq"><strong style="display:block;margin-bottom:4px;">' + esc(he ? f.qHe : f.qEn) + '</strong><div style="font-size:0.9rem;color:var(--muted);">' + esc(he ? f.aHe : f.aEn) + '</div></div>';
+          }).join('') + '</section>'
+        ) : '') +
+        '<div style="margin-top:34px;padding-top:20px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
+          '<a href="/blog.html" class="util-pill">' + (he ? '← חזרה לכל המדריכים בבלוג' : '← Back to all blog guides') + '</a>' +
+          '<a href="/he/" class="util-pill">' + (he ? 'לעמוד הבית ומפת המלונות' : 'Explore Israel Hotels') + '</a>' +
+        '</div>';
+    }
+
+    async function saveGuideHotel(nHe, nEn, url) {
+      if (window.ISAccount) {
+        await window.ISAccount.toggleSavedHotel({ nameHe: nHe, nameEn: nEn, url: url, photo: (currentPost && currentPost.coverImage) || '/images/stays/dest-tlv.webp' });
+        alert(wgLang === 'he' ? 'נשמר ברשימת המלונות שלך!' : 'Saved to your shortlist!');
+      }
+    }
+
+    async function loadGuide() {
+      var slug = new URLSearchParams(location.search).get('slug') || '';
+      try {
+        var endpoint = slug ? ('/api/weekly-posts?slug=' + encodeURIComponent(slug)) : '/api/weekly-posts?limit=1';
+        var resp = await fetch(endpoint);
+        if (resp.ok) {
+          var d = await resp.json();
+          currentPost = d.post || (d.posts && d.posts[0]) || null;
+        }
+      } catch (e) {}
+      renderPost();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadGuide();
+      if (window.ISAccount) {
+        window.ISAccount.onChange(function (st) {
+          var b = document.getElementById('wgAuthBtn');
+          if (b) {
+            b.className = st.user ? 'util-pill auth-signed' : 'util-pill auth-primary';
+            b.textContent = st.user ? ('● ' + (st.user.displayName || st.user.email).split(' ')[0]) : (wgLang === 'he' ? 'התחברות' : 'Sign in');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

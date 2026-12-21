@@ -15,8 +15,8 @@
     <title>The Ultimate Tel Aviv Weekend Itinerary | IsraelStay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .article-hero {
@@ -144,9 +144,9 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar" style="background: rgba(11, 25, 44, 0.98);">
+    <nav class="navbar" >
         <a href="/" class="logo">
-            <i class="fa-solid fa-hotel"></i> IsraelStay.
+            <img src="/images/logo-israelstay.webp" alt="IsraelStay" style="height:30px;width:auto;display:block;">
         </a>
         <button class="nav-toggle" aria-label="Open menu" onclick="var n=this.parentNode.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));if(!n.dataset.w){n.dataset.w=1;n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})}"><i class="fa-solid fa-bars"></i></button>
         <div class="nav-links">
@@ -178,7 +178,7 @@
         <h2>Where to Stay</h2>
         <p>For the ultimate experience, we recommend staying in a boutique hotel near Neve Tzedek or a luxury resort along the beach promenade. Check out our <a href="/#featured" style="color: var(--secondary-color); font-weight: bold;">featured hotel listings</a> to find the best deals for your weekend getaway!</p>
 
-        <div style="background:#f5f1e8;border-radius:14px;padding:1.4rem 1.6rem;margin:2rem 0;"><h2 style="margin-top:0;">Tours, tickets and airport transfer</h2><p style="margin-bottom:.8rem;">Book ahead for the parts of this itinerary you want to do:</p><ul style="margin:0;padding-inline-start:1.2rem;"><li style="margin-bottom:.5rem;"><a href="https://klook.tpx.lu/ubZmyZyq" target="_blank" rel="nofollow sponsored noopener" style="color:var(--secondary-color,#b0986c);font-weight:600;" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{destination:'Tel Aviv',placement:'article_tours',sub_id:'article_tlv_itinerary_klook'});}">Tel Aviv tours and activities on Klook</a></li><li style="margin-bottom:.5rem;"><a href="https://tiqets.tpx.lu/tW9e3H4y" target="_blank" rel="nofollow sponsored noopener" style="color:var(--secondary-color,#b0986c);font-weight:600;" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{destination:'Israel',placement:'article_tours',sub_id:'article_tlv_itinerary_tiqets'});}">Attraction tickets in Israel on Tiqets</a></li><li style="margin-bottom:.5rem;"><a href="https://kiwitaxi.tpx.lu/nOm7CY1a" target="_blank" rel="nofollow sponsored noopener" style="color:var(--secondary-color,#b0986c);font-weight:600;" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{destination:'Tel Aviv',placement:'article_tours',sub_id:'article_tlv_transfer_kiwitaxi'});}">Ben Gurion Airport transfers on Kiwitaxi</a></li></ul><p style="font-size:.85rem;opacity:.75;margin:.8rem 0 0;">Affiliate links - we may earn a commission at no extra cost to you. Prices and availability are set by each provider.</p></div>
+        <div style="background:#F2F7FD;border-radius:14px;padding:1.4rem 1.6rem;margin:2rem 0;"><h2 style="margin-top:0;">Tours, tickets and airport transfer</h2><p style="margin-bottom:.8rem;">Book ahead for the parts of this itinerary you want to do:</p><ul style="margin:0;padding-inline-start:1.2rem;"><li style="margin-bottom:.5rem;"><a href="https://klook.tpx.lu/ubZmyZyq" target="_blank" rel="nofollow sponsored noopener" style="color:var(--secondary-color,#0369A1);font-weight:600;" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{destination:'Tel Aviv',placement:'article_tours',sub_id:'article_tlv_itinerary_klook'});}">Tel Aviv tours and activities on Klook</a></li><li style="margin-bottom:.5rem;"><a href="https://tiqets.tpx.lu/tW9e3H4y" target="_blank" rel="nofollow sponsored noopener" style="color:var(--secondary-color,#0369A1);font-weight:600;" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{destination:'Israel',placement:'article_tours',sub_id:'article_tlv_itinerary_tiqets'});}">Attraction tickets in Israel on Tiqets</a></li><li style="margin-bottom:.5rem;"><a href="https://kiwitaxi.tpx.lu/nOm7CY1a" target="_blank" rel="nofollow sponsored noopener" style="color:var(--secondary-color,#0369A1);font-weight:600;" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{destination:'Tel Aviv',placement:'article_tours',sub_id:'article_tlv_transfer_kiwitaxi'});}">Ben Gurion Airport transfers on Kiwitaxi</a></li></ul><p style="font-size:.85rem;opacity:.75;margin:.8rem 0 0;">Affiliate links - we may earn a commission at no extra cost to you. Prices and availability are set by each provider.</p></div>
 
         <div class="article-cta">
             <h3>Looking for a place to stay near Tel Aviv?</h3>
@@ -193,7 +193,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-brand">
-                <h3><i class="fa-solid fa-hotel"></i> IsraelStay.</h3>
+                <h3><img src="/images/logo-israelstay.webp" alt="IsraelStay" style="height:30px;width:auto;display:block;"></h3>
                 <p>Smart hotel picks and travel guides for Israel. Compare live prices with booking partners.</p>
             </div>
             <div class="footer-links">
@@ -211,6 +211,8 @@
         </div>
     </footer>
 
-<script src="https://israel-hotel.com/js/shortlist.js?v=3" defer></script>
+<script src="/js/stays-data.js?v=4"></script>
+<script src="/js/firebase-account.js?v=4"></script>
+<script src="/js/shortlist.js?v=4" defer></script>
 </body>
 </html>

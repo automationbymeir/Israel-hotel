@@ -1,11 +1,11 @@
 {
-  "name": "IsraelStay - Israel Hotel Guide",
+  "name": "IsraelStay — מדריך המלונות והשכונות של ישראל",
   "short_name": "IsraelStay",
-  "description": "Curated Israel hotel guides, AI trip & neighborhood matchers, and live price checks across Tel Aviv, Jerusalem, Eilat, the Dead Sea, and the North.",
-  "start_url": "/",
+  "description": "מוצאים את המלון הנכון בישראל, בשכונה שמתאימה לכם.",
+  "start_url": "/he/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0b192c",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D63E5",
   "icons": [
     {
       "src": "/favicon-192x192.png",
@@ -15,7 +15,8 @@
     {
       "src": "/favicon-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

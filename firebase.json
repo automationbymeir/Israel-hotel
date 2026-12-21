@@ -1,4 +1,25 @@
 {
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "functions": {
+    "source": "functions"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "IsraelStay",
+        "supportEmail": "service@automationbymeir.com",
+        "authorizedRedirectUris": [
+          "https://israel-hotel.firebaseapp.com/__/auth/handler",
+          "https://israel-hotel.com/__/auth/handler",
+          "http://localhost:5000/__/auth/handler"
+        ]
+      }
+    }
+  },
   "hosting": {
     "public": "public",
     "cleanUrls": false,
@@ -282,6 +303,30 @@
         "source": "/trip-match",
         "destination": "/trip-match.html",
         "type": 301
+      },
+      {
+        "source": "/shortlist",
+        "destination": "/shortlist.html",
+        "type": 301
+      },
+      {
+        "source": "/weekly-guide",
+        "destination": "/weekly-guide.html",
+        "type": 301
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/ai-match",
+        "function": "aiTripMatch"
+      },
+      {
+        "source": "/api/weekly-posts",
+        "function": "weeklyPostsFeed"
+      },
+      {
+        "source": "/rss.xml",
+        "function": "weeklyPostsFeed"
       }
     ],
     "headers": [
