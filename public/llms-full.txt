@@ -1,0 +1,348 @@
+# IsraelStay — Full Structured Knowledge Digest (llms-full.txt)
+Source: https://israel-hotel.com/ | Last Updated: 2026-12-21
+
+## About IsraelStay
+- URL: https://israel-hotel.com/about.html
+- Language: en
+- Summary: IsraelStay helps travelers choose where to stay in Israel: curated picks, honest guides and live price checks with booking partners.
+
+## Luxury Spa Retreats at the Dead Sea
+- URL: https://israel-hotel.com/articles/article-10.html
+- Language: en
+- Summary: A practical guide to the Dead Sea. Floats, mud wraps and medical-grade sunshine - how to do the world
+- Sections: What a Dead Sea spa day looks like | Climatotherapy | Choosing where to stay | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## A Day in Acre (Akko): Templar Tunnels and Seafood
+- URL: https://israel-hotel.com/articles/article-11.html
+- Language: en
+- Summary: A practical guide to Acre. Crusader halls underground, a working fishing port, and the north
+- Sections: The Crusader city below | Al-Jazzar Mosque and the market | The food | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## The Coral Reefs of Eilat: A Diver's Paradise
+- URL: https://israel-hotel.com/articles/article-12.html
+- Language: en
+- Summary: A practical guide to Eilat. Walk off the beach onto a living coral reef - snorkeling, wrecks and the Red Sea
+- Sections: Where to get in | Diving vs snorkeling | Protecting the reef | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Caesarea National Park: Roman Ruins by the Sea
+- URL: https://israel-hotel.com/articles/article-13.html
+- Language: en
+- Summary: A practical guide to Caesarea. Herod
+- Sections: What to see | The sunken harbor | Practical tips | Combine it with | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## The Best Vegan Restaurants in Tel Aviv
+- URL: https://israel-hotel.com/articles/article-14.html
+- Language: en
+- Summary: A practical guide to Tel Aviv. Markets, vegan shawarma and the street-food capital of plant-based eating.
+- Sections: Start at the markets | What to eat | Vegan-friendly, not vegan-only | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Rappelling in the Ramon Crater
+- URL: https://israel-hotel.com/articles/article-15.html
+- Language: en
+- Summary: A practical guide to the Ramon Crater. Rappel the rim of the world
+- Sections: The rappelling itself | Beyond the rope | Practical tips | Where it fits | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Tel Aviv Museum of Art: A Guide for Art Lovers
+- URL: https://israel-hotel.com/articles/article-16.html
+- Language: en
+- Summary: A practical guide to the Tel Aviv Museum of Art. Israel
+- Sections: What's inside | How to do it | Also consider | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Nazareth: History, Churches, and Culinary Delights
+- URL: https://israel-hotel.com/articles/article-17.html
+- Language: en
+- Summary: A practical guide to Nazareth. The Annunciation basilica, an Ottoman old city, and the Galilee
+- Sections: The Basilica and the holy sites | The old city and its food | The Jesus Trail | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Ein Gedi Nature Reserve: Waterfalls in the Desert
+- URL: https://israel-hotel.com/articles/article-18.html
+- Language: en
+- Summary: A practical guide to Ein Gedi. Desert waterfalls, ibex on the trails, and the flash-flood rule that matters.
+- Sections: The trails | Flash floods are real | The kibbutz and the sea | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## The Bahá'í Gardens: A Journey of Symmetry
+- URL: https://israel-hotel.com/articles/article-19.html
+- Language: en
+- Summary: A practical guide to the Bahá
+- Sections: Three ways to see them | Visiting etiquette | Bahji and the wider story | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Boutique Hotels of the Galilee Region
+- URL: https://israel-hotel.com/articles/article-20.html
+- Language: en
+- Summary: A practical guide to the Galilee. Stone houses, kibbutz guesthouses and cabin balconies - where to stay in the green north.
+- Sections: The boutique villages | What 'boutique' means here | Building a Galilee base | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Jaffa's Best Hummus and Street Food Spots
+- URL: https://israel-hotel.com/articles/article-21.html
+- Language: en
+- Summary: A practical guide to Jaffa. The hummus institutions, shakshuka pans and flea-market grazing of Tel Aviv
+- Sections: The hummus question | Beyond the bowl | Walk it off | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## The Israel Museum: Home of the Dead Sea Scrolls
+- URL: https://israel-hotel.com/articles/article-22.html
+- Language: en
+- Summary: A practical guide to the Israel Museum. The Dead Sea Scrolls, the Second Temple model, and why to go before the Old City.
+- Sections: The Shrine of the Book | Three wings, half a day | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Rosh Pina: A Historic Artist Colony
+- URL: https://israel-hotel.com/articles/article-23.html
+- Language: en
+- Summary: A practical guide to Rosh Pina. An 1882 stone colony turned boutique village - and the perfect base for the upper Galilee.
+- Sections: The old colony | The perfect northern base | Eat and drink | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Exploring the Dead Sea's Healing Waters
+- URL: https://israel-hotel.com/articles/article-4.html
+- Language: en
+- Summary: A practical guide to the Dead Sea. Float, mud, repeat - plus Masada, Ein Gedi and the practical stuff nobody tells you.
+- Sections: Where to float | The mud | Combine it with | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Haifa: The City on the Slopes of Mount Carmel
+- URL: https://israel-hotel.com/articles/article-5.html
+- Language: en
+- Summary: A practical guide to Haifa. Bahá
+- Sections: The Bahá'í Gardens | German Colony and the port area | Wadi Nisnas and the food scene | Carmel and the coast | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Masada: Sunrise over the Ancient Fortress
+- URL: https://israel-hotel.com/articles/article-6.html
+- Language: en
+- Summary: A practical guide to Masada. Snake Path at dawn or cable car after breakfast - how to do Herod
+- Sections: Getting up: snake path vs cable car | What to see at the top | Practical tips | When to visit | Where to stay for this trip | Book a Masada trip | Related Israel Guides & Planning Tools
+
+## Hiking the Golan Heights Trails
+- URL: https://israel-hotel.com/articles/article-7.html
+- Language: en
+- Summary: A practical guide to the Golan Heights. Waterfalls, vultures, Crusader ruins and minefield-smart trail rules for Israel
+- Sections: The essential trails | Safety first: stay on marked trails | The Druze villages | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## A Culinary Tour of Mahane Yehuda Market
+- URL: https://israel-hotel.com/articles/article-8.html
+- Language: en
+- Summary: A practical guide to Jerusalem. Rugelach, halva, sabich and late-night bars - how to eat your way through the Shuk.
+- Sections: What to eat | The two faces of the market | Practical tips | Beyond the food | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Discovering Safed (Tzfat): The City of Kabbalah
+- URL: https://israel-hotel.com/articles/article-9.html
+- Language: en
+- Summary: A practical guide to Safed. Kabbalah synagogues, a mountain artists
+- Sections: The synagogues of the mystics | The Artists' Quarter | Views and day trips | Practical tips | Where to stay for this trip | Related Israel Guides & Planning Tools
+
+## Best 5-Star Hotels in Eilat
+- URL: https://israel-hotel.com/articles/eilat-5-star-hotels.html
+- Language: en
+- Summary: Where Eilat
+- Sections: North Beach: luxury with the town at your feet | Coral Beach: resort-style quiet by the reef | What "five stars" means in Eilat | When to book | FAQ
+  - Q: Which part of Eilat has the 5-star hotels?
+    A: Most luxury hotels sit along two strips: North Beach, next to the promenade, lagoon and malls, and the Coral Beach area about 6 km south, which is quieter and faces the coral reserve. Both are a 10-15 minute taxi ride apart.
+  - Q: Is Eilat good for a luxury holiday year-round?
+    A: Yes for weather - Eilat is sunny nearly every day of the year. October to April brings warm, comfortable days; June to September is very hot (often above 38C), so plan pool and sea time for mornings and late afternoons.
+  - Q: Do Eilat 5-star hotels match European 5-star standards?
+    A: Expect large pools, big breakfast buffets, spas and full service, but Israeli five-star ratings are set locally and can feel closer to a strong European four-star in decor and finish. Read recent reviews before booking top-tier prices.
+
+## Eilat All-Inclusive Resorts
+- URL: https://israel-hotel.com/articles/eilat-all-inclusive.html
+- Language: en
+- Summary: What Eilat all-inclusive packages really cover, who they suit, and the simple math for deciding if the upgrade pays for itself.
+- Sections: What the packages actually cover | The honest math | Who should book it | How to compare packages | FAQ
+  - Q: Are there true all-inclusive resorts in Eilat?
+    A: Yes. Several of the large resort hotels sell all-inclusive packages that bundle meals, snacks, soft drinks and local alcohol. What is covered varies by hotel and rate, so check the package details before booking.
+  - Q: Is all-inclusive in Eilat worth the money?
+    A: It usually pays off if you plan to spend most of the day at the resort, especially with kids, since Eilat restaurant prices are high. If you like eating out and exploring, a bed-and-breakfast rate is often the better deal.
+  - Q: What is usually not included?
+    A: Premium alcohol brands, spa treatments, and off-site activities like diving courses or boat trips are almost never included. Some hotels also limit all-inclusive drinks to certain bars and hours.
+
+## Eilat Family Resorts
+- URL: https://israel-hotel.com/articles/eilat-family-resorts.html
+- Language: en
+- Summary: How to pick an Eilat family resort that actually fits your kids - pools, clubs, rooms and the Red Sea days beyond the hotel.
+- Sections: The features that actually matter | North Beach vs Coral Beach with kids | Beyond the hotel | Timing tips | FAQ
+  - Q: Which Eilat area is best with kids?
+    A: North Beach works best for most families: the promenade, marina and restaurants are walkable, and the big resort pools are there. Coral Beach suits families who want a quieter resort base near snorkeling.
+  - Q: What should I look for in a family resort in Eilat?
+    A: A kids' club with posted hours, a shallow or separated children's pool, family or connecting rooms, and flexible meal options. Water slides and entertainment teams are common at the larger North Beach resorts.
+  - Q: What is there to do in Eilat with children besides the pool?
+    A: The Underwater Observatory Marine Park, Dolphin Reef, glass-bottom boat rides over the coral reef, the promenade's ice cream and arcade strip, and a day trip to Timna Park's desert formations are the reliable winners.
+
+## Top 5 Luxury Retreats in Eilat
+- URL: https://israel-hotel.com/articles/eilat-resorts.html
+- Language: en
+- Summary: Escape to the Red Sea with our curated list of the most luxurious and relaxing resort experiences in southern Israel.
+- Sections: The Ultimate Resort Experience | Diving and Marine Life | Booking Your Red Sea Escape | Activities and airport transfer for Eilat
+
+## Where to Stay in Ancient Jerusalem
+- URL: https://israel-hotel.com/articles/jerusalem-boutique.html
+- Language: en
+- Summary: A comprehensive review of the best boutique hotels within walking distance of the Old City walls.
+- Sections: The Mamilla Neighborhood | The German Colony & Ein Karem | Choosing Your Experience | Tours and airport transfer for Jerusalem
+
+## The Ultimate Tel Aviv Weekend Itinerary
+- URL: https://israel-hotel.com/articles/tel-aviv-itinerary.html
+- Language: en
+- Summary: Discover the vibrant nightlife, stunning Bauhaus architecture, and world-class culinary scene.
+- Sections: Friday: Markets and Sunsets | Saturday: History and Architecture | Where to Stay | Tours, tickets and airport transfer
+
+## Israel Travel Guides
+- URL: https://israel-hotel.com/blog.html
+- Language: en
+- Summary: In-depth Israel travel guides: Tel Aviv itineraries, Jerusalem neighborhoods, Eilat resorts, the Dead Sea, the Galilee and more.
+
+## Get in Touch
+- URL: https://israel-hotel.com/contact.html
+- Language: en
+- Summary: Questions about a hotel, a guide, or the site? Contact the IsraelStay team by email.
+
+## חצי פנסיון או BB: מחשבון הכדאיות
+- URL: https://israel-hotel.com/he/half-board-calculator.html
+- Language: he
+- Summary: מחשבון פשוט: הזינו לילות, מבוגרים, ילדים ומחיר ארוחת ערב, וקבלו אם חצי פנסיון משתלם לעומת לינה עם ארוחת בוקר, כולל נקודת איזון.
+- Sections: איך החישוב עובד | מה בדקנו על מלונות בפועל
+
+## איפה כדאי לכם לישון בישראל? ה-AI יתאים לכם
+- URL: https://israel-hotel.com/he/
+- Language: he
+- Summary: מתלבטים איפה לישון בישראל? IsraelStay עוזר לכם לבחור: המלצות מלונות לפי סגנון החופשה שלכם, מדריכי שכונות וערים, ובדיקת מחיר וזמינות חיה מול ספקי ההזמנות.
+- Sections: יודעים כבר לאן ומתי? | איך זה עובד | מלונות שאנחנו אוהבים | מדריכי טיול | שאלות נפוצות
+  - Q: האם ההזמנה מתבצעת דרך IsraelStay?
+    A: לא. אנחנו ממליצים על מלונות ואזורים ומפנים אתכם להשוואת מחירים חיה. ההזמנה והתשלום מתבצעים אצל ספק ההזמנה שתבחרו.
+  - Q: האם המחירים באתר סופיים?
+    A: באתר אין מחירים קשיחים בכלל. המחיר והזמינות האמיתיים מתעדכנים אצל ספק ההזמנה בעמוד ההזמנה עצמו.
+  - Q: איך IsraelStay מרוויחה כסף?
+    A: דרך קישורי שותפים (אפיליאייט): אם הזמנתם דרך הקישורים באתר ייתכן שנקבל עמלה מהספק, בלי עלות נוספת לכם.
+  - Q: לאיזה אזור בישראל כדאי לי לנסוע?
+    A: תלוי בסגנון החופשה: תל אביב לים, קולינריה וחיי לילה; ירושלים להיסטוריה ותרבות; אילת לחופשת משפחות על הים; ים המלח לספא ושקט; הצפון לטבע ומלונות בוטיק.
+
+## דירת נופש ליד הים בתל אביב: המדריך הזהיר
+- URL: https://israel-hotel.com/he/tel-aviv-beach-apartments.html
+- Language: he
+- Summary: דירות נופש ליד הים בתל אביב: למי זה מתאים, איפה לחפש, ומה חובה לבדוק לפני שמשלמים - מרחק אמיתי, דמי ניקיון וביטולים.
+- Sections: דירה מול מלון: היתרונות והחסרונות | איפה לחפש דירות ליד הים | מה חובה לבדוק לפני שמשלמים | שאלות נפוצות
+  - Q: כמה זמן מראש מזמינים דירת נופש ליד הים?
+    A: בקיץ ובחגים - חודשיים ומעלה לדירות הטובות ליד החוף. בעונות הביניים אפשר למצוא גם שבועיים מראש, אבל הבחירה קטנה.
+  - Q: האם דירה משתלמת לסופ"ש קצר?
+    A: פחות. דמי הניקיון הסופיים מתפרסים על מעט לילות, ומחיר הסופ"ש של דירות ליד הים מתקרב למלון בינוני. משלושה לילות ומעלה היתרון ברור.
+  - Q: יש חניה בדירות ליד הים?
+    A: לרוב לא בבניין עצמו. חניונים ציבוריים באזור הטיילת עולים בערך 60-120 ש"ח ליום. אם באים ברכב - לבדוק פתרון חניה לפני ההזמנה.
+
+## מלון בוטיק על הים בתל אביב: איפה באמת
+- URL: https://israel-hotel.com/he/tel-aviv-beach-boutique.html
+- Language: he
+- Summary: מלונות הבוטיק הטובים ביותר ליד הים בתל אביב לא דווקא על הטיילת - הם ביפו, נווה צדק והרחובות הסמוכים. ככה בוחרים נכון.
+- Sections: יפו: הבוטיק הכי מיוחד ליד הים | הרחובות הסמוכים לטיילת | למי בוטיק מתאים - ולמי לא | שאלות נפוצות
+  - Q: האם יש מלון בוטיק שורה ראשונה לים בתל אביב?
+    A: מעט מאוד. שני רחובות החוף מאוכלסים בעיקר במלונות גדולים. מלונות הבוטיק המובילים נמצאים ביפו, נווה צדק והרחובות הסמוכים לטיילת - 3-10 דקות הליכה מהחוף.
+  - Q: מה יקר יותר: בוטיק או מלון גדול על הטיילת?
+    A: תלוי ברמה. בוטיק יוקרתי כמו אלה של יפו עולה כמו שורה ראשונה ומעלה; בוטיק ברמה בינונית ברחובות הסמוכים זול משמעותית ממלון גדול מול החוף.
+  - Q: האם במלונות בוטיק יש בריכה?
+    A: ברובם לא, או בריכת טבילה קטנה בלבד. מי שהבריכה מרכזית בחופשה ימצא אותה דווקא במלונות הגדולים - חלקם עם בריכת גג מול הים.
+
+## מלונות בתל אביב על הים בחצי פנסיון: החשבון האמיתי
+- URL: https://israel-hotel.com/he/tel-aviv-beach-half-board.html
+- Language: he
+- Summary: מלון חצי פנסיון בתל אביב: מה זה HB לעומת BB, מה כלול בארוחת הערב, איפה מוצאים חבילות על הים, ואיך מחשבים אם זה משתלם לכם.
+- Sections: מה זה BB ומה זה HB במלון | מה חצי פנסיון כולל בפועל | החשבון: מתי זה משתלם בתל אביב | איפה מוצאים חצי פנסיון על הים | סופ"ש בתל אביב עם חצי פנסיון | שאלות נפוצות
+  - Q: מה ההבדל בין BB לחצי פנסיון (HB)?
+    A: BB כולל לינה וארוחת בוקר בלבד. חצי פנסיון מוסיף ארוחת ערב במלון. בתל אביב רוב המלונות נמכרים BB, ו-HB מופיע כחבילה או שדרוג בעיקר במלונות הגדולים.
+  - Q: האם שתייה כלולה בחצי פנסיון?
+    A: כמעט תמיד לא מחוץ לארוחות. גם בארוחת הערב עצמה אלכוהול לרוב בתשלום נפרד. "הכל כלול" בסגנון אילת כמעט לא קיים במלונות תל אביב.
+  - Q: אפשר להחליף ארוחת ערב בצהריים?
+    A: ברוב המלונות כן, בתיאום מראש עם הקבלה - במיוחד בשישי, כשארוחת הערב מוקדמת או מיוחדת. בדקו את האפשרות בעת ההזמנה.
+  - Q: מה זה BB במלון?
+    A: BB (Bed and Breakfast) הוא לינה עם ארוחת בוקר כלולה בלבד. רוב מלונות תל אביב נמכרים כך.
+  - Q: מה זה HB במלון?
+    A: HB (Half Board) הוא חצי פנסיון: לינה, ארוחת בוקר וארוחת ערב במלון. אין בו בדרך כלל שתייה מחוץ לארוחות.
+  - Q: מה ההבדל בין חצי פנסיון לפנסיון מלא?
+    A: פנסיון מלא (FB) מוסיף על חצי פנסיון גם ארוחת צהריים, כלומר שלוש ארוחות ביום.
+
+## בתי מלון בטיילת תל אביב: מי באמת על הים
+- URL: https://israel-hotel.com/he/tel-aviv-promenade-hotels.html
+- Language: he
+- Summary: אילו מלונות באמת פונים לטיילת והחוף, ההבדלים בין צפון, מרכז ודרום הטיילת, ומה לבדוק לפני שמזמינים חדר עם נוף לים.
+- Sections: מצפון לדרום: המפה המילולית | "נוף לים" לא תמיד אומר נוף לים | מה עוד לבדוק לפני ההזמנה | שאלות נפוצות
+  - Q: איזה חלק של הטיילת הכי מומלץ למלון?
+    A: מרכז הטיילת (פרישמן-ירושלים) הוא המבוקש והנוח ביותר: שורה ראשונה, מסעדות ובתי קפה מסביב. צפון הטיילת שקט יותר ומתאים למשפחות, ודרום הטיילת מציע אווירה ולרוב מחירים נוחים יותר.
+  - Q: האם "מלון על הטיילת" תמיד שורה ראשונה לים?
+    A: לא. חלק מהמלונות פונים לרחוב הירקון או הרברט סמואל עם רצועה ביניהם לחוף, ואחרים נמצאים רחוב-שניים פנימה. בדקו במפה את המיקום המדויק ובתמונות את כיוון החדרים.
+  - Q: מתי הכי זול לישון על הטיילת?
+    A: ימי חול (ראשון-חמישי) זולים מסופ"ש, והחודשים מאי-יוני וספטמבר-אוקטובר זולים משיא הקיץ. יולי-אוגוסט, סוכות וחגים הם היקרים ביותר.
+
+## מלונות באילת "הכל כלול": מה באמת קיים ומה שווה (2026)
+- URL: https://israel-hotel.com/hotels/eilat-all-inclusive.html
+- Language: he
+- Summary: האמת על
+- Sections: מה באמת קיים באילת? | 3 מלונות שמתאימים לחופשת "הכל באתר" | טיפים לחופשה באילת | שאלות נפוצות
+  - Q: האם יש באילת מלונות הכל כלול כמו בטורקיה?
+    A: כמעט לא. הדגם הנפוץ באילת הוא חצי פנסיון (בוקר+ערב) או לינה וארוחת בוקר. חבילות 'הכל כלול' מסוימות מופיעות עונתית - חשוב לבדוק מה בדיוק כלול לפני ההזמנה.
+  - Q: איזה מלון באילת הכי מתאים למשפחות עם ילדים?
+    A: מלונות בסגנון ריזורט עם מועדון ילדים, מגלשות וסוויטות משפחתיות. שימו לב להרכב החדר - חדר רגיל עם ארבעה אנשים יכול להיות צפוף.
+  - Q: מתי הכי זול לנסוע לאילת?
+    A: חודשי החורף דצמבר-פברואר (מחוץ לחגים) הם הזולים ביותר. הקיץ הוא היקר והחם ביותר. אמצע שבוע זול משמעותית מסופ"ש בכל עונה.
+  - Q: אילת עם רכב או בטיסה?
+    A: הנסיעה מהמרכז אורכת כ-4 שעות. טיסות לנמל התעופה רמון (כ-20 דקות מאילת) יכולות להיות זולות וחוסכות יום נסיעה - תלוי בעונה ובמחירי הדלק.
+
+## מדריכי מלונות בישראל לפי צורך ויעד
+- URL: https://israel-hotel.com/hotels/
+- Language: he
+- Summary: מדריכי בחירת מלונות בישראל לפי צורך ויעד: ירושלים למשפחות, תל אביב ליד הים והטיילת, חצי פנסיון, בוטיק, אילת הכל כלול וכלי התאמה חכמים לבדיקת מחיר חי.
+- Sections: מדריכי בחירת מלונות ראשיים | מדריכי עומק: תל אביב על הים | שאלות נפוצות על בחירת מלון בישראל
+  - Q: איך בוחרים נכון אזור למלון בישראל?
+    A: מתחילים מהאופן שבו תתניידו: בלי רכב בירושלים עדיף ציר הרכבת הקלה וממילא, בתל אביב מחליטים בין שורה ראשונה בטיילת לשכונות שקטות כמו נווה צדק והצפון הישן, ובאילת בוחרים בין החוף הצפוני התוסס לחוף האלמוגים השקט.
+  - Q: מתי כדאי להזמין חצי פנסיון או הכל כלול?
+    A: באילת או בים המלח, כשנשארים רוב היום בשטח המלון, חצי פנסיון או הכל כלול חוסכים זמן וכסף למשפחות. בתל אביב ובירושלים, שבהן יש היצע מסעדות עצום במרחק הליכה, לרוב עדיף לינה וארוחת בוקר (BB) — ואפשר לבדוק את נקודת האיזון במחשבון חצי הפנסיון שלנו.
+
+## מלונות בירושלים למשפחות: איפה לישון עם ילדים (2026)
+- URL: https://israel-hotel.com/hotels/jerusalem-family.html
+- Language: he
+- Summary: מדריך מעשי לבחירת מלון משפחתי בירושלים: השוואת אזורים (ממילא, מרכז, גבעת רם), 3 מלונות מומלצים למשפחות, וטיפים לשבת, חניה ותחבורה עם ילדים.
+- Sections: באיזה אזור לישון עם ילדים? | 3 מלונות שמתאימים למשפחות | טיפים למשפחות בירושלים | שאלות נפוצות
+  - Q: איזה אזור בירושלים הכי מתאים למשפחות עם ילדים קטנים?
+    A: ממילא ומרכז העיר למי שרוצה הליכה רגלית לעיר העתיקה; אזור הכניסה לעיר וגבעת רם למי שרוצה בריכה, חניה ומחיר נמוך יותר, עם רכבת קלה למרכז.
+  - Q: האם מלונות בירושלים מתאימים לשומרי שבת וכשרות?
+    A: רוב המלונות הגדולים בירושלים כשרים ומציעים פתרונות שבת (פלטה, מעלית שבת). תמיד מומלץ לוודא ישירות מול המלון לפני ההזמנה.
+  - Q: כמה עולה חניה במלונות במרכז ירושלים?
+    A: במרכז העיר חניה במלון נעה בדרך כלל בין 60-120 ש"ח ללילה. מלונות מחוץ למרכז מציעים לרוב חניה חינם.
+  - Q: מתי הכי זול לנסוע לירושלים עם משפחה?
+    A: מחוץ לחגים ולחופש הגדול. סוכות, פסח וחודשי הקיץ הם היקרים ביותר; נובמבר ופברואר נוטים להיות זולים משמעותית.
+
+## מלונות בתל אביב ליד הים: שורה ראשונה או קרוב לחוף? (2026)
+- URL: https://israel-hotel.com/hotels/tel-aviv-beach.html
+- Language: he
+- Summary: איפה לישון בתל אביב כדי להיות באמת ליד הים: ההבדל בין שורה ראשונה לקרוב לחוף, 3 מלונות מומלצים על הטיילת וביפו, וטיפים לחניה ועונות.
+- Sections: שורה ראשונה או "קרוב לים"? | 3 מלונות ליד הים | טיפים לחופשה על הים בתל אביב | שאלות נפוצות
+  - Q: מה ההבדל בין 'שורה ראשונה' ל'קרוב לים' בתל אביב?
+    A: שורה ראשונה פירושה שהמלון פונה ישירות לטיילת ולחוף בלי רחוב באמצע. 'קרוב לים' יכול להיות 5-20 דקות הליכה. ההבדל במחיר יכול להגיע לעשרות אחוזים.
+  - Q: כמה עולה חניה במלונות על הטיילת?
+    A: ברוב מלונות הטיילת החניה בתשלום של כ-80-150 ש"ח ללילה. חלק מהמלונות ביפו ובדרום העיר מציעים חניה זולה יותר.
+  - Q: מתי הכי משתלם להזמין מלון ליד הים בתל אביב?
+    A: מאי-יוני וספטמבר-אוקטובר: מזג אוויר מעולה לים ומחירים נמוכים משיא הקיץ. יולי-אוגוסט וחגים הם היקרים ביותר.
+  - Q: האם יש מלונות זולים ליד הים?
+    A: מלונות שורה ראשונה הם יקרים כמעט תמיד. לאלטרנטיבה זולה חפשו מלונות ביפו או ברחובות המקבילים לטיילת - 5-10 דקות הליכה מהחוף בהפרש מחיר משמעותי.
+
+## Where should you stay in Israel? Let AI match you
+- URL: https://israel-hotel.com/
+- Language: en
+- Summary: Wondering where to stay in Israel? IsraelStay helps you choose: curated hotel picks by travel style, neighborhood and city guides, and live price & availability checks with booking partners.
+- Sections: Already know where and when? | Stays We Love | Expert Travel Guides
+
+## איזו שכונה מתאימה לי?
+- URL: https://israel-hotel.com/neighborhood-matcher.html
+- Language: he
+- Summary: איפה עדיף לישון בירושלים בלי רכב? באיזו שכונה בתל אביב עם ילדים? בחרו עיר וצרכים, וקבלו השוואה ברורה בין 3 שכונות: למי מתאים, יתרונות, חסרונות ומרחקים - עם קישור לבדיקת מחירי מלונות בכל אזור.
+- Sections: שאלות נפוצות על בחירת שכונה ללינה
+  - Q: איפה עדיף לישון בירושלים בלי רכב?
+    A: בלי רכב בירושלים הכי נוח לישון לאורך ציר הרכבת הקלה: מרכז העיר (כיכר ציון, שוק מחנה יהודה) או סמוך לתחנה המרכזית. משם מגיעים ברגל או ברכבת הקלה לרוב האתרים. הכלי בעמוד זה משווה את השכונות הרלוונטיות לפי הצרכים שלכם.
+  - Q: באיזו שכונה כדאי לישון בתל אביב עם ילדים?
+    A: עם ילדים מחפשים קרבה לחוף, גנים ושדרות שקטות: צפון תל אביב (הצפון הישן, רמת אביב) או קרבה לשדרות רוטשילד. בחרו 'תל אביב' ו'משפחה עם ילדים' בכלי וקבלו השוואה מותאמת.
+  - Q: מה ההבדל בין לינה במרכז העיר לבין שכונות שקטות?
+    A: מרכז העיר נותן הליכה לאתרים ולמסעדות אבל רעש ומחיר גבוה יותר; שכונות רחוקות שקטות וזולות יותר אבל דורשות תחבורה. ההשוואה בכלי מציגה את ה-trade-offs האלה במפורש לכל עיר.
+  - Q: האם ההמלצות כוללות מחירי מלונות?
+    A: לא. אנחנו משווים שכונות וסגנונות לינה בלבד. המחיר והזמינות הסופיים נבדקים אצל ספק ההזמנה דרך הקישורים בעמוד.
+
+## Privacy Policy
+- URL: https://israel-hotel.com/privacy.html
+- Language: en
+- Summary: IsraelStay privacy policy and affiliate disclosure.
+- Sections: Affiliate Disclosure | Data Collection | Contact Us
+
+## התאמת טיול חכמה
+- URL: https://israel-hotel.com/trip-match.html
+- Language: he
+- Summary: ענו על 4 שאלות קצרות וקבלו המלצה מותאמת אישית: איזה אזור בישראל מתאים לכם, איזה סוג מלון, וקישור לבדיקת מחיר חי.

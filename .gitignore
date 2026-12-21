@@ -1,0 +1,29 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Firebase local cache & logs
+.firebase/
+firebase-debug.log*
+ui-debug.log*
+
+# Secrets & environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Legacy backups, unused functions & old migration scripts
+public_backup_jul2026/
+functions/
+fetch_relevant_images.py
+fix_blog.py
+fix_index.py
+generate_guides.py
+safe_fix_blog.py
+safe_fix_index.py
+update_images.py

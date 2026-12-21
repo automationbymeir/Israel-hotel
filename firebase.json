@@ -1,0 +1,377 @@
+{
+  "hosting": {
+    "public": "public",
+    "cleanUrls": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/index.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/he/index.html",
+        "destination": "/he/",
+        "type": 301
+      },
+      {
+        "source": "/hotels/index.html",
+        "destination": "/hotels/",
+        "type": 301
+      },
+      {
+        "source": "/packages",
+        "destination": "/hotels/",
+        "type": 301
+      },
+      {
+        "source": "/packages.html",
+        "destination": "/hotels/",
+        "type": 301
+      },
+      {
+        "source": "/flights",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/flights.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/ai-planner",
+        "destination": "/trip-match.html",
+        "type": 301
+      },
+      {
+        "source": "/ai-planner.html",
+        "destination": "/trip-match.html",
+        "type": 301
+      },
+      {
+        "source": "/search",
+        "destination": "/trip-match.html",
+        "type": 301
+      },
+      {
+        "source": "/search.html",
+        "destination": "/trip-match.html",
+        "type": 301
+      },
+      {
+        "source": "/hotel",
+        "destination": "/hotels/",
+        "type": 301
+      },
+      {
+        "source": "/hotel.html",
+        "destination": "/hotels/",
+        "type": 301
+      },
+      {
+        "source": "/coming-soon",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/coming-soon.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/about",
+        "destination": "/about.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-10",
+        "destination": "/articles/article-10.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-11",
+        "destination": "/articles/article-11.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-12",
+        "destination": "/articles/article-12.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-13",
+        "destination": "/articles/article-13.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-14",
+        "destination": "/articles/article-14.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-15",
+        "destination": "/articles/article-15.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-16",
+        "destination": "/articles/article-16.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-17",
+        "destination": "/articles/article-17.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-18",
+        "destination": "/articles/article-18.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-19",
+        "destination": "/articles/article-19.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-20",
+        "destination": "/articles/article-20.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-21",
+        "destination": "/articles/article-21.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-22",
+        "destination": "/articles/article-22.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-23",
+        "destination": "/articles/article-23.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-4",
+        "destination": "/articles/article-4.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-5",
+        "destination": "/articles/article-5.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-6",
+        "destination": "/articles/article-6.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-7",
+        "destination": "/articles/article-7.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-8",
+        "destination": "/articles/article-8.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-9",
+        "destination": "/articles/article-9.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/eilat-5-star-hotels",
+        "destination": "/articles/eilat-5-star-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/eilat-all-inclusive",
+        "destination": "/articles/eilat-all-inclusive.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/eilat-family-resorts",
+        "destination": "/articles/eilat-family-resorts.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/eilat-resorts",
+        "destination": "/articles/eilat-resorts.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/jerusalem-boutique",
+        "destination": "/articles/jerusalem-boutique.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/tel-aviv-itinerary",
+        "destination": "/articles/tel-aviv-itinerary.html",
+        "type": 301
+      },
+      {
+        "source": "/blog",
+        "destination": "/blog.html",
+        "type": 301
+      },
+      {
+        "source": "/contact",
+        "destination": "/contact.html",
+        "type": 301
+      },
+      {
+        "source": "/he/half-board-calculator",
+        "destination": "/he/half-board-calculator.html",
+        "type": 301
+      },
+      {
+        "source": "/he/tel-aviv-beach-apartments",
+        "destination": "/he/tel-aviv-beach-apartments.html",
+        "type": 301
+      },
+      {
+        "source": "/he/tel-aviv-beach-boutique",
+        "destination": "/he/tel-aviv-beach-boutique.html",
+        "type": 301
+      },
+      {
+        "source": "/he/tel-aviv-beach-half-board",
+        "destination": "/he/tel-aviv-beach-half-board.html",
+        "type": 301
+      },
+      {
+        "source": "/he/tel-aviv-promenade-hotels",
+        "destination": "/he/tel-aviv-promenade-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/hotels/eilat-all-inclusive",
+        "destination": "/hotels/eilat-all-inclusive.html",
+        "type": 301
+      },
+      {
+        "source": "/hotels/jerusalem-family",
+        "destination": "/hotels/jerusalem-family.html",
+        "type": 301
+      },
+      {
+        "source": "/hotels/tel-aviv-beach",
+        "destination": "/hotels/tel-aviv-beach.html",
+        "type": 301
+      },
+      {
+        "source": "/neighborhood-matcher",
+        "destination": "/neighborhood-matcher.html",
+        "type": 301
+      },
+      {
+        "source": "/privacy",
+        "destination": "/privacy.html",
+        "type": 301
+      },
+      {
+        "source": "/trip-match",
+        "destination": "/trip-match.html",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "/llms.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/llms-full.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/sitemap.xml",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/xml; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/robots.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/site.webmanifest",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/manifest+json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(ico|png|jpg|jpeg|webp|svg)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      }
+    ]
+  }
+}

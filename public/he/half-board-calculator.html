@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מחשבון חצי פנסיון או BB: מה משתלם יותר במלון? | IsraelStay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .article-hero {
+            height: 60vh;
+            background-image: url('../images/hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+        .article-hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(transparent, rgba(11, 25, 44, 0.9));
+        }
+        .article-title-container {
+            position: relative;
+            z-index: 10;
+            padding: 4rem 5%;
+            color: #fff;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .article-title-container h1 { font-size: 3rem; color: #fff; margin-bottom: 1rem; }
+        .article-body { max-width: 800px; margin: 0 auto; padding: 4rem 5%; }
+        .article-body h2 { font-size: 2rem; margin: 2.5rem 0 1rem; color: var(--primary-color); }
+        .article-body p { font-size: 1.1rem; line-height: 1.8; color: #444; margin-bottom: 1.5rem; }
+        .article-body ul { margin: 0 1.2rem 1.5rem 0; }
+        .article-body li { font-size: 1.05rem; line-height: 1.8; color: #444; margin-bottom: 0.4rem; }
+        .article-body a.clink { color: var(--secondary-color); font-weight: 600; }
+        .article-cta { background: var(--primary-color); color: #fff; padding: 3rem; text-align: center; border-radius: 15px; margin-top: 3rem; }
+        .article-cta h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .article-cta p { color: #ddd; margin-bottom: 1.5rem; }
+        .article-cta small { display: block; margin-top: 1rem; opacity: 0.7; }
+        .cluster-links { background: #f5f1e8; border: 1px solid #e8e3da; border-radius: 15px; padding: 1.6rem 1.8rem; margin-top: 3rem; }
+        .cluster-links h3 { font-size: 1.2rem; margin: 0 0 0.8rem; color: var(--primary-color); }
+        .cluster-links a { display: block; color: var(--primary-color); font-weight: 600; text-decoration: none; padding: 0.35rem 0; }
+        .cluster-links a:hover { color: var(--secondary-color); }
+        .faq-item { border-top: 1px solid #e8e3da; padding: 1.2rem 0; }
+        .faq-item h3 { font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--primary-color); }
+        .faq-item p { margin: 0; }
+
+        .calc-box { background:#fff; border:1px solid #e8e3da; border-radius:15px; padding:1.6rem; margin:1.5rem 0; }
+        .calc-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .calc-grid label { display:flex; flex-direction:column; font-size:.95rem; color:#333; font-weight:600; gap:.35rem; }
+        .calc-grid input { font:inherit; padding:.65rem .8rem; border:1px solid #cfc8bb; border-radius:10px; width:100%; box-sizing:border-box; }
+        .calc-grid small { font-weight:400; color:#777; }
+        .calc-result { margin-top:1.4rem; padding:1.2rem 1.4rem; border-radius:12px; background:#f5f1e8; display:none; }
+        .calc-result.show { display:block; }
+        .calc-result .verdict { font-size:1.25rem; font-weight:800; color:var(--primary-color); margin-bottom:.6rem; }
+        .calc-result table { width:100%; border-collapse:collapse; margin:.6rem 0; }
+        .calc-result td { padding:.35rem 0; border-top:1px solid #e0d9cb; font-size:1rem; }
+        .calc-result td:last-child { text-align:left; font-weight:700; direction:ltr; unicode-bidi:isolate; }
+        .calc-error { color:#a33; margin-top:.8rem; display:none; }
+        .calc-btn { margin-top:1.2rem; cursor:pointer; border:0; }
+        .facts li { margin-bottom:.8rem; }
+        @media (max-width: 600px) { .calc-grid { grid-template-columns:1fr; } }
+        @media (max-width: 768px) {
+            .article-title-container h1 { font-size: 2.1rem; }
+            .article-cta { padding: 2rem 1.2rem; }
+        }
+    </style>
+    <meta name="description" content="מחשבון פשוט: הזינו לילות, מבוגרים, ילדים ומחיר ארוחת ערב, וקבלו אם חצי פנסיון משתלם לעומת לינה עם ארוחת בוקר, כולל נקודת איזון.">
+    <link rel="canonical" href="https://israel-hotel.com/he/half-board-calculator.html">
+    <meta property="og:locale" content="he_IL">
+    <meta name="twitter:title" content="מחשבון חצי פנסיון או BB: מה משתלם יותר במלון? | IsraelStay">
+    <meta name="twitter:description" content="מחשבון פשוט: הזינו לילות, מבוגרים, ילדים ומחיר ארוחת ערב, וקבלו אם חצי פנסיון משתלם לעומת לינה עם ארוחת בוקר, כולל נקודת איזון.">
+    <meta name="twitter:image" content="https://israel-hotel.com/images/hero.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IsraelStay">
+    <meta property="og:title" content="מחשבון חצי פנסיון או BB: מה משתלם יותר במלון?">
+    <meta property="og:description" content="מחשבון פשוט: הזינו לילות, מבוגרים, ילדים ומחיר ארוחת ערב, וקבלו אם חצי פנסיון משתלם לעומת לינה עם ארוחת בוקר, כולל נקודת איזון.">
+    <meta property="og:url" content="https://israel-hotel.com/he/half-board-calculator.html">
+    <meta property="og:image" content="https://israel-hotel.com/images/hero.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHBTHBCLD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4DHBTHBCLD');
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"WebApplication","name":"מחשבון חצי פנסיון או BB: מה משתלם יותר במלון?","description":"מחשבון פשוט: הזינו לילות, מבוגרים, ילדים ומחיר ארוחת ערב, וקבלו אם חצי פנסיון משתלם לעומת לינה עם ארוחת בוקר, כולל נקודת איזון.","inLanguage":"he","applicationCategory":"TravelApplication","operatingSystem":"Any","url":"https://israel-hotel.com/he/half-board-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"בית","item":"https://israel-hotel.com/he/"},
+      {"@type":"ListItem","position":2,"name":"חצי פנסיון על הים בתל אביב","item":"https://israel-hotel.com/he/tel-aviv-beach-half-board.html"},
+      {"@type":"ListItem","position":3,"name":"מחשבון חצי פנסיון או BB: מה משתלם יותר במלון?"}]}
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+
+    <nav class="navbar" style="background: rgba(11, 25, 44, 0.98);">
+        <a href="/he/" class="logo"><i class="fa-solid fa-hotel"></i> IsraelStay.</a>
+        <button class="nav-toggle" aria-label="Open menu" onclick="var n=this.parentNode.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));if(!n.dataset.w){n.dataset.w=1;n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})}"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="/he/">בית</a>
+            <a href="/he/#featured">מלונות נבחרים</a>
+            <a href="/he/#guides">מדריכים</a>
+            <a href="../trip-match.html">התאמת טיול</a>
+            <a href="../blog.html">בלוג</a>
+            <a href="/" hreflang="en" class="lang-toggle">EN</a>
+        </div>
+    </nav>
+
+    <header class="article-hero">
+        <div class="article-title-container">
+            <span style="color: var(--secondary-color); font-weight: bold; letter-spacing: 2px;">מחשבון</span>
+            <h1>חצי פנסיון או BB: מחשבון הכדאיות</h1>
+            <p>הזינו את הנתונים של ההזמנה שלכם וקבלו תשובה ברורה: האם תוספת חצי הפנסיון משתלמת לעומת ארוחות ערב בחוץ.</p>
+        </div>
+    </header>
+
+    <main class="article-body">
+
+        <p>חצי פנסיון (HB) מוסיף ארוחת ערב לארוחת הבוקר. כדי לדעת אם זה משתלם, משווים את תוספת המחיר של המלון לעלות אותן ארוחות ערב אם הייתם אוכלים בחוץ. המחשבון עושה את החשבון הזה. הוא לא מכיר מחירים של מלון מסוים, אז את המספרים מזינים אתם, מהצעת המחיר של המלון ומתפריט מסעדה שאתם מכירים. לפני שמזינים, כדאי לקרוא גם את <a class="clink" href="tel-aviv-beach-half-board.html">המדריך לחצי פנסיון בתל אביב</a>.</p>
+
+        <div class="calc-box" id="calc">
+            <div class="calc-grid">
+                <label>מספר לילות <input type="number" id="c-nights" min="1" max="60" inputmode="numeric"></label>
+                <label>מבוגרים <input type="number" id="c-adults" min="1" max="10" inputmode="numeric"></label>
+                <label>ילדים (שמשלמים ארוחה) <input type="number" id="c-kids" min="0" max="10" inputmode="numeric" placeholder="0"></label>
+                <label>כמה ערבים תאכלו בפועל במלון? <input type="number" id="c-eat" min="0" max="60" inputmode="numeric"><small>לא יותר ממספר הלילות. ערב בחוץ או אצל משפחה לא נחשב.</small></label>
+                <label>תוספת חצי פנסיון למבוגר ללילה (₪) <input type="number" id="c-hb-a" min="0" step="any" inputmode="decimal"><small>ההפרש בין מחיר HB למחיר BB בהצעה של המלון.</small></label>
+                <label>תוספת חצי פנסיון לילד ללילה (₪) <input type="number" id="c-hb-k" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+                <label>ארוחת ערב בחוץ למבוגר (₪) <input type="number" id="c-din-a" min="0" step="any" inputmode="decimal"><small>מחיר סביר למנה עיקרית ושתייה במסעדה שהייתם בוחרים.</small></label>
+                <label>ארוחת ערב בחוץ לילד (₪) <input type="number" id="c-din-k" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+            </div>
+            <button type="button" class="btn-primary calc-btn" id="c-go">חשבו</button>
+            <div class="calc-error" id="c-err" role="alert"></div>
+            <div class="calc-result" id="c-res" aria-live="polite">
+                <div class="verdict" id="c-verdict"></div>
+                <table>
+                    <tr><td>עלות תוספת חצי פנסיון לכל השהות</td><td id="r-hb"></td></tr>
+                    <tr><td>עלות אותן ארוחות ערב בחוץ</td><td id="r-out"></td></tr>
+                    <tr><td>הפרש (חיובי = HB יקר יותר)</td><td id="r-diff"></td></tr>
+                    <tr><td>נקודת איזון: מחיר ארוחת ערב בחוץ למבוגר שבו HB משתלם</td><td id="r-be"></td></tr>
+                </table>
+                <p style="margin:0;font-size:.95rem;">החישוב לא כולל שתייה שלא כלולה בארוחה, שירות ומע"מ אם הם מוצגים בנפרד, או שינויי מחיר לפי תאריך. אם הילדים מקבלים ארוחה בחינם או בהנחה, הזינו את המחיר שאתם באמת משלמים.</p>
+            </div>
+        </div>
+
+        <h2>איך החישוב עובד</h2>
+        <ul>
+            <li>עלות HB = לילות × (מבוגרים × תוספת למבוגר + ילדים × תוספת לילד). משלמים על כל הלילות, גם אם לא אוכלים בכולם.</li>
+            <li>עלות בחוץ = ערבים שתאכלו בפועל × (מבוגרים × מחיר למבוגר + ילדים × מחיר לילד).</li>
+            <li>נקודת האיזון היא מחיר ארוחת הערב בחוץ למבוגר שבו שני הצדדים שווים, כשהיחס בין מחיר מבוגר למחיר ילד נשאר כפי שהזנתם.</li>
+            <li>אם ההפרש קטן מ-5% מהעלות בחוץ, התשובה היא "בערך שווה", וההחלטה היא של נוחות ולא של כסף.</li>
+        </ul>
+
+        <h2>מה בדקנו על מלונות בפועל</h2>
+        <p>נבדק ב-19.10.2026 באתרים הרשמיים של המלונות. מחירים ותנאים משתנים, ולכן בדקו שוב בעת ההזמנה.</p>
+        <ul class="facts">
+            <li><strong>שרתון גרנד תל אביב:</strong> חניה במקום בתשלום: 14 דולר לשעה, 34 דולר ליום ו-238 דולר לשבוע. באתר המלון מצוינת גם ארוחת שבת מסורתית עם נוף לים וארוחת בוקר בבופה יומית. מקור: <a class="clink" href="https://www.marriott.com/en-us/hotels/tlvsi-sheraton-grand-tel-aviv/overview/" target="_blank" rel="noopener">אתר מריוט</a>.</li>
+            <li><strong>דן תל אביב:</strong> חניה פרטית שמופעלת על ידי חברה חיצונית, בתשלום ובכפוף לזמינות. הכניסה מרחוב פרישמן, פינת הירקון. מקור: <a class="clink" href="https://www.danhotels.com/TelAvivHotels/DanTelAvivHotel/" target="_blank" rel="noopener">אתר דן</a>.</li>
+            <li><strong>הילטון תל אביב:</strong> באתר המלון מצוינים שירותי טיפול בילדים דרך הקונסיירז' ובריכה מתאימה לפעוטות בעונות האביב והקיץ. מקור: <a class="clink" href="https://www.hilton.com/en/hotels/tlvhitw-hilton-tel-aviv/amenities/" target="_blank" rel="noopener">אתר הילטון</a>.</li>
+            <li><strong>מחירי ילדים בחצי פנסיון:</strong> לא אומתו. כל מלון קובע לפי גיל הילד ולפי מספר האנשים בחדר. הזינו את המחיר שמופיע בהצעה שלכם.</li>
+            <li><strong>ארוחות ערב בשישי ובשבת:</strong> אומת רק לשרתון, כאמור. במלונות אחרים לא אימתנו שעות וסוג ארוחה, ולכן בדקו מול המלון לפני ההזמנה.</li>
+            <li><strong>חניה:</strong> אומתה רק במלונות שלמעלה. אם אתם מגיעים ברכב, הוסיפו את עלות החניה לשני צדדי ההשוואה, כי היא לא תלויה בסוג הארוחות.</li>
+        </ul>
+
+        <div class="cluster-links">
+            <h3>עוד בסדרת תל אביב על הים</h3>
+            <a href="tel-aviv-beach-half-board.html"><i class="fa-solid fa-utensils"></i> חצי פנסיון על הים בתל אביב: החשבון האמיתי</a>
+            <a href="../hotels/tel-aviv-beach.html"><i class="fa-solid fa-umbrella-beach"></i> מלונות בתל אביב ליד הים: המדריך המלא</a>
+            <a href="tel-aviv-promenade-hotels.html"><i class="fa-solid fa-road"></i> בתי מלון בטיילת תל אביב</a>
+        </div>
+
+        <div class="article-cta">
+            <h3>יש לכם מספרים? בדקו מחיר חי</h3>
+            <p>השוו את מחיר ה-BB ומחיר ה-HB של אותו מלון לתאריכים שלכם והזינו אותם למחשבון.</p>
+            <a class="btn-primary" href="https://search.hotellook.com/hotels?destination=Tel%20Aviv&marker=520067.article_he_ta_calc" target="_blank" rel="nofollow sponsored noopener"
+               onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{destination:'Tel Aviv',placement:'article',sub_id:'article_he_ta_calc'});}">בדיקת מחיר וזמינות <i class="fa-solid fa-arrow-left"></i></a>
+            <small>מחיר וזמינות סופיים נקבעים אצל ספק ההזמנה. קישור שותפים - ייתכן שנקבל עמלה, בלי עלות נוספת לכם.</small>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fa-solid fa-hotel"></i> IsraelStay.</h3>
+                <p>המלצות מלונות חכמות בישראל: בוחרים אזור, מבינים למה, ומשווים מחיר חי אצל ספקי ההזמנות.</p>
+            </div>
+            <div class="footer-links">
+                <h4>האתר</h4>
+                <a href="/he/">בית</a>
+                <a href="../blog.html">מדריכי טיול</a>
+                <a href="../about.html">אודות</a>
+                <a href="../contact.html">צור קשר</a>
+                <a href="../privacy.html">מדיניות פרטיות</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>האתר משתמש בקישורי שותפים; ייתכן שנקבל עמלה על הזמנות, בלי עלות נוספת לכם.</p>
+            <p>&copy; 2026 IsraelStay. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+<script>
+(function(){
+  function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?null:x;}
+  function fmt(n){return Math.round(n).toLocaleString('he-IL')+' ₪';}
+  window.hbCalc=function(p){
+    var hb=p.nights*(p.adults*p.hbA+p.kids*p.hbK);
+    var out=p.eat*(p.adults*p.dinA+p.kids*p.dinK);
+    var diff=hb-out;
+    var be=null;
+    var perEat=p.eat*(p.adults+p.kids*(p.dinA>0?p.dinK/p.dinA:0));
+    if(perEat>0)be=hb/perEat;
+    var verdict;
+    if(out<=0&&hb<=0)verdict='equal';
+    else if(Math.abs(diff)<=0.05*Math.max(out,1))verdict='equal';
+    else verdict=diff>0?'bb':'hb';
+    return {hb:hb,out:out,diff:diff,be:be,verdict:verdict};
+  };
+  var go=document.getElementById('c-go');
+  if(!go)return;
+  go.addEventListener('click',function(){
+    var err=document.getElementById('c-err'),res=document.getElementById('c-res');
+    var p={nights:v('c-nights'),adults:v('c-adults'),kids:v('c-kids')||0,eat:v('c-eat'),hbA:v('c-hb-a'),hbK:v('c-hb-k')||0,dinA:v('c-din-a'),dinK:v('c-din-k')||0};
+    var msg='';
+    if(p.nights===null||p.adults===null||p.eat===null||p.hbA===null||p.dinA===null)msg='מלאו לילות, מבוגרים, ערבים במלון, תוספת HB למבוגר ומחיר ארוחה בחוץ למבוגר.';
+    else if(p.nights<1||p.adults<1||p.eat<0||p.hbA<0||p.dinA<0||p.kids<0||p.hbK<0||p.dinK<0)msg='הזינו מספרים חיוביים.';
+    else if(p.eat>p.nights)msg='מספר הערבים במלון לא יכול להיות גדול ממספר הלילות.';
+    if(msg){err.textContent=msg;err.style.display='block';res.classList.remove('show');return;}
+    err.style.display='none';
+    var r=window.hbCalc(p);
+    document.getElementById('r-hb').textContent=fmt(r.hb);
+    document.getElementById('r-out').textContent=fmt(r.out);
+    document.getElementById('r-diff').textContent=(r.diff>0?'+':'')+fmt(r.diff);
+    document.getElementById('r-be').textContent=r.be===null?'-':fmt(r.be);
+    var t={hb:'חצי פנסיון משתלם: הוא זול ב-'+fmt(Math.abs(r.diff))+' מארוחות ערב בחוץ.',bb:'BB משתלם יותר: חצי פנסיון יקר ב-'+fmt(Math.abs(r.diff))+' מארוחות ערב בחוץ.',equal:'בערך שווה: ההפרש קטן, ולכן ההחלטה היא של נוחות.'};
+    document.getElementById('c-verdict').textContent=t[r.verdict];
+    res.classList.add('show');
+    if(typeof gtag==='function'){gtag('event','hb_calc_used',{verdict:r.verdict});}
+  });
+})();
+</script>
+<script src="https://israel-hotel.com/js/shortlist.js?v=3" defer></script>
+</body>
+</html>

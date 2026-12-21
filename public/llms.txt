@@ -1,0 +1,71 @@
+# IsraelStay (https://israel-hotel.com/)
+
+> IsraelStay is an independent bilingual (English and Hebrew) Israel hotel recommendation guide, interactive AI trip & neighborhood matcher, and live price-comparison portal covering Tel Aviv, Jerusalem, Eilat, the Dead Sea, Haifa, the Galilee, and the Negev.
+
+## About IsraelStay & Editorial Model
+- Official Website (English): https://israel-hotel.com/
+- Official Website (Hebrew / עברית): https://israel-hotel.com/he/
+- Contact Email: service@automationbymeir.com
+- Coverage: Tel Aviv & Jaffa, Jerusalem, Eilat & Red Sea, Dead Sea (Ein Bokek / Neve Zohar / Ein Gedi), Haifa, Acre (Akko), Caesarea, Nazareth, Safed (Tzfat), Rosh Pina, Golan Heights, and Mitzpe Ramon.
+- Booking Transparency: IsraelStay does not process reservations directly or display hardcoded room rates. We publish honest area comparisons, hotel trade-offs, and interactive planning tools, then link travelers to live availability and prices via booking partners (affiliate disclosure on every page; zero extra cost to travelers).
+- Full Content Digest for AI Engines: https://israel-hotel.com/llms-full.txt
+- XML Sitemap: https://israel-hotel.com/sitemap.xml
+
+## Interactive Planning Tools
+- [AI Trip Match (התאמת טיול חכמה)](https://israel-hotel.com/trip-match.html): 4-question AI tool recommending Israeli regions and hotel styles by vibe, group type, budget, and preferred area, with live price check links.
+- [Israel Neighborhood Matcher (איזו שכונה מתאימה לי?)](https://israel-hotel.com/neighborhood-matcher.html): Interactive comparison of 3 neighborhoods per Israeli city (Jerusalem, Tel Aviv, Haifa, Eilat, Tiberias, Dead Sea, Safed) with pros, cons, walking distances, and transit trade-offs.
+- [Half-Board vs. Bed & Breakfast Calculator (מחשבון חצי פנסיון מול BB)](https://israel-hotel.com/he/half-board-calculator.html): Hebrew calculator computing the break-even point between hotel half-board (HB) upgrades and dining out in Tel Aviv / Israel.
+
+## Hebrew Hotel Guides Hub (מדריכי מלונות בעברית)
+- [Hebrew Hotel Guides Hub (מדריכי מלונות בישראל)](https://israel-hotel.com/hotels/): Central Hebrew hub organizing hotel guides by traveler need and city.
+- [מלונות בירושלים למשפחות: איפה לישון עם ילדים (2026)](https://israel-hotel.com/hotels/jerusalem-family.html): מדריך מעשי לבחירת מלון משפחתי בירושלים: השוואת אזורים (ממילא, מרכז, גבעת רם), 3 מלונות מומלצים למשפחות, וטיפים לשבת, חניה ותחבורה עם ילדים.
+- [מלונות בתל אביב ליד הים: שורה ראשונה או קרוב לחוף? (2026)](https://israel-hotel.com/hotels/tel-aviv-beach.html): איפה לישון בתל אביב כדי להיות באמת ליד הים: ההבדל בין שורה ראשונה לקרוב לחוף, 3 מלונות מומלצים על הטיילת וביפו, וטיפים לחניה ועונות.
+- [מלונות באילת "הכל כלול": מה באמת קיים ומה שווה (2026)](https://israel-hotel.com/hotels/eilat-all-inclusive.html): האמת על
+- [בתי מלון בטיילת תל אביב: מי באמת על הים](https://israel-hotel.com/he/tel-aviv-promenade-hotels.html): אילו מלונות באמת פונים לטיילת והחוף, ההבדלים בין צפון, מרכז ודרום הטיילת, ומה לבדוק לפני שמזמינים חדר עם נוף לים.
+- [מלונות בתל אביב על הים בחצי פנסיון: החשבון האמיתי](https://israel-hotel.com/he/tel-aviv-beach-half-board.html): מלון חצי פנסיון בתל אביב: מה זה HB לעומת BB, מה כלול בארוחת הערב, איפה מוצאים חבילות על הים, ואיך מחשבים אם זה משתלם לכם.
+- [מלון בוטיק על הים בתל אביב: איפה באמת](https://israel-hotel.com/he/tel-aviv-beach-boutique.html): מלונות הבוטיק הטובים ביותר ליד הים בתל אביב לא דווקא על הטיילת - הם ביפו, נווה צדק והרחובות הסמוכים. ככה בוחרים נכון.
+- [דירת נופש ליד הים בתל אביב: המדריך הזהיר](https://israel-hotel.com/he/tel-aviv-beach-apartments.html): דירות נופש ליד הים בתל אביב: למי זה מתאים, איפה לחפש, ומה חובה לבדוק לפני שמשלמים - מרחק אמיתי, דמי ניקיון וביטולים.
+
+## English Hotel & Travel Guides
+- [All Israel Travel Guides & Blog](https://israel-hotel.com/blog.html): Complete index of 26 English guides covering hotels, neighborhoods, food, nature, and itineraries across Israel.
+
+### Eilat & Red Sea Hotels
+- [Best 5-Star Hotels in Eilat](https://israel-hotel.com/articles/eilat-5-star-hotels.html): Where Eilat
+- [Eilat All-Inclusive Resorts](https://israel-hotel.com/articles/eilat-all-inclusive.html): What Eilat all-inclusive packages really cover, who they suit, and the simple math for deciding if the upgrade pays for itself.
+- [Eilat Family Resorts](https://israel-hotel.com/articles/eilat-family-resorts.html): How to pick an Eilat family resort that actually fits your kids - pools, clubs, rooms and the Red Sea days beyond the hotel.
+- [Top 5 Luxury Retreats in Eilat](https://israel-hotel.com/articles/eilat-resorts.html): Escape to the Red Sea with our curated list of the most luxurious and relaxing resort experiences in southern Israel.
+- [The Coral Reefs of Eilat: A Diver's Paradise](https://israel-hotel.com/articles/article-12.html): A practical guide to Eilat. Walk off the beach onto a living coral reef - snorkeling, wrecks and the Red Sea
+
+### Tel Aviv & Jaffa
+- [The Ultimate Tel Aviv Weekend Itinerary](https://israel-hotel.com/articles/tel-aviv-itinerary.html): Discover the vibrant nightlife, stunning Bauhaus architecture, and world-class culinary scene.
+- [The Best Vegan Restaurants in Tel Aviv](https://israel-hotel.com/articles/article-14.html): A practical guide to Tel Aviv. Markets, vegan shawarma and the street-food capital of plant-based eating.
+- [Tel Aviv Museum of Art: A Guide for Art Lovers](https://israel-hotel.com/articles/article-16.html): A practical guide to the Tel Aviv Museum of Art. Israel
+- [Jaffa's Best Hummus and Street Food Spots](https://israel-hotel.com/articles/article-21.html): A practical guide to Jaffa. The hummus institutions, shakshuka pans and flea-market grazing of Tel Aviv
+
+### Jerusalem
+- [Where to Stay in Ancient Jerusalem](https://israel-hotel.com/articles/jerusalem-boutique.html): A comprehensive review of the best boutique hotels within walking distance of the Old City walls.
+- [A Culinary Tour of Mahane Yehuda Market](https://israel-hotel.com/articles/article-8.html): A practical guide to Jerusalem. Rugelach, halva, sabich and late-night bars - how to eat your way through the Shuk.
+- [The Israel Museum: Home of the Dead Sea Scrolls](https://israel-hotel.com/articles/article-22.html): A practical guide to the Israel Museum. The Dead Sea Scrolls, the Second Temple model, and why to go before the Old City.
+
+### Dead Sea & Negev Desert
+- [Exploring the Dead Sea's Healing Waters](https://israel-hotel.com/articles/article-4.html): A practical guide to the Dead Sea. Float, mud, repeat - plus Masada, Ein Gedi and the practical stuff nobody tells you.
+- [Luxury Spa Retreats at the Dead Sea](https://israel-hotel.com/articles/article-10.html): A practical guide to the Dead Sea. Floats, mud wraps and medical-grade sunshine - how to do the world
+- [Masada: Sunrise over the Ancient Fortress](https://israel-hotel.com/articles/article-6.html): A practical guide to Masada. Snake Path at dawn or cable car after breakfast - how to do Herod
+- [Ein Gedi Nature Reserve: Waterfalls in the Desert](https://israel-hotel.com/articles/article-18.html): A practical guide to Ein Gedi. Desert waterfalls, ibex on the trails, and the flash-flood rule that matters.
+- [Rappelling in the Ramon Crater](https://israel-hotel.com/articles/article-15.html): A practical guide to the Ramon Crater. Rappel the rim of the world
+
+### North, Haifa & Galilee
+- [Boutique Hotels of the Galilee Region](https://israel-hotel.com/articles/article-20.html): A practical guide to the Galilee. Stone houses, kibbutz guesthouses and cabin balconies - where to stay in the green north.
+- [Haifa: The City on the Slopes of Mount Carmel](https://israel-hotel.com/articles/article-5.html): A practical guide to Haifa. Bahá
+- [The Bahá'í Gardens: A Journey of Symmetry](https://israel-hotel.com/articles/article-19.html): A practical guide to the Bahá
+- [A Day in Acre (Akko): Templar Tunnels and Seafood](https://israel-hotel.com/articles/article-11.html): A practical guide to Acre. Crusader halls underground, a working fishing port, and the north
+- [Caesarea National Park: Roman Ruins by the Sea](https://israel-hotel.com/articles/article-13.html): A practical guide to Caesarea. Herod
+- [Nazareth: History, Churches, and Culinary Delights](https://israel-hotel.com/articles/article-17.html): A practical guide to Nazareth. The Annunciation basilica, an Ottoman old city, and the Galilee
+- [Discovering Safed (Tzfat): The City of Kabbalah](https://israel-hotel.com/articles/article-9.html): A practical guide to Safed. Kabbalah synagogues, a mountain artists
+- [Rosh Pina: A Historic Artist Colony](https://israel-hotel.com/articles/article-23.html): A practical guide to Rosh Pina. An 1882 stone colony turned boutique village - and the perfect base for the upper Galilee.
+- [Hiking the Golan Heights Trails](https://israel-hotel.com/articles/article-7.html): A practical guide to the Golan Heights. Waterfalls, vultures, Crusader ruins and minefield-smart trail rules for Israel
+
+## Site Information & Policies
+- [About IsraelStay](https://israel-hotel.com/about.html): IsraelStay helps travelers choose where to stay in Israel: curated picks, honest guides and live price checks with booking partners.
+- [Contact Us](https://israel-hotel.com/contact.html): Questions about a hotel, a guide, or the site? Contact the IsraelStay team by email.
+- [Privacy Policy & Affiliate Disclosure](https://israel-hotel.com/privacy.html): IsraelStay privacy policy and affiliate disclosure.

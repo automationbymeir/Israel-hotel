@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IsraelStay | התאמת טיול חכמה - איפה לישון בישראל</title>
+    <meta name="description" content="ענו על 4 שאלות קצרות וקבלו המלצה מותאמת אישית: איזה אזור בישראל מתאים לכם, איזה סוג מלון, וקישור לבדיקת מחיר חי.">
+    <link rel="canonical" href="https://israel-hotel.com/trip-match.html">
+    <meta property="og:image" content="https://israel-hotel.com/images/hero.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IsraelStay | התאמת טיול חכמה - איפה לישון בישראל">
+    <meta name="twitter:description" content="ענו על 4 שאלות קצרות וקבלו המלצה מותאמת אישית: איזה אזור בישראל מתאים לכם, איזה סוג מלון, וקישור לבדיקת מחיר חי.">
+    <meta name="twitter:image" content="https://israel-hotel.com/images/hero.png">
+    <link rel="alternate" hreflang="he" href="https://israel-hotel.com/trip-match.html">
+    <link rel="alternate" hreflang="x-default" href="https://israel-hotel.com/trip-match.html">
+<meta property="og:type" content="website">
+    <meta property="og:site_name" content="IsraelStay">
+    <meta property="og:title" content="IsraelStay | התאמת טיול חכמה">
+    <meta property="og:description" content="4 שאלות קצרות והמלצה מותאמת אישית איפה לישון בישראל.">
+    <meta property="og:url" content="https://israel-hotel.com/trip-match.html">
+    <meta property="og:locale" content="he_IL">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHBTHBCLD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4DHBTHBCLD');
+    </script>
+    <style>
+      .tm-wrap { max-width: 860px; margin: 0 auto; padding: 120px 20px 60px; }
+      .tm-head { text-align: center; margin-bottom: 34px; }
+      .tm-head h1 { font-size: 2rem; margin-bottom: 10px; }
+      .tm-head p { color: var(--muted, #666); font-size: 1.05rem; }
+      .tm-q { background: #fff; border: 1px solid #e8e3da; border-radius: 16px; padding: 22px 22px 16px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,.04); }
+      .tm-q h3 { font-size: 1.1rem; margin: 0 0 12px; }
+      .tm-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .tm-chip { border: 1.5px solid #d8d2c6; background: #fff; border-radius: 999px; padding: 9px 18px; font-size: .98rem; cursor: pointer; transition: all .15s; font-family: inherit; }
+      .tm-chip:hover { border-color: #b0986c; }
+      .tm-chip.on { background: #1f3b2c; color: #fff; border-color: #1f3b2c; }
+      .tm-free { width: 100%; border: 1px solid #e0dacb; border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 1rem; resize: vertical; min-height: 70px; }
+      .tm-submit { display: block; width: 100%; max-width: 420px; margin: 26px auto 0; background: #1f3b2c; color: #fff; border: none; border-radius: 14px; padding: 16px 20px; font-size: 1.15rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+      .tm-submit:disabled { opacity: .6; cursor: wait; }
+      .tm-note { text-align: center; color: #888; font-size: .85rem; margin-top: 12px; }
+      .tm-loading { text-align: center; padding: 40px 0; display: none; }
+      .tm-loading i { font-size: 2rem; color: #1f3b2c; }
+      .tm-results { display: none; margin-top: 10px; }
+      .tm-summary { background: #f5f1e8; border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; font-size: 1.02rem; line-height: 1.7; }
+      .tm-card { background: #fff; border: 1px solid #e8e3da; border-radius: 16px; padding: 22px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.05); }
+      .tm-card h3 { margin: 0 0 6px; font-size: 1.25rem; }
+      .tm-card .tm-htype { color: #b0986c; font-size: .92rem; font-weight: 600; margin-bottom: 10px; }
+      .tm-card .tm-why { color: #444; line-height: 1.7; margin-bottom: 14px; }
+      .tm-cta { display: inline-block; background: #1f3b2c; color: #fff !important; text-decoration: none; border-radius: 10px; padding: 11px 22px; font-weight: 600; }
+      .tm-err { display: none; background: #fdf0ee; border: 1px solid #f0c9c0; color: #9a3226; border-radius: 12px; padding: 16px 18px; margin-top: 18px; }
+      .tm-restart { display: block; margin: 26px auto 0; background: none; border: 1.5px solid #1f3b2c; color: #1f3b2c; border-radius: 999px; padding: 10px 26px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+    </style>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://israel-hotel.com/trip-match.html#app",
+      "name": "IsraelStay - התאמת טיול חכמה (AI Trip Match)",
+      "url": "https://israel-hotel.com/trip-match.html",
+      "description": "ענו על 4 שאלות קצרות וקבלו המלצה מותאמת אישית: איזה אזור בישראל מתאים לכם, איזה סוג מלון, וקישור לבדיקת מחיר חי.",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "he",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ILS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IsraelStay",
+        "url": "https://israel-hotel.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "בית",
+          "item": "https://israel-hotel.com/he/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "התאמת טיול חכמה"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/he/" class="logo">
+            <i class="fa-solid fa-hotel"></i> IsraelStay.
+        </a>
+        <button class="nav-toggle" aria-label="Open menu" onclick="var n=this.parentNode.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));if(!n.dataset.w){n.dataset.w=1;n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})}"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="/he/">בית</a>
+            <a href="/hotels/">מלונות</a>
+            <a href="blog.html">בלוג</a>
+            <a href="/" hreflang="en" class="lang-toggle">EN</a>
+        </div>
+    </nav>
+
+    <main class="tm-wrap">
+        <div class="tm-head">
+            <h1>התאמת טיול חכמה</h1>
+            <p>4 שאלות קצרות, והבינה המלאכותית שלנו תמליץ לכם איפה לישון בישראל - עם קישור לבדיקת מחיר חי.</p>
+        </div>
+
+        <form id="tmForm">
+            <div class="tm-q">
+                <h3>1. מה האווירה שאתם מחפשים?</h3>
+                <div class="tm-chips" data-q="vibe">
+                    <button type="button" class="tm-chip" data-v="ים ורגיעה">ים ורגיעה</button>
+                    <button type="button" class="tm-chip" data-v="עיר תוססת ואוכל">עיר תוססת ואוכל</button>
+                    <button type="button" class="tm-chip" data-v="טבע וטיולים">טבע וטיולים</button>
+                    <button type="button" class="tm-chip" data-v="תרבות ומורשת">תרבות ומורשת</button>
+                    <button type="button" class="tm-chip" data-v="ספא ופינוק">ספא ופינוק</button>
+                </div>
+            </div>
+            <div class="tm-q">
+                <h3>2. עם מי יוצאים?</h3>
+                <div class="tm-chips" data-q="who">
+                    <button type="button" class="tm-chip" data-v="זוג">זוג</button>
+                    <button type="button" class="tm-chip" data-v="משפחה עם ילדים">משפחה עם ילדים</button>
+                    <button type="button" class="tm-chip" data-v="חברים">חברים</button>
+                    <button type="button" class="tm-chip" data-v="לבד">לבד</button>
+                </div>
+            </div>
+            <div class="tm-q">
+                <h3>3. מה התקציב ללילה?</h3>
+                <div class="tm-chips" data-q="budget">
+                    <button type="button" class="tm-chip" data-v="חסכוני (עד 500 ש&quot;ח)">חסכוני</button>
+                    <button type="button" class="tm-chip" data-v="בינוני (500-1000 ש&quot;ח)">בינוני</button>
+                    <button type="button" class="tm-chip" data-v="יוקרה (מעל 1000 ש&quot;ח)">יוקרה</button>
+                </div>
+            </div>
+            <div class="tm-q">
+                <h3>4. אזור מועדף?</h3>
+                <div class="tm-chips" data-q="region">
+                    <button type="button" class="tm-chip" data-v="לא משנה">לא משנה</button>
+                    <button type="button" class="tm-chip" data-v="צפון">צפון</button>
+                    <button type="button" class="tm-chip" data-v="מרכז">מרכז</button>
+                    <button type="button" class="tm-chip" data-v="ירושלים והסביבה">ירושלים והסביבה</button>
+                    <button type="button" class="tm-chip" data-v="דרום ואילת">דרום ואילת</button>
+                </div>
+            </div>
+            <div class="tm-q">
+                <h3>משהו נוסף שחשוב לכם? (לא חובה)</h3>
+                <textarea class="tm-free" id="tmFree" placeholder="למשל: מלון עם בריכה לילדים, קרוב לכותל, שקט לרגיעה..."></textarea>
+            </div>
+            <button type="submit" class="tm-submit" id="tmSubmit"><i class="fa-solid fa-wand-magic-sparkles"></i> מצאו לי את המלון המושלם</button>
+            <p class="tm-note">ההמלצות נוצרות על ידי AI לצורכי התמצאות; בדקו פרטים ומחירים אצל ספק ההזמנה.</p>
+        </form>
+
+        <div class="tm-loading" id="tmLoading">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <p>מעבדים את ההעדפות שלכם...</p>
+        </div>
+
+        <div class="tm-results" id="tmResults">
+            <div class="tm-summary" id="tmSummary"></div>
+            <div id="tmCards"></div>
+            <button class="tm-restart" id="tmRestart"><i class="fa-solid fa-rotate-right"></i> התאמה מחדש</button>
+        </div>
+
+        <div class="tm-err" id="tmErr">
+            לא הצלחנו לייצר המלצה כרגע. נסו שוב בעוד רגע, או <a href="/hotels/" style="color:#9a3226;text-decoration:underline;">עיינו במדריכי המלונות שלנו</a>.
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fa-solid fa-hotel"></i> IsraelStay.</h3>
+                <p>המלצות מלונות חכמות בישראל: בוחרים אזור, מבינים למה, ומשווים מחיר חי אצל ספקי ההזמנות.</p>
+            </div>
+            <div class="footer-links">
+                <h4>יעדים</h4>
+                <a href="hotels/tel-aviv-beach.html">מלונות בתל אביב</a>
+                <a href="hotels/jerusalem-family.html">מלונות בירושלים</a>
+                <a href="hotels/eilat-all-inclusive.html">מלונות באילת</a>
+                <a href="articles/article-4.html">מלונות בים המלח</a>
+            </div>
+            <div class="footer-links">
+                <h4>האתר</h4>
+                <a href="about.html">אודות</a>
+                <a href="blog.html">מדריכי טיול</a>
+                <a href="privacy.html">מדיניות פרטיות</a>
+                <a href="contact.html">צור קשר</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>האתר משתמש בקישורי שותפים; ייתכן שנקבל עמלה על הזמנות, בלי עלות נוספת לכם.</p>
+            <p>&copy; 2026 IsraelStay. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script type="module">
+      var answers = { vibe: '', who: '', budget: '', region: '' };
+      document.querySelectorAll('.tm-chips').forEach(function (group) {
+        group.addEventListener('click', function (e) {
+          var chip = e.target.closest('.tm-chip');
+          if (!chip) return;
+          group.querySelectorAll('.tm-chip').forEach(function (c) { c.classList.remove('on'); });
+          chip.classList.add('on');
+          answers[group.getAttribute('data-q')] = chip.getAttribute('data-v');
+        });
+      });
+
+      function showErr(e) {
+        document.getElementById('tmErr').setAttribute('data-dbg', (e && e.message) ? e.message.slice(0,300) : String(e||''));
+        document.getElementById('tmErr').style.display = 'block';
+        document.getElementById('tmLoading').style.display = 'none';
+        document.getElementById('tmSubmit').disabled = false;
+      }
+
+      function parseJsonLoose(text) {
+        var t = (text || '').trim().replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '');
+        var i = t.indexOf('{'); var j = t.lastIndexOf('}');
+        if (i >= 0 && j > i) t = t.slice(i, j + 1);
+        return JSON.parse(t);
+      }
+
+      function buildPrompt() {
+        return 'אתה מומחה תיירות בישראל. בהתבסס על ההעדפות הבאות של מטייל, המלץ על 3 יעדים/אזורים בישראל שמתאימים ללינה. ' +
+          'העדפות: אווירה: ' + answers.vibe + '; עם מי: ' + answers.who + '; תקציב ללילה: ' + answers.budget + '; אזור: ' + answers.region +
+          (document.getElementById('tmFree').value.trim() ? '; הערות: ' + document.getElementById('tmFree').value.trim() : '') + '. ' +
+          'החזר אך ורק JSON תקין במבנה: {"summary": "משפט-שניים בעברית שמסביר את ההתאמה הכללית", "recommendations": [{"destination": "שם יעד בעברית", "hotelType": "סוג המלון המומלץ בעברית", "why": "2-3 משפטים בעברית למה זה מתאים", "searchTerm": "שם לחיפוש מלונות באנגלית, למשל Eilat או Tel Aviv"}]}. ' +
+          'ללא markdown, ללא הסברים מחוץ ל-JSON.';
+      }
+
+      async function askGemini() {
+        var cfgResp = await fetch('/__/firebase/init.json');
+        var firebaseConfig = await cfgResp.json();
+        var appMod = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js');
+        var aiMod = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-ai.js');
+        var app = appMod.initializeApp(firebaseConfig);
+        var acMod = await import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app-check.js');
+        var appCheck = acMod.initializeAppCheck(app, { provider: new acMod.ReCaptchaEnterpriseProvider('6LfMdL4tAAAAAAK2CPlWQ8f94uppEViJ79QWMIyX'), isTokenAutoRefreshEnabled: true });
+        for (var t = 0; t < 3; t++) {
+          try { await acMod.getToken(appCheck); break; }
+          catch (e) { console.warn('AppCheck token warm-up attempt ' + (t + 1) + ' failed', e); await new Promise(function (r) { setTimeout(r, 1200 * (t + 1)); }); }
+        }
+        var ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
+        var prompt = buildPrompt();
+        var models = ['gemini-3.6-flash', 'gemini-2.5-flash'];
+        var lastErr = null;
+        for (var m = 0; m < models.length; m++) {
+          try {
+            var model = aiMod.getGenerativeModel(ai, { model: models[m] });
+            var acc = null;
+            for (var attempt = 0; attempt < 3; attempt++) {
+              try {
+                var streamResult = await model.generateContentStream(prompt);
+                acc = '';
+                for await (var chunk of streamResult.stream) { acc += chunk.text(); }
+                if (acc.trim()) break;
+              }
+              catch (e2) { await new Promise(function (r) { setTimeout(r, 1500 * (attempt + 1)); }); if (attempt === 2) throw e2; }
+            }
+            if (!acc || !acc.trim()) throw new Error('empty stream');
+            return acc;
+          } catch (e) { lastErr = e; try { (window._tmErrs = window._tmErrs || []).push(models[m] + ' :: ' + (e && e.message ? e.message.slice(0,250) : String(e))); } catch (x) {} }
+        }
+        throw lastErr;
+      }
+
+      document.getElementById('tmForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!answers.vibe || !answers.who || !answers.budget) {
+          alert('נא לענות לפחות על שאלות 1-3 כדי שנוכל להתאים.');
+          return;
+        }
+        var btn = document.getElementById('tmSubmit');
+        btn.disabled = true;
+        document.getElementById('tmErr').style.display = 'none';
+        document.getElementById('tmLoading').style.display = 'block';
+        if (typeof trackEvent === 'function') trackEvent('trip_match_submit', { vibe: answers.vibe, who: answers.who, budget: answers.budget, region: answers.region });
+        try {
+          var text = await askGemini();
+          var data = parseJsonLoose(text);
+          var recs = (data.recommendations || []).slice(0, 3);
+          if (!recs.length) throw new Error('empty');
+          document.getElementById('tmSummary').textContent = data.summary || '';
+          var html = '';
+          recs.forEach(function (r, idx) {
+            var url = (typeof buildHotellookUrl === 'function') ? buildHotellookUrl({ destination: r.searchTerm || r.destination, subId: 'trip_match' }) : '#';
+            html += '<div class="tm-card"><h3>' + (idx + 1) + '. ' + r.destination + '</h3>' +
+              '<div class="tm-htype">' + (r.hotelType || '') + '</div>' +
+              '<div class="tm-why">' + (r.why || '') + '</div>' +
+              '<a class="tm-cta" href="https://israel-hotel.com/'&#32;+&#32;url&#32;+&#32;'" target="_blank" rel="noopener sponsored" data-dest="' + (r.searchTerm || r.destination) + '"><i class="fa-solid fa-magnifying-glass-dollar"></i> בדקו מחירים ב' + r.destination + '</a></div>';
+          });
+          document.getElementById('tmCards').innerHTML = html;
+          document.querySelectorAll('.tm-cta').forEach(function (a) {
+            a.addEventListener('click', function () {
+              if (typeof trackEvent === 'function') trackEvent('affiliate_click', { destination: a.getAttribute('data-dest'), placement: 'trip_match', sub_id: 'trip_match' });
+            });
+          });
+          if (typeof trackEvent === 'function') trackEvent('trip_match_result', { count: recs.length });
+          document.getElementById('tmLoading').style.display = 'none';
+          document.getElementById('tmResults').style.display = 'block';
+          document.getElementById('tmResults').scrollIntoView({ behavior: 'smooth' });
+        } catch (err) {
+          console.error('TripMatch error', err);
+          showErr(err);
+        }
+      });
+
+      document.getElementById('tmRestart').addEventListener('click', function () {
+        document.getElementById('tmResults').style.display = 'none';
+        document.getElementById('tmSubmit').disabled = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+<script src="https://israel-hotel.com/js/shortlist.js?v=3" defer></script>
+</body>
+</html>
