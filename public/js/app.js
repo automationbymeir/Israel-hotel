@@ -9,15 +9,25 @@ function trackEvent(name, params) {
 }
 
 function buildHotellookUrl(opts) {
+    if (typeof window.buildIsraelStayUrl === 'function') {
+        return window.buildIsraelStayUrl(opts || {});
+    }
+    var dest = (opts && opts.destination) || 'Tel Aviv';
+    var d = String(dest).toLowerCase();
+    var target = 'https://www.klook.com/en-US/destination/c191-tel-aviv/3-hotel/';
+    if (/jerusalem|mamilla|orient|rehavia|colony|mahane|kotel/.test(d)) target = 'https://www.klook.com/en-US/destination/c192-jerusalem/3-hotel/';
+    else if (/eilat|coral|red\s?sea|royal\s?beach|lagoon/.test(d)) target = 'https://www.klook.com/en-US/destination/c524-eilat/3-hotel/';
+    else if (/dead\s?sea|ein\s?bokek|masada/.test(d)) target = 'https://www.klook.com/en-US/search/result/?query=Dead+Sea+Israel+hotel';
+    else if (!/tel[\s-]?aviv|neve|frishman|promenade|jaffa/.test(d) && d !== 'israel') target = 'https://www.klook.com/en-US/search/result/?query=' + encodeURIComponent(dest + ' Israel hotel');
+
     var params = new URLSearchParams();
-    params.set('destination', (opts && opts.destination) || 'Tel Aviv');
-    if (opts && opts.checkin) params.set('checkin', opts.checkin);
-    if (opts && opts.checkout) params.set('checkout', opts.checkout);
-    params.set('adults', (opts && opts.adults) || '2');
-    var marker = TRAVELPAYOUTS_MARKER + (opts && opts.subId ? '.' + opts.subId : '');
-    params.set('marker', marker);
+    params.set('campaign_id', '137');
+    params.set('marker', TRAVELPAYOUTS_MARKER);
+    params.set('p', '4110');
+    if (opts && opts.subId) params.set('sub_id', String(opts.subId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 48));
     params.set('trs', TRAVELPAYOUTS_TRS);
-    return 'https://search.hotellook.com/hotels?' + params.toString();
+    params.set('u', target);
+    return 'https://tp.media/r?' + params.toString();
 }
 
 function initDates() {

@@ -59,8 +59,8 @@
     <p style="padding:60px 0;text-align:center;color:var(--muted);">טוען את המדריך השבועי...</p>
   </main>
 
-  <script src="/js/stays-data.js?v=4"></script>
-  <script src="/js/app.js?v=4"></script>
+  <script src="/js/stays-data.js?v=6"></script>
+  <script src="/js/app.js?v=6"></script>
   <script src="/js/firebase-account.js?v=4"></script>
   <script>
     var wgLang = 'he';
@@ -115,6 +115,16 @@
           p.faq.map(function (f) {
             return '<div class="wg-faq"><strong style="display:block;margin-bottom:4px;">' + esc(he ? f.qHe : f.qEn) + '</strong><div style="font-size:0.9rem;color:var(--muted);">' + esc(he ? f.aHe : f.aEn) + '</div></div>';
           }).join('') + '</section>'
+        ) : '') +
+        (window.IS_TRIP_EXTRAS && window.buildTpPartnerLink ? (
+          '<section class="wg-section"><h2>' + (he ? 'משלימים את החופשה (שותפים מאומתים)' : 'Complete Your Trip (Verified Partners)') + '</h2>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">' +
+          window.IS_TRIP_EXTRAS.map(function (x) {
+            var u = window.buildTpPartnerLink(x.program, x.targetUrl, 'wg_' + x.id);
+            return '<a class="guide-tile" style="padding:16px;" href="' + esc(u) + '" target="_blank" rel="nofollow sponsored noopener">' +
+              '<div><div class="guide-kicker">' + esc(he ? x.badgeHe : x.badgeEn) + '</div><h3 style="font-size:0.95rem;">' + esc(he ? x.titleHe : x.titleEn) + '</h3></div>' +
+              '<div class="guide-foot">' + esc(he ? x.ctaHe : x.ctaEn) + '</div></a>';
+          }).join('') + '</div></section>'
         ) : '') +
         '<div style="margin-top:34px;padding-top:20px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
           '<a href="/blog.html" class="util-pill">' + (he ? '← חזרה לכל המדריכים בבלוג' : '← Back to all blog guides') + '</a>' +

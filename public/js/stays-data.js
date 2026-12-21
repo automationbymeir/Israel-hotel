@@ -213,17 +213,110 @@
     { id: 'galilee', img: '/images/stays/stay-galilee.webp', he: 'הגליל והצפון', en: 'Upper Galilee', subHe: 'ראש פינה, אחוזות אבן וכרמים', subEn: 'Rosh Pina stone estates & vineyards' }
   ];
 
-  window.buildIsraelStayUrl = function (opts) {
-    var p = new URLSearchParams();
-    p.set('destination', (opts && opts.destination) || 'Tel Aviv');
-    if (opts && opts.checkin) p.set('checkin', opts.checkin);
-    if (opts && opts.checkout) p.set('checkout', opts.checkout);
-    p.set('adults', String((opts && opts.adults) || 2));
-    var sub = opts && opts.subId ? '.' + String(opts.subId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40) : '';
-    p.set('marker', window.IS_MARKER + sub);
-    p.set('trs', window.IS_TRS);
-    return 'https://search.hotellook.com/hotels?' + p.toString();
+  window.IS_TP_PROGRAMS = {
+    klook: { campaign_id: '137', p: '4110' },
+    kkday: { campaign_id: '633', p: '9074' },
+    welcomePickups: { campaign_id: '627', p: '8919' },
+    airalo: { campaign_id: '541', p: '8310' },
+    localrent: { campaign_id: '87', p: '2043' }
   };
+
+  window.buildTpPartnerLink = function (programKey, targetUrl, subId) {
+    var prog = window.IS_TP_PROGRAMS[programKey] || window.IS_TP_PROGRAMS.klook;
+    var p = new URLSearchParams();
+    p.set('campaign_id', prog.campaign_id);
+    p.set('marker', window.IS_MARKER);
+    p.set('p', prog.p);
+    if (subId) p.set('sub_id', String(subId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 48));
+    p.set('trs', window.IS_TRS);
+    p.set('u', targetUrl);
+    return 'https://tp.media/r?' + p.toString();
+  };
+
+  window.resolveKlookHotelTarget = function (destination) {
+    var d = String(destination || '').toLowerCase();
+    if (/tel[\s-]?aviv|neve\s?tzedek|frishman|promenade|jaffa|old\s?north|rooftop|dan\s?tel/.test(d)) {
+      return 'https://www.klook.com/en-US/destination/c191-tel-aviv/3-hotel/';
+    }
+    if (/jerusalem|mamilla|orient|rehavia|german\s?colony|mahane|kotel|old\s?city/.test(d)) {
+      return 'https://www.klook.com/en-US/destination/c192-jerusalem/3-hotel/';
+    }
+    if (/eilat|coral|red\s?sea|royal\s?beach|lagoon/.test(d)) {
+      return 'https://www.klook.com/en-US/destination/c524-eilat/3-hotel/';
+    }
+    if (/dead\s?sea|ein\s?bokek|nevo|masada/.test(d)) {
+      return 'https://www.klook.com/en-US/search/result/?query=Dead+Sea+Israel+hotel';
+    }
+    if (/galilee|rosh\s?pina|safed|tzfat|tiberias|golan|haifa|acre|akko|nazareth/.test(d)) {
+      return 'https://www.klook.com/en-US/search/result/?query=' + encodeURIComponent(destination.trim() + ' Israel hotel');
+    }
+    if (d && d !== 'israel' && d !== 'all') {
+      return 'https://www.klook.com/en-US/search/result/?query=' + encodeURIComponent(destination.trim() + ' Israel hotel');
+    }
+    return 'https://www.klook.com/en-US/destination/c191-tel-aviv/3-hotel/';
+  };
+
+  window.buildIsraelStayUrl = function (opts) {
+    var dest = (opts && opts.destination) || 'Tel Aviv';
+    var sub = (opts && opts.subId) || 'stay_cta';
+    var target = window.resolveKlookHotelTarget(dest);
+    return window.buildTpPartnerLink('klook', target, sub);
+  };
+
+  window.IS_TRIP_EXTRAS = [
+    {
+      id: 'welcome-pickups',
+      program: 'welcomePickups',
+      badgeHe: 'הסעה פרטית מנתב״ג',
+      badgeEn: 'Ben Gurion Airport Pickup',
+      titleHe: 'הסעה פרטית מהשדה ישר למלון',
+      titleEn: 'Private Ben Gurion Airport Transfer',
+      descHe: 'נהג שמחכה בטרמינל עם שלט, עוקב אחרי שעת הנחיתה ולוקח ישירות למלון בתל אביב או ירושלים במחיר קבוע.',
+      descEn: 'Meet-and-greet driver tracking your flight at TLV Airport with flat-rate rides straight to Tel Aviv or Jerusalem hotels.',
+      ctaHe: 'להזמנת הסעה ב-Welcome Pickups ←',
+      ctaEn: 'Book Welcome Pickups →',
+      targetUrl: 'https://www.welcomepickups.com/tel-aviv/'
+    },
+    {
+      id: 'klook-tours',
+      program: 'klook',
+      badgeHe: 'סיורים ואטרקציות',
+      badgeEn: 'Top Israel Tours',
+      titleHe: 'סיורי יום למצדה, ים המלח וירושלים',
+      titleEn: 'Masada, Dead Sea & Jerusalem Day Tours',
+      descHe: 'סיורים מודרכים, שייט באילת, טעימות בשווקים ואטרקציות עם אישור מיידי וביטול גמיש.',
+      descEn: 'Instant-confirmation day trips from Tel Aviv & Jerusalem to Masada, Dead Sea, Galilee and culinary tours.',
+      ctaHe: 'לסיורים ואטרקציות ב-Klook ←',
+      ctaEn: 'Explore Klook Israel Tours →',
+      targetUrl: 'https://www.klook.com/en-US/destination/c192-jerusalem/'
+    },
+    {
+      id: 'localrent-cars',
+      program: 'localrent',
+      badgeHe: 'השכרת רכב בישראל',
+      badgeEn: 'Israel Car Rental',
+      titleHe: 'השכרת רכב שקופה לצפון, ים המלח ואילת',
+      titleEn: 'Transparent Car Rentals Across Israel',
+      descHe: 'השוואת רכבים מחברות מקומיות בנתב״ג, תל אביב ואילת בלי אותיות קטנות ועם תנאי ביטוח ברורים.',
+      descEn: 'Pick up at TLV Airport, Tel Aviv or Eilat for Galilee wineries, Dead Sea drives and Golan trails.',
+      ctaHe: 'להשוואת רכבים ב-Localrent ←',
+      ctaEn: 'Compare Cars on Localrent →',
+      targetUrl: 'https://localrent.com/en/israel/'
+    },
+    {
+      id: 'airalo-esim',
+      program: 'airalo',
+      badgeHe: 'גלישה מרגע הנחיתה',
+      badgeEn: 'Instant Israel eSIM',
+      titleHe: 'חבילת גלישה eSIM לישראל (למבקרים מחו״ל)',
+      titleEn: 'Instant 5G Israel eSIM by Airalo',
+      descHe: 'מתחברים לאינטרנט מיד בנחיתה בנתב״ג בלי להחליף סים פיזי ובלי דמי נדידה יקרים.',
+      descEn: 'Land at Ben Gurion Airport already connected with affordable prepaid 5G data and zero roaming fees.',
+      ctaHe: 'לחבילות Israel eSIM ב-Airalo ←',
+      ctaEn: 'Get Airalo Israel eSIM →',
+      targetUrl: 'https://www.airalo.com/israel-esim'
+    }
+  ];
 
   window.buildGoogleMapsUrl = function (st) {
     if (!st) return 'https://www.google.com/maps/search/?api=1&query=Israel+Hotels';

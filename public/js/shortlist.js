@@ -31,13 +31,13 @@
   function shortUrl(url) {
     try {
       var u = new URL(url);
-      var m = u.searchParams.get('marker') || '';
-      var parts = m.split('.');
-      var sub = parts.length > 1 ? parts.slice(1).join('.') : '';
-      sub = ('shortlist_' + sub).replace(/_+$/, '').slice(0, 48);
-      u.searchParams.set('marker', '720382.' + sub);
-      u.searchParams.set('trs', '520067');
-      return u.toString();
+      if (u.hostname.indexOf('tp.media') >= 0) {
+        u.searchParams.set('marker', '720382');
+        u.searchParams.set('trs', '520067');
+        u.searchParams.set('sub_id', 'shortlist_click');
+        return u.toString();
+      }
+      return url;
     } catch (e) { return url; }
   }
 
@@ -88,7 +88,7 @@
   }
 
   function decorate(root) {
-    (root || document).querySelectorAll('a[href*="hotellook.com"]').forEach(function (a) {
+    (root || document).querySelectorAll('a[href*="tp.media/r?campaign_id=137"], a[href*="hotellook.com"]').forEach(function (a) {
       if (a.getAttribute('data-ih-sl') || a.closest('.no-sl-decorate, .modal-cta-row, .is-home-shell')) return;
       a.setAttribute('data-ih-sl', '1');
       var b = document.createElement('button');

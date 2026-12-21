@@ -156,7 +156,7 @@
       var dest = r.searchTerm || r.destination;
       var url = (typeof buildHotellookUrl === 'function')
         ? buildHotellookUrl({ destination: dest, subId: 'trip_match' })
-        : ('https://search.hotellook.com/hotels?destination=' + encodeURIComponent(dest) + '&marker=720382.trip_match&trs=520067');
+        : ('https://tp.media/r?campaign_id=137&marker=720382&p=4110&sub_id=trip_match&trs=520067&u=' + encodeURIComponent('https://www.klook.com/en-US/search/result/?query=' + dest + ' Israel hotel'));
       html += '<div class="tm-card">' +
         '<h3>' + (idx + 1) + '. ' + esc(r.destination) + '</h3>' +
         '<div class="tm-htype">' + esc(r.hotelType || '') + '</div>' +

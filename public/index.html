@@ -312,6 +312,16 @@
     </div>
   </section>
 
+  <!-- Trip Essentials — Connected Verified Travelpayouts Partners (Welcome Pickups, Klook, Localrent, Airalo) -->
+  <section class="band-soft" id="tripExtrasBand">
+    <div class="band-inner">
+      <span class="weekly-badge">✦ Verified Israel Travel Partners · Zero Markup</span>
+      <h2 style="font-size:1.45rem;font-weight:800;letter-spacing:-0.02em;">Complete your Israel trip in one place</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">Private Ben Gurion Airport pickups, instant 5G Israel eSIM, top day tours and transparent local car rentals.</p>
+      <div class="guides-grid" id="tripExtrasGrid"></div>
+    </div>
+  </section>
+
   <section class="band-white" id="guides">
     <div class="band-inner">
       <h2 style="font-size:1.45rem;font-weight:800;letter-spacing:-0.02em;">Planning tools &amp; verified hubs before you book</h2>
@@ -391,10 +401,22 @@
     <div class="modal-card" id="modalCard"></div>
   </div>
 
-  <script src="/js/stays-data.js?v=5"></script>
-  <script src="/js/israel-gmaps.js?v=5"></script>
-  <script src="/js/app.js?v=5"></script>
-  <script src="/js/firebase-account.js?v=5"></script>
-  <script src="/js/home-app.js?v=5"></script>
+  <script src="/js/stays-data.js?v=6"></script>
+  <script src="/js/israel-gmaps.js?v=6"></script>
+  <script src="/js/app.js?v=6"></script>
+  <script src="/js/firebase-account.js?v=6"></script>
+  <script src="/js/home-app.js?v=6"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var g = document.getElementById('tripExtrasGrid');
+      if (!g || !window.IS_TRIP_EXTRAS || !window.buildTpPartnerLink) return;
+      g.innerHTML = window.IS_TRIP_EXTRAS.map(function (x) {
+        var href = window.buildTpPartnerLink(x.program, x.targetUrl, 'home_en_' + x.id);
+        return '<a class="guide-tile" href="' + href + '" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{partner:\'' + x.id + '\',placement:\'home_extras_en\'});">' +
+          '<div><div class="guide-kicker">' + x.badgeEn + '</div><h3>' + x.titleEn + '</h3><p>' + x.descEn + '</p></div>' +
+          '<div class="guide-foot">' + x.ctaEn + '</div></a>';
+      }).join('');
+    });
+  </script>
 </body>
 </html>

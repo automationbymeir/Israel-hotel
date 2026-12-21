@@ -427,16 +427,24 @@
         '<div class="modal-cta-row">' +
           '<div>' +
             '<div style="font-size:0.78rem;color:var(--muted);">' + (he ? 'מסונכרן לחיפוש שלכם:' : 'Synced to your dates:') + ' ' + esc(S.dateLabel) + ' · ' + esc(guestsTxt) + '</div>' +
-            '<div style="font-size:1.08rem;font-weight:800;">' + (he ? ('החל מ-₪' + st.price.toLocaleString('he-IL') + ' ללילה') : ('From $' + Math.round(st.price / 3.65) + ' / night')) + ' <span style="font-size:0.78rem;font-weight:400;color:var(--muted);">(' + (he ? 'מחיר סופי אצל הספק' : 'live partner rate') + ')</span></div>' +
+            '<div style="font-size:1.08rem;font-weight:800;">' + (he ? ('החל מ-₪' + st.price.toLocaleString('he-IL') + ' ללילה') : ('From $' + Math.round(st.price / 3.65) + ' / night')) + ' <span style="font-size:0.78rem;font-weight:400;color:var(--muted);">(' + (he ? 'זמינות חיה ב-Klook Hotels' : 'live rates on Klook Hotels') + ')</span></div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
             '<a href="' + esc(window.buildGoogleMapsUrl ? window.buildGoogleMapsUrl(st) : 'https://maps.google.com') + '" target="_blank" rel="noopener" class="util-pill">' +
               '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
-              '<span>' + (he ? 'מיקום ב-Google Maps' : 'Open in Google Maps') + '</span>' +
+              '<span>' + (he ? 'מיקום ב-Google Maps' : 'Google Maps') + '</span>' +
             '</a>' +
-            '<a href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">' +
-              (he ? 'בדיקת מחיר וזמינות חיה' : 'Check Live Price & Availability') +
+            '<a href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{partner:\'klook_hotels\',hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">' +
+              (he ? 'בדיקת מחיר וזמינות ב-Klook' : 'Check Live Rates on Klook') +
             '</a>' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--sand);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:0.8rem;">' +
+          '<strong style="color:var(--ink);">' + (he ? 'משלימים את הנסיעה:' : 'Add trip essentials:') + '</strong>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:12px;font-weight:700;color:var(--blue-dark);">' +
+            '<a href="' + esc(window.buildTpPartnerLink('welcomePickups', st.city === 'jerusalem' ? 'https://www.welcomepickups.com/jerusalem/' : 'https://www.welcomepickups.com/tel-aviv/', 'modal_transfer_' + st.city)) + '" target="_blank" rel="nofollow sponsored noopener">' + (he ? 'הסעה מנתב״ג ↗' : 'Airport Transfer ↗') + '</a>' +
+            '<a href="' + esc(window.buildTpPartnerLink('localrent', 'https://localrent.com/en/israel/', 'modal_car_' + st.city)) + '" target="_blank" rel="nofollow sponsored noopener">' + (he ? 'השכרת רכב ↗' : 'Car Rental ↗') + '</a>' +
+            '<a href="' + esc(window.buildTpPartnerLink('airalo', 'https://www.airalo.com/israel-esim', 'modal_esim_' + st.city)) + '" target="_blank" rel="nofollow sponsored noopener">' + (he ? 'Israel eSIM ↗' : 'Israel eSIM ↗') + '</a>' +
           '</div>' +
         '</div>' +
       '</div>';
