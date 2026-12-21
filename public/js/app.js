@@ -1,5 +1,6 @@
 // IsraelStay - search, affiliate deep links with sub-IDs, GA4 events
-var TRAVELPAYOUTS_MARKER = "520067";
+var TRAVELPAYOUTS_MARKER = "720382";
+var TRAVELPAYOUTS_TRS = "520067";
 
 function trackEvent(name, params) {
     if (typeof gtag === 'function') {
@@ -15,6 +16,7 @@ function buildHotellookUrl(opts) {
     params.set('adults', opts.adults || '2');
     var marker = TRAVELPAYOUTS_MARKER + (opts.subId ? '.' + opts.subId : '');
     params.set('marker', marker);
+    params.set('trs', TRAVELPAYOUTS_TRS);
     return 'https://search.hotellook.com/hotels?' + params.toString();
 }
 

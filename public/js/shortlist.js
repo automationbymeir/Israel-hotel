@@ -17,7 +17,8 @@
       var parts = m.split('.');
       var sub = parts.length > 1 ? parts.slice(1).join('.') : '';
       sub = ('shortlist_' + sub).replace(/_+$/, '').slice(0, 48);
-      u.searchParams.set('marker', '520067.' + sub);
+      u.searchParams.set('marker', '720382.' + sub);
+      u.searchParams.set('trs', '520067');
       return u.toString();
     } catch (e) { return url; }
   }
