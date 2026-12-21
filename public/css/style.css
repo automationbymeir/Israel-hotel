@@ -589,10 +589,11 @@ html[dir="rtl"] body, [dir="rtl"] body {
     margin: 2.5rem 0 1rem;
     text-align: center;
 }
-.article-cta h3 { color: var(--secondary-color); margin-bottom: 0.5rem; }
-.article-cta p { color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-bottom: 1rem; }
+.article-cta h3, .article-body .article-cta h3 { color: #FFFFFF; margin-bottom: 0.5rem; }
+.article-cta p, .article-body .article-cta p { color: rgba(255,255,255,0.92); font-size: 0.96rem; margin-bottom: 1rem; }
+.article-cta p strong, .article-body .article-cta p strong { color: #FFFFFF; }
 .article-cta a.btn-primary { display: inline-block; }
-.article-cta small { display: block; margin-top: 0.8rem; color: rgba(255,255,255,0.6); font-size: 0.75rem; }
+.article-cta small, .article-body .article-cta small { display: block; margin-top: 0.85rem; color: rgba(255,255,255,0.72); font-size: 0.78rem; }
 
 /* Article breadcrumb */
 .article-breadcrumb {
