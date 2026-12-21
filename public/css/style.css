@@ -656,14 +656,14 @@ html[dir="rtl"] body, [dir="rtl"] body {
 
 /* ===== Rich SEO Guide Components (2026 Blue & White) ===== */
 .article-hero {
-    height: 54vh;
-    min-height: 380px;
+    height: 50vh;
+    min-height: 360px;
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: flex-end;
     position: relative;
-    margin-top: 62px;
+    margin-top: 0;
 }
 .article-hero::after {
     content: '';

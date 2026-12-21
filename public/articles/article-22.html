@@ -93,6 +93,7 @@
 }
     </script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/israelstay-ui.css?v=6">
     <link rel="stylesheet" href="../css/style.css?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -112,14 +113,42 @@
     <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-    <nav class="navbar" >
-        <a href="/" class="logo"><img src="/images/logo-israelstay.webp" alt="IsraelStay" style="height:30px;width:auto;display:block;"></a>
-        <button class="nav-toggle" aria-label="Open menu" onclick="var n=this.parentNode.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));if(!n.dataset.w){n.dataset.w=1;n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open')})}"><i class="fa-solid fa-bars"></i></button>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="../blog.html">Travel Blog</a>
+    <header class="site-header compact">
+      <div class="header-top">
+        <a href="/" class="brand"><img class="brand-img" src="/images/logo-israelstay.webp" alt="IsraelStay" width="162" height="34" /></a>
+        <nav class="mode-tabs" aria-label="Primary navigation">
+          <a href="/" class="mode-tab">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><rect x="4" y="10" width="20" height="14" rx="3" fill="#EBF4FF" stroke="#0D63E5" stroke-width="1.8"/><path d="M8 10V7.5A2.5 2.5 0 0 1 10.5 5h7A2.5 2.5 0 0 1 20 7.5V10" stroke="#0E1F3A" stroke-width="1.8"/><path d="M11.5 24v-5.5a2.5 2.5 0 0 1 5 0V24" fill="#0D63E5"/></svg>
+            <span>Stays</span>
+          </a>
+          <a href="/neighborhood-matcher.html" class="mode-tab">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M4 7.5l6.5-2.5 7 2.5L24 5v15.5l-6.5 2.5-7-2.5L4 23V7.5z" fill="#E8F5FE" stroke="#0369A1" stroke-width="1.8" stroke-linejoin="round"/><circle cx="14" cy="13" r="3" fill="#0D63E5"/></svg>
+            <span>Neighborhoods</span>
+          </a>
+          <a href="/trip-match.html" class="mode-tab">
+            <span class="new-tag">AI</span>
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M14 4l2.4 6.6L23 13l-6.6 2.4L14 22l-2.4-6.6L5 13l6.6-2.4L14 4z" fill="#BAE6FD" stroke="#0D63E5" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>AI Match</span>
+          </a>
+        </nav>
+        <div class="header-util">
+          <a href="/blog.html" class="util-link" style="color:var(--blue);font-weight:700;">Blog &amp; Guides</a>
+          <a href="/shortlist.html" class="util-pill">
+            <span style="color:var(--blue);">♥</span>
+            <span class="mob-hide">Shortlist</span>
+            <span id="savedBadge" style="background:var(--sand);padding:1px 7px;border-radius:999px;font-size:0.75rem;">0</span>
+          </a>
+          <button type="button" class="util-pill auth-primary" id="headerAuthBtn" onclick="ISNavAuthClick()">Sign in</button>
+          <a href="/he/" hreflang="he" class="util-circle" title="עברית">עב</a>
         </div>
-    </nav>
+      </div>
+      <nav class="mobile-nav-strip" aria-label="Mobile navigation">
+        <a href="/" class="mobile-nav-pill">Stays</a>
+        <a href="/neighborhood-matcher.html" class="mobile-nav-pill">Neighborhoods</a>
+        <a href="/trip-match.html" class="mobile-nav-pill">✦ AI Match</a>
+        <a href="/blog.html" class="mobile-nav-pill active">Blog &amp; Guides</a>
+      </nav>
+    </header>
 
     <header class="article-hero">
         <div class="article-title-container">
@@ -181,7 +210,8 @@
         </div>
     </footer>
 <script src="/js/stays-data.js?v=6"></script>
-<script src="/js/firebase-account.js?v=4"></script>
+<script src="/js/firebase-account.js?v=6"></script>
 <script src="/js/shortlist.js?v=6" defer></script>
+    <script src="/js/nav-sync.js?v=1" defer></script>
 </body>
 </html>

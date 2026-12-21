@@ -111,7 +111,12 @@
       },
       {
         "source": "/articles/article-10",
-        "destination": "/articles/article-10.html",
+        "destination": "/articles/dead-sea-spa-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-10.html",
+        "destination": "/articles/dead-sea-spa-hotels.html",
         "type": 301
       },
       {
@@ -161,7 +166,12 @@
       },
       {
         "source": "/articles/article-20",
-        "destination": "/articles/article-20.html",
+        "destination": "/articles/galilee-north-boutique-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/article-20.html",
+        "destination": "/articles/galilee-north-boutique-hotels.html",
         "type": 301
       },
       {
