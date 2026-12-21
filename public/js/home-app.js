@@ -262,44 +262,87 @@
       var activePin = mapList.find(function (x) { return x.id === S.activePinId; }) || mapList[0];
       S.activePinId = activePin.id;
       document.getElementById('splitCards').innerHTML = mapList.map(stayCardHTML).join('');
-      var mapCities = [
-        ['all', he ? 'כל ישראל' : 'All Israel'],
-        ['tel-aviv', he ? 'תל אביב' : 'Tel Aviv'],
-        ['jerusalem', he ? 'ירושלים' : 'Jerusalem'],
-        ['eilat', he ? 'אילת' : 'Eilat'],
-        ['dead-sea', he ? 'ים המלח' : 'Dead Sea'],
-        ['galilee', he ? 'הגליל' : 'Galilee']
-      ];
-      document.getElementById('mapSticky').innerHTML =
-        '<svg class="map-bg-svg" viewBox="0 0 100 100" preserveAspectRatio="none">' +
-          '<rect width="100" height="100" fill="#CFE7F9"/>' +
-          '<path d="M0 16 Q16 20 20 34 T18 62 T10 92 L0 100 Z" fill="#C2E0F7" opacity="0.65"/>' +
-          '<path d="M40 0 L84 0 L94 42 L85 74 L60 98 L44 96 L22 64 L24 34 Z" fill="#F8FBFF"/>' +
-          '<path d="M52 14 C62 18 68 28 66 36 C64 42 54 38 52 28 Z" fill="#E3F0FC"/>' +
-          '<path d="M24 34 C28 36 32 42 29 52 L22 64 L24 34 Z" fill="#EFF6FF"/>' +
-          '<ellipse cx="77" cy="58" rx="4.8" ry="10" fill="#7CC0F2"/>' +
-          '<ellipse cx="67" cy="22" rx="3" ry="4.2" fill="#7CC0F2"/>' +
-          '<path d="M26 36 Q48 40 66 44 M26 36 Q42 56 50 68 M28 36 Q48 26 66 22" stroke="#FFFFFF" stroke-width="1.2" fill="none" stroke-dasharray="2 1.4" opacity="0.95"/>' +
-          '<text x="11" y="54" font-size="3.1" fill="#3B79B0" font-weight="600" text-anchor="middle">' + (he ? 'הים התיכון' : 'Med. Sea') + '</text>' +
-          '<text x="85" y="70" font-size="2.6" fill="#3B79B0" font-weight="600" text-anchor="middle">' + (he ? 'ים המלח' : 'Dead Sea') + '</text>' +
-        '</svg>' +
-        '<div class="map-city-bar">' + mapCities.map(function (c) {
-          return '<button type="button" class="map-city-btn ' + (S.destFilter === c[0] ? 'on' : '') + '" onclick="ISHome.pickDest(\'' + c[0] + '\')">' + esc(c[1]) + '</button>';
-        }).join('') + '</div>' +
-        mapList.map(function (st) {
-          return '<button type="button" class="price-pin ' + (st.id === activePin.id ? 'active' : '') + '" data-pin="' + st.id + '" style="left:' + st.map.x + '%;top:' + st.map.y + '%;" onclick="ISHome.selectPin(\'' + st.id + '\')">' +
-            (he ? ('₪' + st.price.toLocaleString('he-IL')) : ('$' + Math.round(st.price / 3.65))) + '</button>';
-        }).join('') +
-        '<div class="map-popup" onclick="ISHome.openStay(\'' + activePin.id + '\')">' +
-          '<img src="' + activePin.photos[0] + '" alt="" />' +
-          '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:0.74rem;color:var(--blue);font-weight:700;">' + esc(he ? activePin.badgeHe : activePin.badgeEn) + ' · ★ ' + activePin.rating + '</div>' +
-            '<div style="font-size:0.9rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(he ? activePin.nameHe : activePin.nameEn) + '</div>' +
-            '<div style="font-size:0.78rem;color:var(--muted);">' + esc(he ? activePin.subHe : activePin.subEn) + '</div>' +
-          '</div>' +
-          '<span style="font-weight:700;color:var(--blue);font-size:0.85rem;">' + (he ? 'פרטים ‹' : 'View ›') + '</span>' +
-        '</div>';
+      renderSplitMap(mapList, activePin);
     }
+  }
+
+  function renderMapPopup(activePin) {
+    var he = IS_HE;
+    var popEl = document.getElementById('gmapPopup');
+    if (!popEl || !activePin) return;
+    var gmUrl = window.buildGoogleMapsUrl ? window.buildGoogleMapsUrl(activePin) : 'https://maps.google.com';
+    popEl.innerHTML =
+      '<img src="' + activePin.photos[0] + '" alt="" onclick="ISHome.openStay(\'' + activePin.id + '\')" />' +
+      '<div style="min-width:0;flex:1;" onclick="ISHome.openStay(\'' + activePin.id + '\')">' +
+        '<div style="font-size:0.74rem;color:var(--blue);font-weight:700;">' + esc(he ? activePin.badgeHe : activePin.badgeEn) + ' · ★ ' + activePin.rating + '</div>' +
+        '<div style="font-size:0.9rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(he ? activePin.nameHe : activePin.nameEn) + '</div>' +
+        '<div style="font-size:0.77rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(he ? activePin.subHe : activePin.subEn) + '</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0;">' +
+        '<button type="button" onclick="ISHome.openStay(\'' + activePin.id + '\')" style="border:0;background:var(--blue);color:#fff;padding:5px 11px;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;">' + (he ? 'פרטים' : 'Details') + '</button>' +
+        '<a href="' + esc(gmUrl) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:0.71rem;font-weight:700;color:var(--azure);text-decoration:none;">Google Maps ↗</a>' +
+      '</div>';
+  }
+
+  function renderSplitMap(mapList, activePin) {
+    var he = IS_HE;
+    var sticky = document.getElementById('mapSticky');
+    var mapCities = [
+      ['all', he ? 'כל ישראל' : 'All Israel'],
+      ['tel-aviv', he ? 'תל אביב' : 'Tel Aviv'],
+      ['jerusalem', he ? 'ירושלים' : 'Jerusalem'],
+      ['eilat', he ? 'אילת' : 'Eilat'],
+      ['dead-sea', he ? 'ים המלח' : 'Dead Sea'],
+      ['galilee', he ? 'הגליל' : 'Galilee']
+    ];
+
+    // Preserve persistent #gmapCanvas so Google Maps doesn't reload or flicker on every state change!
+    if (!document.getElementById('gmapCanvas')) {
+      sticky.innerHTML =
+        '<div id="gmapCanvas" class="gmap-canvas"></div>' +
+        '<div class="map-city-bar" id="gmapCityBar"></div>' +
+        '<div class="map-popup" id="gmapPopup"></div>';
+    }
+
+    document.getElementById('gmapCityBar').innerHTML = mapCities.map(function (c) {
+      return '<button type="button" class="map-city-btn ' + (S.destFilter === c[0] ? 'on' : '') + '" onclick="ISHome.pickDest(\'' + c[0] + '\')">' + esc(c[1]) + '</button>';
+    }).join('');
+    renderMapPopup(activePin);
+
+    var canvas = document.getElementById('gmapCanvas');
+    if (window.ISGoogleMaps) {
+      window.ISGoogleMaps.renderInto(canvas, {
+        lang: he ? 'he' : 'en',
+        stays: mapList,
+        destFilter: S.destFilter,
+        activePinId: activePin.id,
+        onSelect: function (id) {
+          S.activePinId = id;
+          window.ISGoogleMaps.highlightPin(id, true);
+          var chosen = mapList.find(function (x) { return x.id === id; });
+          if (chosen) renderMapPopup(chosen);
+        }
+      }).then(function (ok) {
+        if (!ok) renderSvgFallbackMap(canvas, mapList, activePin);
+      });
+    } else {
+      renderSvgFallbackMap(canvas, mapList, activePin);
+    }
+  }
+
+  function renderSvgFallbackMap(canvas, mapList, activePin) {
+    var he = IS_HE;
+    canvas.innerHTML =
+      '<svg class="map-bg-svg" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+        '<rect width="100" height="100" fill="#CFE7F9"/>' +
+        '<path d="M40 0 L84 0 L94 42 L85 74 L60 98 L44 96 L22 64 L24 34 Z" fill="#F8FBFF"/>' +
+        '<ellipse cx="77" cy="58" rx="4.8" ry="10" fill="#7CC0F2"/>' +
+        '<ellipse cx="67" cy="22" rx="3" ry="4.2" fill="#7CC0F2"/>' +
+      '</svg>' +
+      mapList.map(function (st) {
+        return '<button type="button" class="price-pin ' + (st.id === activePin.id ? 'active' : '') + '" data-pin="' + st.id + '" style="left:' + st.map.x + '%;top:' + st.map.y + '%;" onclick="ISHome.selectPin(\'' + st.id + '\')">' +
+          (he ? ('₪' + st.price.toLocaleString('he-IL')) : ('$' + Math.round(st.price / 3.65))) + '</button>';
+      }).join('');
   }
 
   function renderPopovers() {
@@ -386,9 +429,15 @@
             '<div style="font-size:0.78rem;color:var(--muted);">' + (he ? 'מסונכרן לחיפוש שלכם:' : 'Synced to your dates:') + ' ' + esc(S.dateLabel) + ' · ' + esc(guestsTxt) + '</div>' +
             '<div style="font-size:1.08rem;font-weight:800;">' + (he ? ('החל מ-₪' + st.price.toLocaleString('he-IL') + ' ללילה') : ('From $' + Math.round(st.price / 3.65) + ' / night')) + ' <span style="font-size:0.78rem;font-weight:400;color:var(--muted);">(' + (he ? 'מחיר סופי אצל הספק' : 'live partner rate') + ')</span></div>' +
           '</div>' +
-          '<a href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">' +
-            (he ? 'בדיקת מחיר וזמינות חיה' : 'Check Live Price & Availability') +
-          '</a>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+            '<a href="' + esc(window.buildGoogleMapsUrl ? window.buildGoogleMapsUrl(st) : 'https://maps.google.com') + '" target="_blank" rel="noopener" class="util-pill">' +
+              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
+              '<span>' + (he ? 'מיקום ב-Google Maps' : 'Open in Google Maps') + '</span>' +
+            '</a>' +
+            '<a href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">' +
+              (he ? 'בדיקת מחיר וזמינות חיה' : 'Check Live Price & Availability') +
+            '</a>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.getElementById('modalBg').classList.add('open');
@@ -501,11 +550,19 @@
     highlightPin: function (id) {
       if (!S.mapMode) return;
       S.activePinId = id;
-      document.querySelectorAll('.price-pin').forEach(function (el) {
+      if (window.ISGoogleMaps) window.ISGoogleMaps.highlightPin(id, false);
+      document.querySelectorAll('.price-pin, .gmap-price-pin').forEach(function (el) {
         el.classList.toggle('active', el.getAttribute('data-pin') === id);
       });
+      var st = STAYS.find(function (x) { return x.id === id; });
+      if (st) renderMapPopup(st);
     },
-    selectPin: function (id) { S.activePinId = id; renderAll(); },
+    selectPin: function (id) {
+      S.activePinId = id;
+      if (window.ISGoogleMaps) window.ISGoogleMaps.highlightPin(id, true);
+      var st = STAYS.find(function (x) { return x.id === id; });
+      if (st) renderMapPopup(st);
+    },
     openStay: openStay,
     closeModal: function () { document.getElementById('modalBg').classList.remove('open'); }
   };

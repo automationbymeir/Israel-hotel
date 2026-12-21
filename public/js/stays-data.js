@@ -18,7 +18,9 @@
       proEn: 'Zero road crossing to Frishman Beach, iconic seawater pool and direct sea views.',
       conHe: 'תוספת מחיר של 25%-35% על חדרי נוף ים בסופי שבוע.',
       conEn: '25-35% weekend premium for direct ocean-facing rooms.',
-      map: { x: 25, y: 34 }
+      map: { x: 25, y: 34 },
+      coords: { lat: 32.0807, lng: 34.7676 },
+      addrEn: 'Dan Tel Aviv Hotel, 99 HaYarkon St, Tel Aviv'
     },
     {
       id: 'neve-boutique', city: 'tel-aviv', rating: '4.95', price: 980,
@@ -34,7 +36,9 @@
       proEn: 'Tranquil sandstone courtyard pool framed by citrus trees, steps from top dining.',
       conHe: 'פחות מתאים למשפחות עם ילדים קטנים שמחפשות בריכה גדולה.',
       conEn: 'Intimate pool suited more for couples than active young kids.',
-      map: { x: 32, y: 55 }
+      map: { x: 32, y: 55 },
+      coords: { lat: 32.0604, lng: 34.7662 },
+      addrEn: 'Neve Tzedek, Tel Aviv-Yafo, Israel'
     },
     {
       id: 'frishman-suites', city: 'tel-aviv', rating: '4.88', price: 890,
@@ -50,7 +54,9 @@
       proEn: 'Airy balconies overlooking the sea on calm, stroller-friendly streets.',
       conHe: 'רחוק יותר ברגל משדרות רוטשילד ויפו העתיקה.',
       conEn: 'Longer walk south to Rothschild Blvd and Old Jaffa.',
-      map: { x: 34, y: 24 }
+      map: { x: 34, y: 24 },
+      coords: { lat: 32.0928, lng: 34.7726 },
+      addrEn: 'Metzitzim Beach, Old North, Tel Aviv, Israel'
     },
     {
       id: 'tlv-rooftop', city: 'tel-aviv', rating: '4.93', price: 1380,
@@ -66,7 +72,9 @@
       proEn: 'Unbeatable golden-hour infinity pool with soundproofed coastal rooms.',
       conHe: 'הגישה לבריכת הגג מוגבלת לגיל 16+ בשעות הערב.',
       conEn: 'Rooftop pool switches to 16+ quiet hours in the evening.',
-      map: { x: 22, y: 45 }
+      map: { x: 22, y: 45 },
+      coords: { lat: 32.0758, lng: 34.7665 },
+      addrEn: 'Herbert Samuel Promenade, Tel Aviv, Israel'
     },
     {
       id: 'orient-jlm', city: 'jerusalem', rating: '4.94', price: 1320,
@@ -82,7 +90,9 @@
       proEn: 'Heated rooftop pool facing Old City views plus spacious family suites.',
       conHe: '20 דקות הליכה לשער יפו (או 5 דק׳ במונית).',
       conEn: '20-minute walk to Jaffa Gate (5 min by taxi).',
-      map: { x: 52, y: 58 }
+      map: { x: 52, y: 58 },
+      coords: { lat: 31.7669, lng: 35.2212 },
+      addrEn: 'Orient Jerusalem Hotel, 3 Emek Refaim St, Jerusalem'
     },
     {
       id: 'mamilla-stone', city: 'jerusalem', rating: '4.96', price: 1490,
@@ -98,7 +108,9 @@
       proEn: 'Unmatched walking location right between Mamilla Avenue and Jaffa Gate.',
       conHe: 'המחירים הגבוהים ביותר בירושלים בחגים.',
       conEn: 'Highest seasonal rates during major holidays.',
-      map: { x: 66, y: 44 }
+      map: { x: 66, y: 44 },
+      coords: { lat: 31.7778, lng: 35.2233 },
+      addrEn: 'Mamilla Hotel, 11 King Solomon St, Jerusalem'
     },
     {
       id: 'colony-suite', city: 'jerusalem', rating: '4.89', price: 840,
@@ -114,7 +126,9 @@
       proEn: 'Authentic arched Jerusalem limestone rooms within easy walk of Mahane Yehuda.',
       conHe: 'אין בריכת שחייה במלון.',
       conEn: 'No swimming pool on property.',
-      map: { x: 50, y: 38 }
+      map: { x: 50, y: 38 },
+      coords: { lat: 31.7764, lng: 35.2143 },
+      addrEn: 'Rehavia, Jerusalem, Israel'
     },
     {
       id: 'royal-eilat', city: 'eilat', rating: '4.92', price: 1290,
@@ -130,7 +144,9 @@
       proEn: 'Best all-round Red Sea resort balancing private beach, pools and calm service.',
       conHe: 'מלא במהירות ביולי-אוגוסט ובחגי תשרי, כדאי להזמין מוקדם.',
       conEn: 'Books out early in July-August and holidays.',
-      map: { x: 50, y: 68 }
+      map: { x: 50, y: 68 },
+      coords: { lat: 29.5499, lng: 34.9628 },
+      addrEn: 'Royal Beach Hotel, North Beach, Eilat'
     },
     {
       id: 'coral-deck', city: 'eilat', rating: '4.95', price: 1180,
@@ -146,7 +162,9 @@
       proEn: 'Direct Red Sea coral snorkeling and peaceful mountain views away from crowds.',
       conHe: '10 דקות נסיעה ממרכז אילת ומהטיילת.',
       conEn: '10-minute drive from central Eilat boardwalk.',
-      map: { x: 32, y: 68 }
+      map: { x: 32, y: 68 },
+      coords: { lat: 29.5086, lng: 34.9225 },
+      addrEn: 'Coral Beach Nature Reserve, Eilat, Israel'
     },
     {
       id: 'nevo-ds', city: 'dead-sea', rating: '4.90', price: 1140,
@@ -162,7 +180,9 @@
       proEn: 'Full mineral and sulfur spa circuit overlooking crystalline Dead Sea salt shores.',
       conHe: 'מומלץ להגיע באמצע שבוע (חמישי-שבת עמוסים יותר).',
       conEn: 'Midweek stays are significantly calmer than Thu-Sat.',
-      map: { x: 76, y: 55 }
+      map: { x: 76, y: 55 },
+      coords: { lat: 31.1986, lng: 35.3627 },
+      addrEn: 'Nevo by Isrotel Collection, Ein Bokek, Dead Sea'
     },
     {
       id: 'galilee-estate', city: 'galilee', rating: '4.97', price: 1090,
@@ -178,7 +198,9 @@
       proEn: 'Restored 19th-century stone architecture with heated infinity pool facing the hills.',
       conHe: 'מחייב רכב צמוד לטיולים באזור.',
       conEn: 'Car recommended to explore the Galilee and Golan.',
-      map: { x: 66, y: 22 }
+      map: { x: 66, y: 22 },
+      coords: { lat: 32.9718, lng: 35.5376 },
+      addrEn: 'Rosh Pina, Upper Galilee, Israel'
     }
   ];
 
@@ -201,5 +223,13 @@
     p.set('marker', window.IS_MARKER + sub);
     p.set('trs', window.IS_TRS);
     return 'https://search.hotellook.com/hotels?' + p.toString();
+  };
+
+  window.buildGoogleMapsUrl = function (st) {
+    if (!st) return 'https://www.google.com/maps/search/?api=1&query=Israel+Hotels';
+    if (st.coords) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(st.addrEn || (st.coords.lat + ',' + st.coords.lng));
+    }
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(st.nameEn || 'Israel');
   };
 })();
