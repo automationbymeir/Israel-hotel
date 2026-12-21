@@ -1,7 +1,7 @@
 {
   "name": "IsraelStay — מדריך המלונות והשכונות של ישראל",
   "short_name": "IsraelStay",
-  "description": "מוצאים את המלון הנכון בישראל, בשכונה שמתאימה לכם.",
+  "description": "מוצאים את המלון הנכון בישראל, במקום שמתאים לכם.",
   "start_url": "/he/",
   "display": "standalone",
   "background_color": "#FFFFFF",
