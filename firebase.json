@@ -313,6 +313,81 @@
         "source": "/weekly-guide",
         "destination": "/weekly-guide.html",
         "type": 301
+      },
+      {
+        "source": "/packages",
+        "destination": "/hotels/",
+        "type": 301
+      },
+      {
+        "source": "/flights",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/flights.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/ai-planner",
+        "destination": "/trip-match.html",
+        "type": 301
+      },
+      {
+        "source": "/search",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/search.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/he/jerusalem-hotels-guide",
+        "destination": "/he/jerusalem-hotels-guide.html",
+        "type": 301
+      },
+      {
+        "source": "/he/eilat-hotels-guide",
+        "destination": "/he/eilat-hotels-guide.html",
+        "type": 301
+      },
+      {
+        "source": "/he/dead-sea-spa-hotels",
+        "destination": "/he/dead-sea-spa-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/he/galilee-north-boutique-hotels",
+        "destination": "/he/galilee-north-boutique-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/he/kosher-shabbat-hotels-israel",
+        "destination": "/he/kosher-shabbat-hotels-israel.html",
+        "type": 301
+      },
+      {
+        "source": "/he/family-hotels-israel",
+        "destination": "/he/family-hotels-israel.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/dead-sea-spa-hotels",
+        "destination": "/articles/dead-sea-spa-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/galilee-north-boutique-hotels",
+        "destination": "/articles/galilee-north-boutique-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/articles/kosher-shabbat-hotels-israel",
+        "destination": "/articles/kosher-shabbat-hotels-israel.html",
+        "type": 301
       }
     ],
     "rewrites": [
