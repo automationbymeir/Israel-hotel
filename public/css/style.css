@@ -699,9 +699,9 @@ html[dir="rtl"] body, [dir="rtl"] body {
     line-height: 1.6;
 }
 .article-body {
-    max-width: 900px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 3rem 5% 4.5rem;
+    padding: 3rem 4% 4.5rem;
 }
 .article-body h2 {
     font-size: 1.75rem;
@@ -780,24 +780,27 @@ html[dir="rtl"] body, [dir="rtl"] body {
 .guide-compare-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 640px;
-    font-size: 0.92rem;
+    min-width: 0;
+    font-size: 0.87rem;
 }
 .guide-compare-table th {
     background: #F2F7FD;
     color: var(--primary-color);
     font-weight: 800;
     text-align: start;
-    padding: 0.9rem 1rem;
+    padding: 0.8rem 0.72rem;
     border-bottom: 1px solid #D9E7F7;
-    white-space: nowrap;
+    white-space: normal;
 }
 .guide-compare-table td {
-    padding: 0.9rem 1rem;
+    padding: 0.8rem 0.72rem;
     border-bottom: 1px solid #EEF4FB;
     color: #2B3B52;
     vertical-align: middle;
-    line-height: 1.5;
+    line-height: 1.48;
+}
+@media (max-width: 768px) {
+    .guide-compare-table { min-width: 620px; }
 }
 .guide-compare-table tr:last-child td { border-bottom: 0; }
 .guide-table-btn {
