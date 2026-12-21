@@ -390,7 +390,16 @@
     if (!st) return;
     var he = IS_HE;
     var saved = isSaved(st.id);
-    var url = partnerUrl(st, 'modal_' + st.id);
+    var klookUrl = partnerUrl(st, 'modal_' + st.id);
+    var s22Opts = {
+      address: st.addrEn || (st.nameEn.split('·')[0].trim() + ', Israel'),
+      checkin: S.checkin,
+      checkout: S.checkout,
+      adults: S.adults + S.kids,
+      campaign: 'modal_' + st.id
+    };
+    var bookingUrl = window.buildStay22Url ? window.buildStay22Url('booking', s22Opts) : klookUrl;
+    var expediaUrl = window.buildStay22Url ? window.buildStay22Url('expedia', s22Opts) : klookUrl;
     var guestsTxt = he ? (S.adults + ' מבוגרים' + (S.kids ? ' + ' + S.kids + ' ילדים' : '')) : (S.adults + ' adults' + (S.kids ? ' + ' + S.kids + ' kids' : ''));
 
     document.getElementById('modalCard').innerHTML =
@@ -427,15 +436,17 @@
         '<div class="modal-cta-row">' +
           '<div>' +
             '<div style="font-size:0.78rem;color:var(--muted);">' + (he ? 'מסונכרן לחיפוש שלכם:' : 'Synced to your dates:') + ' ' + esc(S.dateLabel) + ' · ' + esc(guestsTxt) + '</div>' +
-            '<div style="font-size:1.08rem;font-weight:800;">' + (he ? ('החל מ-₪' + st.price.toLocaleString('he-IL') + ' ללילה') : ('From $' + Math.round(st.price / 3.65) + ' / night')) + ' <span style="font-size:0.78rem;font-weight:400;color:var(--muted);">(' + (he ? 'זמינות חיה ב-Klook Hotels' : 'live rates on Klook Hotels') + ')</span></div>' +
+            '<div style="font-size:1.08rem;font-weight:800;">' + (he ? ('החל מ-₪' + st.price.toLocaleString('he-IL') + ' ללילה') : ('From $' + Math.round(st.price / 3.65) + ' / night')) + ' <span style="font-size:0.78rem;font-weight:400;color:var(--muted);">(' + (he ? 'השוואת מחירים חיים ב-3 ספקים' : 'compare live rates across 3 OTAs') + ')</span></div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+            '<a href="' + esc(bookingUrl) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{partner:\'stay22_booking\',hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">' +
+              (he ? 'בדיקת מחיר ב-Booking.com' : 'Check on Booking.com') +
+            '</a>' +
+            '<a href="' + esc(expediaUrl) + '" target="_blank" rel="nofollow sponsored noopener" class="util-pill" style="border-color:var(--blue);color:var(--blue-dark);font-weight:700;" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{partner:\'stay22_expedia\',hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">Expedia ↗</a>' +
+            '<a href="' + esc(klookUrl) + '" target="_blank" rel="nofollow sponsored noopener" class="util-pill" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{partner:\'klook_hotels\',hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">Klook ↗</a>' +
             '<a href="' + esc(window.buildGoogleMapsUrl ? window.buildGoogleMapsUrl(st) : 'https://maps.google.com') + '" target="_blank" rel="noopener" class="util-pill">' +
               '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
-              '<span>' + (he ? 'מיקום ב-Google Maps' : 'Google Maps') + '</span>' +
-            '</a>' +
-            '<a href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{partner:\'klook_hotels\',hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">' +
-              (he ? 'בדיקת מחיר וזמינות ב-Klook' : 'Check Live Rates on Klook') +
+              '<span>' + (he ? 'Google Maps' : 'Maps') + '</span>' +
             '</a>' +
           '</div>' +
         '</div>' +

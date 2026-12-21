@@ -119,11 +119,16 @@
         '<section class="wg-section">' +
           '<h2>' + (he ? 'מלונות מומלצים במדריך זה (בדיקת מחיר חי)' : 'Recommended Stays in This Guide (Live Rates)') + '</h2>' +
           (p.hotels || []).map(function (h) {
+            var destAddr = (h.nameEn || 'Israel') + ', Israel';
+            var bkUrl = window.buildStay22Url ? window.buildStay22Url('booking', { address: destAddr, campaign: 'weekly_' + (p.weekKey || 'guide') }) : h.url;
+            var exUrl = window.buildStay22Url ? window.buildStay22Url('expedia', { address: destAddr, campaign: 'weekly_' + (p.weekKey || 'guide') }) : h.url;
             return '<div class="wg-hotel-row">' +
               '<div><strong style="font-size:1rem;">' + esc(he ? h.nameHe : h.nameEn) + '</strong><div style="font-size:0.82rem;color:var(--blue-dark);">' + esc(he ? h.tagHe : h.tagEn) + '</div></div>' +
-              '<div style="display:flex;gap:8px;align-items:center;">' +
-                '<button type="button" class="util-pill" onclick="saveGuideHotel(\'' + esc(h.nameHe) + '\',\'' + esc(h.nameEn) + '\',\'' + esc(h.url) + '\')">♥ ' + (he ? 'שמור' : 'Save') + '</button>' +
-                '<a href="' + esc(h.url) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" style="height:40px;font-size:0.84rem;">' + (he ? 'בדקו מחיר חי' : 'Check live rate') + '</a>' +
+              '<div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">' +
+                '<a href="' + esc(bkUrl) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" style="height:38px;font-size:0.82rem;">Booking.com ↗</a>' +
+                '<a href="' + esc(exUrl) + '" target="_blank" rel="nofollow sponsored noopener" class="util-pill" style="border-color:var(--blue);color:var(--blue-dark);font-weight:700;">Expedia</a>' +
+                '<a href="' + esc(h.url) + '" target="_blank" rel="nofollow sponsored noopener" class="util-pill">Klook</a>' +
+                '<button type="button" class="util-pill" onclick="saveGuideHotel(\'' + esc(h.nameHe) + '\',\'' + esc(h.nameEn) + '\',\'' + esc(bkUrl) + '\')">♥ ' + (he ? 'שמור' : 'Save') + '</button>' +
               '</div></div>';
           }).join('') +
         '</section>' +

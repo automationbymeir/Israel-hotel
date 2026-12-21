@@ -164,12 +164,21 @@
 
     function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-    function syncedHotelUrl(h) {
+    function syncedHotelLinks(h) {
       var cin = document.getElementById('hubIn').value;
       var cout = document.getElementById('hubOut').value;
       var adults = document.getElementById('hubAdults').value || '2';
       var dest = (h.nameEn || h.nameHe || 'Israel').split('·')[0].trim();
-      return window.buildIsraelStayUrl({ destination: dest, checkin: cin, checkout: cout, adults: adults, subId: 'shortlist_hub' });
+      var opts = { address: dest, destination: dest, checkin: cin, checkout: cout, adults: adults, campaign: 'shortlist_hub', subId: 'shortlist_hub' };
+      return window.buildOtaComparisonLinks ? window.buildOtaComparisonLinks(opts) : {
+        booking: window.buildIsraelStayUrl(opts),
+        expedia: window.buildIsraelStayUrl(opts),
+        klook: window.buildIsraelStayUrl(opts)
+      };
+    }
+
+    function syncedHotelUrl(h) {
+      return syncedHotelLinks(h).booking;
     }
 
     function shareWhatsapp() {
@@ -214,7 +223,7 @@
           '<a href="' + (he ? '/he/' : '/') + '" class="search-go">' + (he ? 'לגילוי מלונות בישראל' : 'Browse Israel hotels') + '</a></div>';
       } else {
         hEl.innerHTML = st.hotels.map(function (h) {
-          var liveUrl = syncedHotelUrl(h);
+          var links = syncedHotelLinks(h);
           return '<div class="saved-card">' +
             '<img src="' + esc(h.photo || '/images/stays/dest-tlv.webp') + '" alt="" />' +
             '<div style="min-width:0;">' +
@@ -222,9 +231,13 @@
               '<div style="font-size:0.83rem;color:var(--muted);">' + esc(he ? h.subHe : h.subEn) + (h.price ? (' · ' + (he ? ('מ-₪' + h.price.toLocaleString('he-IL')) : ('From $' + Math.round(h.price / 3.65)))) : '') + '</div>' +
               '<input type="text" class="note-input" value="' + esc(h.note || '') + '" placeholder="' + (he ? 'הוסיפו הערה אישית (למשל: קרוב לחוף, מתאים להורים...)' : 'Add personal note (e.g. best pool, walkable to beach...)') + '" onchange="ISAccount.updateHotelNote(\'' + esc(h.id) + '\', this.value)" />' +
             '</div>' +
-            '<div style="display:flex;flex-direction:column;gap:8px;align-items:stretch;">' +
-              '<a href="' + esc(liveUrl) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" style="height:40px;font-size:0.84rem;">' + (he ? 'בדיקת מחיר חי' : 'Live price') + '</a>' +
-              '<button type="button" class="util-pill" style="justify-content:center;" onclick="ISAccount.toggleSavedHotel({id:\'' + esc(h.id) + '\'})">' + (he ? 'הסרה מהרשימה' : 'Remove') + '</button>' +
+            '<div style="display:flex;flex-direction:column;gap:7px;align-items:stretch;min-width:165px;">' +
+              '<a href="' + esc(links.booking) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" style="height:38px;font-size:0.82rem;justify-content:center;">Booking.com ↗</a>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<a href="' + esc(links.expedia) + '" target="_blank" rel="nofollow sponsored noopener" class="util-pill" style="flex:1;justify-content:center;font-size:0.78rem;">Expedia</a>' +
+                '<a href="' + esc(links.klook) + '" target="_blank" rel="nofollow sponsored noopener" class="util-pill" style="flex:1;justify-content:center;font-size:0.78rem;">Klook</a>' +
+              '</div>' +
+              '<button type="button" class="util-pill" style="justify-content:center;font-size:0.78rem;" onclick="ISAccount.toggleSavedHotel({id:\'' + esc(h.id) + '\'})">' + (he ? 'הסרה מהרשימה' : 'Remove') + '</button>' +
             '</div></div>';
         }).join('');
       }

@@ -2,6 +2,8 @@
 (function () {
   window.IS_MARKER = '720382';
   window.IS_TRS = '520067';
+  window.IS_STAY22_AID = 'israelstay';
+  window.IS_STAY22_LMA = '6b296404ad340f03bb4dd657';
 
   window.IS_STAYS = [
     {
@@ -254,6 +256,29 @@
       return 'https://www.klook.com/en-US/search/result/?query=' + encodeURIComponent(destination.trim() + ' Israel hotel');
     }
     return 'https://www.klook.com/en-US/destination/c191-tel-aviv/3-hotel/';
+  };
+
+  window.buildStay22Url = function (provider, opts) {
+    var prov = (provider === 'expedia' || provider === 'roam') ? provider : 'booking';
+    var dest = (opts && (opts.address || opts.destination)) || 'Tel Aviv, Israel';
+    if (!/israel/i.test(dest)) dest = dest + ', Israel';
+    var p = new URLSearchParams();
+    p.set('aid', window.IS_STAY22_AID || 'israelstay');
+    p.set('address', dest);
+    if (opts && opts.checkin) p.set('checkin', opts.checkin);
+    if (opts && opts.checkout) p.set('checkout', opts.checkout);
+    if (opts && opts.adults) p.set('adults', String(opts.adults));
+    var camp = (opts && (opts.campaign || opts.subId)) || 'site_cta';
+    p.set('campaign', String(camp).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 48));
+    return 'https://www.stay22.com/allez/' + prov + '?' + p.toString();
+  };
+
+  window.buildOtaComparisonLinks = function (opts) {
+    return {
+      booking: window.buildStay22Url('booking', opts),
+      expedia: window.buildStay22Url('expedia', opts),
+      klook: window.buildIsraelStayUrl(opts)
+    };
   };
 
   window.buildIsraelStayUrl = function (opts) {

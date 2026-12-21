@@ -389,7 +389,9 @@
           var html = '';
           data.neighborhoods.slice(0, 3).forEach(function (r, idx) {
             var dest = r.searchTerm || (r.name + ', ' + city.en);
-            var url = (typeof buildHotellookUrl === 'function') ? buildHotellookUrl({ destination: dest, subId: 'neighborhood_matcher' }) : '#';
+            var klookUrl = (typeof buildHotellookUrl === 'function') ? buildHotellookUrl({ destination: dest, subId: 'neighborhood_matcher' }) : '#';
+            var bookingUrl = (typeof window.buildStay22Url === 'function') ? window.buildStay22Url('booking', { address: dest, campaign: 'neighborhood_matcher' }) : klookUrl;
+            var expediaUrl = (typeof window.buildStay22Url === 'function') ? window.buildStay22Url('expedia', { address: dest, campaign: 'neighborhood_matcher' }) : klookUrl;
             var pros = (r.pros || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
             var cons = (r.cons || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
             html += '<div class="nm-card"><h3>' + (idx + 1) + '. ' + esc(r.name) + '</h3>' +
@@ -397,7 +399,11 @@
               '<div class="nm-cols"><div class="nm-col nm-pros"><h4>יתרונות</h4><ul>' + pros + '</ul></div>' +
               '<div class="nm-col nm-cons"><h4>חשוב לדעת</h4><ul>' + cons + '</ul></div></div>' +
               (r.distances ? '<div class="nm-dist"><strong>מרחקים:</strong> ' + esc(r.distances) + '</div>' : '') +
-              '<a class="tm-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" data-dest="' + esc(dest) + '">בדקו מחירי מלונות ב' + esc(r.name) + ' ←</a></div>';
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+                '<a class="tm-cta" href="' + esc(bookingUrl) + '" target="_blank" rel="nofollow sponsored noopener" data-dest="' + esc(dest) + '">מלונות ב' + esc(r.name) + ' ב-Booking.com ↗</a>' +
+                '<a class="util-pill" href="' + esc(expediaUrl) + '" target="_blank" rel="nofollow sponsored noopener" style="border-color:var(--blue);color:var(--blue-dark);font-weight:700;">Expedia ↗</a>' +
+                '<a class="util-pill" href="' + esc(klookUrl) + '" target="_blank" rel="nofollow sponsored noopener">Klook ↗</a>' +
+              '</div></div>';
           });
           if (window.ISAccount) {
             html += '<div style="margin-top:16px;text-align:center;"><button type="button" id="nmSaveSearchBtn" class="tm-save-btn">שמרו חיפוש שכונות זה לחשבון</button></div>';

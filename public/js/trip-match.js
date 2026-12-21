@@ -154,14 +154,24 @@
     var html = '';
     recs.forEach(function (r, idx) {
       var dest = r.searchTerm || r.destination;
-      var url = (typeof buildHotellookUrl === 'function')
+      var klookUrl = (typeof buildHotellookUrl === 'function')
         ? buildHotellookUrl({ destination: dest, subId: 'trip_match' })
         : ('https://tp.media/r?campaign_id=137&marker=720382&p=4110&sub_id=trip_match&trs=520067&u=' + encodeURIComponent('https://www.klook.com/en-US/search/result/?query=' + dest + ' Israel hotel'));
+      var bookingUrl = (typeof window.buildStay22Url === 'function')
+        ? window.buildStay22Url('booking', { address: dest, campaign: 'trip_match' })
+        : klookUrl;
+      var expediaUrl = (typeof window.buildStay22Url === 'function')
+        ? window.buildStay22Url('expedia', { address: dest, campaign: 'trip_match' })
+        : klookUrl;
       html += '<div class="tm-card">' +
         '<h3>' + (idx + 1) + '. ' + esc(r.destination) + '</h3>' +
         '<div class="tm-htype">' + esc(r.hotelType || '') + '</div>' +
         '<div class="tm-why">' + esc(r.why || '') + '</div>' +
-        '<a class="tm-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener" data-dest="' + esc(dest) + '">' + esc(T.cta + r.destination) + '</a>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+          '<a class="tm-cta" href="' + esc(bookingUrl) + '" target="_blank" rel="nofollow sponsored noopener" data-dest="' + esc(dest) + '">' + esc(T.cta + r.destination) + ' (Booking.com) ↗</a>' +
+          '<a class="util-pill" href="' + esc(expediaUrl) + '" target="_blank" rel="nofollow sponsored noopener" style="border-color:var(--blue);color:var(--blue-dark);font-weight:700;">Expedia ↗</a>' +
+          '<a class="util-pill" href="' + esc(klookUrl) + '" target="_blank" rel="nofollow sponsored noopener">Klook ↗</a>' +
+        '</div>' +
       '</div>';
     });
 
