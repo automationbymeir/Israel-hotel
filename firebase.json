@@ -383,6 +383,41 @@
         "source": "/he/herzliya-coast-hotels",
         "destination": "/he/herzliya-coast-hotels.html",
         "type": 301
+      },
+      {
+        "source": "/he/israel-hotel-prices-index",
+        "destination": "/he/israel-hotel-prices-index.html",
+        "type": 301
+      },
+      {
+        "source": "/israel-hotel-prices-index",
+        "destination": "/israel-hotel-prices-index.html",
+        "type": 301
+      },
+      {
+        "source": "/he/heated-pool-winter-hotels-israel",
+        "destination": "/he/heated-pool-winter-hotels-israel.html",
+        "type": 301
+      },
+      {
+        "source": "/he/adults-only-hotels-israel",
+        "destination": "/he/adults-only-hotels-israel.html",
+        "type": 301
+      },
+      {
+        "source": "/he/ben-gurion-airport-hotels",
+        "destination": "/he/ben-gurion-airport-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/he/boutique-spa-hotels-israel",
+        "destination": "/he/boutique-spa-hotels-israel.html",
+        "type": 301
+      },
+      {
+        "source": "/compare/index.html",
+        "destination": "/compare/",
+        "type": 301
       }
     ],
     "rewrites": [
@@ -408,6 +443,10 @@
       },
       {
         "source": "/rss.xml",
+        "function": "weeklyPostsFeed"
+      },
+      {
+        "source": "/sitemap-weekly.xml",
         "function": "weeklyPostsFeed"
       }
     ],

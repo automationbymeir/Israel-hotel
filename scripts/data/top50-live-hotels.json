@@ -1,0 +1,2104 @@
+{
+  "generatedAt": "2026-12-22",
+  "totalCatalogCount": 365,
+  "regionStats": {
+    "tel-aviv": {
+      "count": 162,
+      "avgIls": 796,
+      "medianIls": 760,
+      "avg5StarIls": 1477,
+      "avg4StarIls": 731,
+      "minIls": 428,
+      "maxIls": 2145,
+      "avgRating": "4.46"
+    },
+    "jerusalem": {
+      "count": 86,
+      "avgIls": 856,
+      "medianIls": 760,
+      "avg5StarIls": 1611,
+      "avg4StarIls": 756,
+      "minIls": 440,
+      "maxIls": 2244,
+      "avgRating": "4.37"
+    },
+    "eilat": {
+      "count": 35,
+      "avgIls": 860,
+      "medianIls": 760,
+      "avg5StarIls": 1278,
+      "avg4StarIls": 774,
+      "minIls": 520,
+      "maxIls": 1480,
+      "avgRating": "4.45"
+    },
+    "dead-sea": {
+      "count": 8,
+      "avgIls": 993,
+      "medianIls": 1140,
+      "avg5StarIls": 1203,
+      "avg4StarIls": 866,
+      "minIls": 760,
+      "maxIls": 1290,
+      "avgRating": "4.43"
+    },
+    "negev": {
+      "count": 7,
+      "avgIls": 973,
+      "medianIls": 760,
+      "avg5StarIls": 2250,
+      "avg4StarIls": 760,
+      "minIls": 760,
+      "maxIls": 2250,
+      "avgRating": "4.30"
+    },
+    "galilee": {
+      "count": 11,
+      "avgIls": 893,
+      "medianIls": 760,
+      "avg5StarIls": 1490,
+      "avg4StarIls": 760,
+      "minIls": 760,
+      "maxIls": 1890,
+      "avgRating": "4.66"
+    },
+    "kinneret": {
+      "count": 16,
+      "avgIls": 806,
+      "medianIls": 760,
+      "avg5StarIls": 1690,
+      "avg4StarIls": 747,
+      "minIls": 558,
+      "maxIls": 1690,
+      "avgRating": "4.32"
+    },
+    "haifa": {
+      "count": 21,
+      "avgIls": 835,
+      "medianIls": 760,
+      "avg5StarIls": 1685,
+      "avg4StarIls": 745,
+      "minIls": 520,
+      "maxIls": 1980,
+      "avgRating": "4.54"
+    },
+    "herzliya": {
+      "count": 19,
+      "avgIls": 805,
+      "medianIls": 760,
+      "avg5StarIls": 1850,
+      "avg4StarIls": 747,
+      "minIls": 520,
+      "maxIls": 1850,
+      "avgRating": "4.09"
+    }
+  },
+  "hotels": [
+    {
+      "id": "lp_lp19cd0",
+      "liteId": "lp19cd0",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 5,
+      "rating": "4.70",
+      "price": 2145,
+      "livePriceIls": 2145,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/461646298.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "Sheraton Grand Tel Aviv",
+      "nameEn": "Sheraton Grand Tel Aviv",
+      "subHe": "Tel Aviv · 115 Hayarkon Street",
+      "subEn": "Tel Aviv · 115 Hayarkon Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "beach",
+        "spa"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Located on Tel Aviv's beachfront, the Sheraton Grand Tel Aviv hotel offers panoramic Mediterranean Sea views and 3 restaurants. Its spacious rooms are air conditioned and feature sea views, ",
+      "proEn": "Located on Tel Aviv's beachfront, the Sheraton Grand Tel Aviv hotel offers panoramic Mediterranean Sea views and 3 restaurants. Its spacious rooms are air conditioned and feature sea views, ",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.081597,
+        "lng": 34.76811
+      },
+      "addrEn": "Sheraton Grand Tel Aviv, 115 Hayarkon Street, Tel Aviv, Israel",
+      "liveTotalIls": 4290
+    },
+    {
+      "id": "lp_lpaee1d",
+      "liteId": "lpaee1d",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 5,
+      "rating": "4.70",
+      "price": 1094,
+      "livePriceIls": 1094,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/151057190.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "The Drisco Hotel Tel Aviv - Relais & Châteaux",
+      "nameEn": "The Drisco Hotel Tel Aviv - Relais & Châteaux",
+      "subHe": "Tel Aviv · 4-6 Auerbach Street",
+      "subEn": "Tel Aviv · 4-6 Auerbach Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "beach",
+        "spa",
+        "rooftop"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Heritage Hotel Experience Immerse yourself in the charm of The Drisco, a 5-star superior hotel established in 1866, nestled in the serene American-German colony. Premier Amenities ",
+      "proEn": "Luxurious Heritage Hotel Experience Immerse yourself in the charm of The Drisco, a 5-star superior hotel established in 1866, nestled in the serene American-German colony. Premier Amenities ",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.056936,
+        "lng": 34.762649
+      },
+      "addrEn": "The Drisco Hotel Tel Aviv - Relais & Châteaux, 4-6 Auerbach Street, Tel Aviv, Israel",
+      "liveTotalIls": 2189
+    },
+    {
+      "id": "lp_lp38d3f",
+      "liteId": "lp38d3f",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 5,
+      "rating": "4.50",
+      "price": 1208,
+      "livePriceIls": 1208,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/465815593.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "Carlton Tel Aviv Hotel – Luxury on the Beach",
+      "nameEn": "Carlton Tel Aviv Hotel – Luxury on the Beach",
+      "subHe": "Tel Aviv · 10 Eliezer Peri St",
+      "subEn": "Tel Aviv · 10 Eliezer Peri St",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "beach",
+        "family",
+        "rooftop"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Marina Location Located on Tel Aviv's Marina, Hotel Carlton offers a stunning setting with a rooftop terrace boasting a pool and mesmerizing sea views. Rooms feature private balcon",
+      "proEn": "Luxurious Marina Location Located on Tel Aviv's Marina, Hotel Carlton offers a stunning setting with a rooftop terrace boasting a pool and mesmerizing sea views. Rooms feature private balcon",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.086911,
+        "lng": 34.769439
+      },
+      "addrEn": "Carlton Tel Aviv Hotel – Luxury on the Beach, 10 Eliezer Peri St, Tel Aviv, Israel",
+      "liveTotalIls": 2416
+    },
+    {
+      "id": "lp_lp25634",
+      "liteId": "lp25634",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 5,
+      "rating": "4.05",
+      "price": 1566,
+      "livePriceIls": 1566,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/318218060.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "InterContinental David Tel Aviv by IHG",
+      "nameEn": "InterContinental David Tel Aviv by IHG",
+      "subHe": "Tel Aviv · 12 Kaufman St",
+      "subEn": "Tel Aviv · 12 Kaufman St",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "The InterContinental David Tel Aviv is in the fashionable Neve Tzedek district, known as Tel Aviv's SoHo. The hotel offers views of the Mediterranean Sea and Jaffa. It features gourmet resta",
+      "proEn": "The InterContinental David Tel Aviv is in the fashionable Neve Tzedek district, known as Tel Aviv's SoHo. The hotel offers views of the Mediterranean Sea and Jaffa. It features gourmet resta",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.065568,
+        "lng": 34.762808
+      },
+      "addrEn": "InterContinental David Tel Aviv by IHG, 12 Kaufman St, Tel Aviv, Israel",
+      "liveTotalIls": 3131
+    },
+    {
+      "id": "lp_lpc38ba",
+      "liteId": "lpc38ba",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.90",
+      "price": 1174,
+      "livePriceIls": 1174,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/554416180.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "The Vera",
+      "nameEn": "The Vera",
+      "subHe": "Tel Aviv · 27 Lilinblum Street",
+      "subEn": "Tel Aviv · 27 Lilinblum Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Modern Luxury in the Heart of Tel Aviv Luxurious Rooms with Spectacular Views Experience comfort and style in our rooms equipped with flat-screen TVs, private bathrooms, and some with terrac",
+      "proEn": "Modern Luxury in the Heart of Tel Aviv Luxurious Rooms with Spectacular Views Experience comfort and style in our rooms equipped with flat-screen TVs, private bathrooms, and some with terrac",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.062405,
+        "lng": 34.771119
+      },
+      "addrEn": "The Vera, 27 Lilinblum Street, Tel Aviv, Israel",
+      "liveTotalIls": 2348
+    },
+    {
+      "id": "lp_lpd6a4d",
+      "liteId": "lpd6a4d",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.90",
+      "price": 572,
+      "livePriceIls": 572,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/322420382.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "The Saul",
+      "nameEn": "The Saul",
+      "subHe": "Tel Aviv · 17 Tchernikhovski Street",
+      "subEn": "Tel Aviv · 17 Tchernikhovski Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Prime Location in Tel Aviv Situated in the heart of Tel Aviv, Hotel Saul offers a prime location just steps away from Meir Park, Shenkin Street, and Dizengoff Square. Guests can easily explo",
+      "proEn": "Prime Location in Tel Aviv Situated in the heart of Tel Aviv, Hotel Saul offers a prime location just steps away from Meir Park, Shenkin Street, and Dizengoff Square. Guests can easily explo",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.072194,
+        "lng": 34.771216
+      },
+      "addrEn": "The Saul, 17 Tchernikhovski Street, Tel Aviv, Israel",
+      "liveTotalIls": 1144
+    },
+    {
+      "id": "lp_lp991c2",
+      "liteId": "lp991c2",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.80",
+      "price": 796,
+      "livePriceIls": 796,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/179309572.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "65 Hotel, Rothschild Tel Aviv - an Atlas Boutique Hotel",
+      "nameEn": "65 Hotel, Rothschild Tel Aviv - an Atlas Boutique Hotel",
+      "subHe": "Tel Aviv · 65, Rothschild Boulevard",
+      "subEn": "Tel Aviv · 65, Rothschild Boulevard",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodation Experience the epitome of comfort and style at 65 Hotel - An Atlas Boutique Hotel. Our modern rooms feature top-notch amenities including air conditioning, satellite ",
+      "proEn": "Luxurious Accommodation Experience the epitome of comfort and style at 65 Hotel - An Atlas Boutique Hotel. Our modern rooms feature top-notch amenities including air conditioning, satellite ",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.065366,
+        "lng": 34.776238
+      },
+      "addrEn": "65 Hotel, Rothschild Tel Aviv - an Atlas Boutique Hotel, 65, Rothschild Boulevard, Tel Aviv, Israel",
+      "liveTotalIls": 1592
+    },
+    {
+      "id": "lp_lp23752",
+      "liteId": "lp23752",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.70",
+      "price": 824,
+      "livePriceIls": 824,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/110373683.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Tal By The Beach - An Atlas Boutique Hotel",
+      "nameEn": "Tal By The Beach - An Atlas Boutique Hotel",
+      "subHe": "Tel Aviv · 287 Hayarkon Street",
+      "subEn": "Tel Aviv · 287 Hayarkon Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Few steps from a beautiful beach and near Tel Aviv’s trendy port and shopping areas, the Tal Hotel offers modern rooms with free Wi-Fi. Restaurants and clubs are nearby. Each room at the Tal",
+      "proEn": "Few steps from a beautiful beach and near Tel Aviv’s trendy port and shopping areas, the Tal Hotel offers modern rooms with free Wi-Fi. Restaurants and clubs are nearby. Each room at the Tal",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.094159,
+        "lng": 34.773477
+      },
+      "addrEn": "Tal By The Beach - An Atlas Boutique Hotel, 287 Hayarkon Street, Tel Aviv, Israel",
+      "liveTotalIls": 1647
+    },
+    {
+      "id": "lp_lp65576842",
+      "liteId": "lp65576842",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.60",
+      "price": 496,
+      "livePriceIls": 496,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/320475177.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "ABBA Hotel",
+      "nameEn": "ABBA Hotel",
+      "subHe": "Tel Aviv · Sherit israel 1",
+      "subEn": "Tel Aviv · Sherit israel 1",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodation Experience comfort and style at Numa Hotel Jaffa, offering air-conditioned rooms with modern amenities like a coffee machine and flat-screen TV. Some rooms even featu",
+      "proEn": "Luxurious Accommodation Experience comfort and style at Numa Hotel Jaffa, offering air-conditioned rooms with modern amenities like a coffee machine and flat-screen TV. Some rooms even featu",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.052817,
+        "lng": 34.759519
+      },
+      "addrEn": "ABBA Hotel, Sherit israel 1, Tel Aviv, Israel",
+      "liveTotalIls": 992
+    },
+    {
+      "id": "lp_lp2e525",
+      "liteId": "lp2e525",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.55",
+      "price": 598,
+      "livePriceIls": 598,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/100892945.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Prima Tel Aviv Hotel",
+      "nameEn": "Prima Tel Aviv Hotel",
+      "subHe": "Tel Aviv · Hayarkon 105",
+      "subEn": "Tel Aviv · Hayarkon 105",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Just 328 feet from the beach, Prima Tel Aviv Hotel offers a dining hall overlooking the sea, where an Israeli buffet breakfast is served each morning. The rooms with attached bathroom have a",
+      "proEn": "Just 328 feet from the beach, Prima Tel Aviv Hotel offers a dining hall overlooking the sea, where an Israeli buffet breakfast is served each morning. The rooms with attached bathroom have a",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.080047,
+        "lng": 34.768161
+      },
+      "addrEn": "Prima Tel Aviv Hotel, Hayarkon 105, Tel Aviv, Israel",
+      "liveTotalIls": 1196
+    },
+    {
+      "id": "lp_lp6557b79b",
+      "liteId": "lp6557b79b",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.50",
+      "price": 577,
+      "livePriceIls": 577,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/379111844.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Alberto by Isrotel Design",
+      "nameEn": "Alberto by Isrotel Design",
+      "subHe": "Tel Aviv · 46 Nahalat Binyamin Street",
+      "subEn": "Tel Aviv · 46 Nahalat Binyamin Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "boutique",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Amenities Alberto by Isrotel Design boasts a seasonal outdoor pool, a fitness centre, and a trendy bar, providing guests with ample opportunities to relax and unwind during their s",
+      "proEn": "Luxurious Amenities Alberto by Isrotel Design boasts a seasonal outdoor pool, a fitness centre, and a trendy bar, providing guests with ample opportunities to relax and unwind during their s",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.064148,
+        "lng": 34.771228
+      },
+      "addrEn": "Alberto by Isrotel Design, 46 Nahalat Binyamin Street, Tel Aviv, Israel",
+      "liveTotalIls": 1155
+    },
+    {
+      "id": "lp_lp6557d39d",
+      "liteId": "lp6557d39d",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.50",
+      "price": 564,
+      "livePriceIls": 564,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/363112358.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Port Tower by Isrotel Design",
+      "nameEn": "Port Tower by Isrotel Design",
+      "subHe": "Tel Aviv · 298 Hayarkon Street",
+      "subEn": "Tel Aviv · 298 Hayarkon Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Beachfront Location Port Tower by Isrotel Design offers 4-star accommodation in Tel Aviv with a fitness centre, restaurant, and bar. Enjoy stunning city views from select rooms and",
+      "proEn": "Luxurious Beachfront Location Port Tower by Isrotel Design offers 4-star accommodation in Tel Aviv with a fitness centre, restaurant, and bar. Enjoy stunning city views from select rooms and",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.096129,
+        "lng": 34.774666
+      },
+      "addrEn": "Port Tower by Isrotel Design, 298 Hayarkon Street, Tel Aviv, Israel",
+      "liveTotalIls": 1127
+    },
+    {
+      "id": "lp_lp67c8e",
+      "liteId": "lp67c8e",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.50",
+      "price": 575,
+      "livePriceIls": 575,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/181795027.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Embassy Hotel Tel Aviv",
+      "nameEn": "Embassy Hotel Tel Aviv",
+      "subHe": "Tel Aviv · 5 Shalom Aleichem St.",
+      "subEn": "Tel Aviv · 5 Shalom Aleichem St.",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "1950s-themed décor and Free WiFi Experience a blast from the past at the Tel Aviv Embassy Hotel with its charming 1950s-themed décor. Stay connected with complimentary WiFi throughout the pr",
+      "proEn": "1950s-themed décor and Free WiFi Experience a blast from the past at the Tel Aviv Embassy Hotel with its charming 1950s-themed décor. Stay connected with complimentary WiFi throughout the pr",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.076341,
+        "lng": 34.767413
+      },
+      "addrEn": "Embassy Hotel Tel Aviv, 5 Shalom Aleichem St., Tel Aviv, Israel",
+      "liveTotalIls": 1151
+    },
+    {
+      "id": "lp_lpb20c5",
+      "liteId": "lpb20c5",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.50",
+      "price": 1319,
+      "livePriceIls": 1319,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/136013761.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "The Setai Tel Aviv, a Member of the leading hotels of the world",
+      "nameEn": "The Setai Tel Aviv, a Member of the leading hotels of the world",
+      "subHe": "Tel Aviv · 22 Raziel David St.",
+      "subEn": "Tel Aviv · 22 Raziel David St.",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "boutique",
+        "family",
+        "rooftop"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Amenities The Setai Tel Aviv offers a lavish experience with an infinity rooftop pool and a hamam spa, providing guests with stunning city views and ultimate relaxation. Convenient",
+      "proEn": "Luxurious Amenities The Setai Tel Aviv offers a lavish experience with an infinity rooftop pool and a hamam spa, providing guests with stunning city views and ultimate relaxation. Convenient",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.055322,
+        "lng": 34.756461
+      },
+      "addrEn": "The Setai Tel Aviv, a Member of the leading hotels of the world, 22 Raziel David St., Tel Aviv, Israel",
+      "liveTotalIls": 2638
+    },
+    {
+      "id": "lp_lp23750",
+      "liteId": "lp23750",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.50",
+      "price": 513,
+      "livePriceIls": 513,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/86154000.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Prima City Hotel",
+      "nameEn": "Prima City Hotel",
+      "subHe": "Tel Aviv · 9 Mapu Street",
+      "subEn": "Tel Aviv · 9 Mapu Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Prime Location Prima City Hotel in Tel Aviv offers a central position with Frishman Beach just a 4-minute walk away. Ben Gurion Airport is 9.3 mi from the property. Comfortable Accommodation",
+      "proEn": "Prime Location Prima City Hotel in Tel Aviv offers a central position with Frishman Beach just a 4-minute walk away. Ben Gurion Airport is 9.3 mi from the property. Comfortable Accommodation",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.080675,
+        "lng": 34.76952
+      },
+      "addrEn": "Prima City Hotel, 9 Mapu Street, Tel Aviv, Israel",
+      "liveTotalIls": 1027
+    },
+    {
+      "id": "lp_lp3e67f",
+      "liteId": "lp3e67f",
+      "source": "liteapi",
+      "city": "tel-aviv",
+      "stars": 4,
+      "rating": "4.45",
+      "price": 550,
+      "livePriceIls": 550,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/24713975.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Mendeli Street Hotel By Prima Hotels - 18 years Plus",
+      "nameEn": "Mendeli Street Hotel By Prima Hotels - 18 years Plus",
+      "subHe": "Tel Aviv · 5 Mendeli St",
+      "subEn": "Tel Aviv · 5 Mendeli St",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Prime Location near Beaches Mendeli Street Hotel is ideally situated just a 2-minute walk from the Tel Aviv promenade, Frishman, and Borashov Beach. Enjoy the convenience of being close to t",
+      "proEn": "Prime Location near Beaches Mendeli Street Hotel is ideally situated just a 2-minute walk from the Tel Aviv promenade, Frishman, and Borashov Beach. Enjoy the convenience of being close to t",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.079338,
+        "lng": 34.768821
+      },
+      "addrEn": "Mendeli Street Hotel By Prima Hotels - 18 years Plus, 5 Mendeli St, Tel Aviv, Israel",
+      "liveTotalIls": 1100
+    },
+    {
+      "id": "lp_lp2206c",
+      "liteId": "lp2206c",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 5,
+      "rating": "4.60",
+      "price": 2244,
+      "livePriceIls": 2244,
+      "liveCurrency": null,
+      "photos": [
+        "https://www.thedavidcitadel.com/content/uploads/2022/09/The-Hotel-1.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "The David Citadel Jerusalem",
+      "nameEn": "The David Citadel Jerusalem",
+      "subHe": "Jerusalem · 7 King David St",
+      "subEn": "Jerusalem · 7 King David St",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Stunning Views of Jerusalem's Old City The David Citadel Jerusalem offers breathtaking views of the old city of Jerusalem from its premises. Guests can enjoy a large swimming pool, free gym,",
+      "proEn": "Stunning Views of Jerusalem's Old City The David Citadel Jerusalem offers breathtaking views of the old city of Jerusalem from its premises. Guests can enjoy a large swimming pool, free gym,",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.777055,
+        "lng": 35.222763
+      },
+      "addrEn": "The David Citadel Jerusalem, 7 King David St, Jerusalem, Israel",
+      "liveTotalIls": 4488
+    },
+    {
+      "id": "lp_lp6b157",
+      "liteId": "lp6b157",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 5,
+      "rating": "4.50",
+      "price": 2075,
+      "livePriceIls": 2075,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/177924699.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "Cramim by Isrotel Exclusive",
+      "nameEn": "Cramim by Isrotel Exclusive",
+      "subHe": "Qiryat 'Anavim · Kiryat Anavim",
+      "subEn": "Qiryat 'Anavim · Kiryat Anavim",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Spa Retreat Indulge in Relaxation : With a vast 3000 m² spa area, including indoor and outdoor pools, sauna, and treatment rooms, unwind in style at Cramim by Isrotel Exclusive. Go",
+      "proEn": "Luxurious Spa Retreat Indulge in Relaxation : With a vast 3000 m² spa area, including indoor and outdoor pools, sauna, and treatment rooms, unwind in style at Cramim by Isrotel Exclusive. Go",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.811956,
+        "lng": 35.118206
+      },
+      "addrEn": "Cramim by Isrotel Exclusive, Kiryat Anavim, Qiryat 'Anavim, Israel",
+      "liveTotalIls": 4151
+    },
+    {
+      "id": "lp_lp4f8dc",
+      "liteId": "lp4f8dc",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 4,
+      "rating": "4.96",
+      "price": 467,
+      "livePriceIls": 467,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/580685008.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Prima Vera",
+      "nameEn": "Prima Vera",
+      "subHe": "Jerusalem · 23 Hillel Street",
+      "subEn": "Jerusalem · 23 Hillel Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Convenient City Center Location The Prima Vera Hotel offers a prime location in the city center, within walking distance of key historical and entertainment sites, ensuring a memorable stay.",
+      "proEn": "Convenient City Center Location The Prima Vera Hotel offers a prime location in the city center, within walking distance of key historical and entertainment sites, ensuring a memorable stay.",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.780145,
+        "lng": 35.218294
+      },
+      "addrEn": "Prima Vera, 23 Hillel Street, Jerusalem, Israel",
+      "liveTotalIls": 934
+    },
+    {
+      "id": "lp_lp7ce25",
+      "liteId": "lp7ce25",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 4,
+      "rating": "4.50",
+      "price": 1246,
+      "livePriceIls": 1246,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/449558161.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Herbert Samuel Jerusalem",
+      "nameEn": "Herbert Samuel Jerusalem",
+      "subHe": "Jerusalem · Shamai 25",
+      "subEn": "Jerusalem · Shamai 25",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodation with Wellness Centre Experience luxury at Herbert Samuel Hotel Jerusalem, located just 800 meters from Jerusalem Old City. Indulge in our wellness centre with an indo",
+      "proEn": "Luxurious Accommodation with Wellness Centre Experience luxury at Herbert Samuel Hotel Jerusalem, located just 800 meters from Jerusalem Old City. Indulge in our wellness centre with an indo",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.78125,
+        "lng": 35.219615
+      },
+      "addrEn": "Herbert Samuel Jerusalem, Shamai 25, Jerusalem, Israel",
+      "liveTotalIls": 2493
+    },
+    {
+      "id": "lp_lp32151",
+      "liteId": "lp32151",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 4,
+      "rating": "4.45",
+      "price": 652,
+      "livePriceIls": 652,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/15765400.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Prima Kings Hotel",
+      "nameEn": "Prima Kings Hotel",
+      "subHe": "Jerusalem · 60 King George Street",
+      "subEn": "Jerusalem · 60 King George Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "shabbat"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Amenities and Services The Prima Kings Hotel in Jerusalem offers a fitness center, an executive business lounge, a synagogue, and a restaurant, ensuring a comfortable stay with top",
+      "proEn": "Luxurious Amenities and Services The Prima Kings Hotel in Jerusalem offers a fitness center, an executive business lounge, a synagogue, and a restaurant, ensuring a comfortable stay with top",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.775295,
+        "lng": 35.217329
+      },
+      "addrEn": "Prima Kings Hotel, 60 King George Street, Jerusalem, Israel",
+      "liveTotalIls": 1304
+    },
+    {
+      "id": "lp_lpb2623",
+      "liteId": "lpb2623",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 4,
+      "rating": "4.40",
+      "price": 724,
+      "livePriceIls": 724,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/108008438.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Leonardo Boutique Jerusalem",
+      "nameEn": "Leonardo Boutique Jerusalem",
+      "subHe": "Jerusalem · 3 Monbaz St.",
+      "subEn": "Jerusalem · 3 Monbaz St.",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodations Leonardo Boutique Jerusalem offers air-conditioned rooms with modern amenities including a flat-screen TV, coffee machine, and plush bathrobes. Some rooms even boast",
+      "proEn": "Luxurious Accommodations Leonardo Boutique Jerusalem offers air-conditioned rooms with modern amenities including a flat-screen TV, coffee machine, and plush bathrobes. Some rooms even boast",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.78314,
+        "lng": 35.222425
+      },
+      "addrEn": "Leonardo Boutique Jerusalem, 3 Monbaz St., Jerusalem, Israel",
+      "liveTotalIls": 1448
+    },
+    {
+      "id": "lp_lp19bd5",
+      "liteId": "lp19bd5",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 4,
+      "rating": "4.35",
+      "price": 927,
+      "livePriceIls": 927,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/179445497.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Leonardo Plaza Hotel Jerusalem",
+      "nameEn": "Leonardo Plaza Hotel Jerusalem",
+      "subHe": "Jerusalem · Harav Avida 1",
+      "subEn": "Jerusalem · Harav Avida 1",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family",
+        "shabbat"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Amenities The Leonardo Plaza Hotel Jerusalem offers a luxurious experience with a spa, outdoor pool, and elegant rooms with free WiFi. Indulge in gourmet Glatt Kosher cuisine durin",
+      "proEn": "Luxurious Amenities The Leonardo Plaza Hotel Jerusalem offers a luxurious experience with a spa, outdoor pool, and elegant rooms with free WiFi. Indulge in gourmet Glatt Kosher cuisine durin",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.777694,
+        "lng": 35.216307
+      },
+      "addrEn": "Leonardo Plaza Hotel Jerusalem, Harav Avida 1, Jerusalem, Israel",
+      "liveTotalIls": 1855
+    },
+    {
+      "id": "lp_lp3bf32",
+      "liteId": "lp3bf32",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 4,
+      "rating": "4.35",
+      "price": 440,
+      "livePriceIls": 440,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/36050786.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Prima Park Hotel Jerusalem",
+      "nameEn": "Prima Park Hotel Jerusalem",
+      "subHe": "Jerusalem · 2 Vilnay Street",
+      "subEn": "Jerusalem · 2 Vilnay Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Prime Location near Major Attractions The Prima Park Hotel Jerusalem is conveniently located just a short walk from the Israel Museum and the Knesset parliament, making it an ideal choice fo",
+      "proEn": "Prime Location near Major Attractions The Prima Park Hotel Jerusalem is conveniently located just a short walk from the Israel Museum and the Knesset parliament, making it an ideal choice fo",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.785013,
+        "lng": 35.198133
+      },
+      "addrEn": "Prima Park Hotel Jerusalem, 2 Vilnay Street, Jerusalem, Israel",
+      "liveTotalIls": 880
+    },
+    {
+      "id": "lp_lp2570d",
+      "liteId": "lp2570d",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 4,
+      "rating": "4.30",
+      "price": 1209,
+      "livePriceIls": 1209,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/13732547.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Dan Panorama Jerusalem Hotel",
+      "nameEn": "Dan Panorama Jerusalem Hotel",
+      "subHe": "Jerusalem · 39 Keren Hayesod St.",
+      "subEn": "Jerusalem · 39 Keren Hayesod St.",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family",
+        "rooftop"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Conveniently Located Luxury in Jerusalem Spacious and Elegant Rooms Experience comfort and style in our air-conditioned rooms, each offering cable TV and stunning views of Jerusalem. Top-Not",
+      "proEn": "Conveniently Located Luxury in Jerusalem Spacious and Elegant Rooms Experience comfort and style in our air-conditioned rooms, each offering cable TV and stunning views of Jerusalem. Top-Not",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.772618,
+        "lng": 35.221567
+      },
+      "addrEn": "Dan Panorama Jerusalem Hotel, 39 Keren Hayesod St., Jerusalem, Israel",
+      "liveTotalIls": 2417
+    },
+    {
+      "id": "lp_lp89264",
+      "liteId": "lp89264",
+      "source": "liteapi",
+      "city": "jerusalem",
+      "stars": 5,
+      "rating": "4.70",
+      "price": 1150,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/622175034.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "Gordonia Ma'ale Hahamisha",
+      "nameEn": "Gordonia Ma'ale Hahamisha",
+      "subHe": "Maale Hachamisha · Maale Hachamisha",
+      "subEn": "Maale Hachamisha · Maale Hachamisha",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "family",
+        "shabbat"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Kosher Hotel in Maale Hachamisha Exquisite Dairy Menu : Indulge in dairy-based meals for breakfast and dinner, served at Gordonia Private Hotel. Private Pool Suites : Relax in styl",
+      "proEn": "Luxurious Kosher Hotel in Maale Hachamisha Exquisite Dairy Menu : Indulge in dairy-based meals for breakfast and dinner, served at Gordonia Private Hotel. Private Pool Suites : Relax in styl",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.815453,
+        "lng": 35.116057
+      },
+      "addrEn": "Gordonia Ma'ale Hahamisha, Maale Hachamisha, Maale Hachamisha, Israel"
+    },
+    {
+      "id": "lp_lp41e94",
+      "liteId": "lp41e94",
+      "source": "liteapi",
+      "city": "eilat",
+      "stars": 4,
+      "rating": "4.70",
+      "price": 786,
+      "livePriceIls": 786,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/39613792.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Leonardo Royal Resort Eilat",
+      "nameEn": "Leonardo Royal Resort Eilat",
+      "subHe": "Eilat · Kamen St. 3-4",
+      "subEn": "Eilat · Kamen St. 3-4",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "boutique",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Amenities Experience the ultimate relaxation at the Leonardo Royal in Eilat, boasting a refreshing pool and rejuvenating spa. The modern rooms are equipped with top-notch amenities",
+      "proEn": "Luxurious Amenities Experience the ultimate relaxation at the Leonardo Royal in Eilat, boasting a refreshing pool and rejuvenating spa. The modern rooms are equipped with top-notch amenities",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 29.555143,
+        "lng": 34.960415
+      },
+      "addrEn": "Leonardo Royal Resort Eilat, Kamen St. 3-4, Eilat, Israel",
+      "liveTotalIls": 1572
+    },
+    {
+      "id": "lp_lp29c6b",
+      "liteId": "lp29c6b",
+      "source": "liteapi",
+      "city": "eilat",
+      "stars": 5,
+      "rating": "4.85",
+      "price": 1150,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_07f790be_z.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "Herods Vitalis Spa Hotel Eilat",
+      "nameEn": "Herods Vitalis Spa Hotel Eilat",
+      "subHe": "Eilat · HaYam Street 8",
+      "subEn": "Eilat · HaYam Street 8",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Spa Services Relax at the full-service spa with massages, body treatments, and facials, or enjoy the health club and pools for recreational activities. Dining and Recreation Indulg",
+      "proEn": "Luxurious Spa Services Relax at the full-service spa with massages, body treatments, and facials, or enjoy the health club and pools for recreational activities. Dining and Recreation Indulg",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 29.548856,
+        "lng": 34.96714
+      },
+      "addrEn": "Herods Vitalis Spa Hotel Eilat, HaYam Street 8, Eilat, Israel"
+    },
+    {
+      "id": "lp_lp3c948",
+      "liteId": "lp3c948",
+      "source": "liteapi",
+      "city": "eilat",
+      "stars": 5,
+      "rating": "4.35",
+      "price": 1150,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/9128241.jpg"
+      ],
+      "badgeHe": "מלון 5 כוכבים · מחיר חי",
+      "badgeEn": "5-Star Live Inventory",
+      "nameHe": "Royal Garden by Isrotel Collection",
+      "nameEn": "Royal Garden by Isrotel Collection",
+      "subHe": "Eilat · North Beach",
+      "subEn": "Eilat · North Beach",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "luxury",
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Palm-filled Gardens and Free-Form Pools The Royal Garden hotel in Eilat's North Beach offers a serene escape with its lush palm-filled gardens and 5 free-form pools. Relax in the midst of na",
+      "proEn": "Palm-filled Gardens and Free-Form Pools The Royal Garden hotel in Eilat's North Beach offers a serene escape with its lush palm-filled gardens and 5 free-form pools. Relax in the midst of na",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 29.550407,
+        "lng": 34.963407
+      },
+      "addrEn": "Royal Garden by Isrotel Collection, North Beach, Eilat, Israel"
+    },
+    {
+      "id": "lp_lp655b56c3",
+      "liteId": "lp655b56c3",
+      "source": "liteapi",
+      "city": "eilat",
+      "stars": 4,
+      "rating": "4.75",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/40182005.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "U Magic Palace",
+      "nameEn": "U Magic Palace",
+      "subHe": "Eilat · Kamen Street (North Shore)",
+      "subEn": "Eilat · Kamen Street (North Shore)",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodation U Magic Palace offers large and comfortable rooms, some with pool views and balconies, perfect for a relaxing stay with family or friends. Exciting Facilities Enjoy g",
+      "proEn": "Luxurious Accommodation U Magic Palace offers large and comfortable rooms, some with pool views and balconies, perfect for a relaxing stay with family or friends. Exciting Facilities Enjoy g",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 29.554942,
+        "lng": 34.960299
+      },
+      "addrEn": "U Magic Palace, Kamen Street (North Shore), Eilat, Israel"
+    },
+    {
+      "id": "lp_lp3c9ec",
+      "liteId": "lp3c9ec",
+      "source": "liteapi",
+      "city": "eilat",
+      "stars": 4,
+      "rating": "4.70",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/177913690.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Yam Suf by Isrotel Collection",
+      "nameEn": "Yam Suf by Isrotel Collection",
+      "subHe": "Eilat · Coral Beach",
+      "subEn": "Eilat · Coral Beach",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Beachfront Property Swimming Pools and Dining Indulge in the luxury of 3 swimming pools and buffet meals at the on-site restaurant with picturesque views. Wellness and Adventure En",
+      "proEn": "Luxurious Beachfront Property Swimming Pools and Dining Indulge in the luxury of 3 swimming pools and buffet meals at the on-site restaurant with picturesque views. Wellness and Adventure En",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 29.512759,
+        "lng": 34.924046
+      },
+      "addrEn": "Yam Suf by Isrotel Collection, Coral Beach, Eilat, Israel"
+    },
+    {
+      "id": "lp_lp3c98e",
+      "liteId": "lp3c98e",
+      "source": "liteapi",
+      "city": "eilat",
+      "stars": 4,
+      "rating": "4.70",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/261855917.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "U Splash Resort Eilat",
+      "nameEn": "U Splash Resort Eilat",
+      "subHe": "Eilat · Kibbutz Eilot",
+      "subEn": "Eilat · Kibbutz Eilot",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family",
+        "all-inclusive"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodation with Private Swimming Pools U Splash Resort offers a unique experience with some rooms featuring private swimming pools, perfect for a relaxing and exclusive stay. Al",
+      "proEn": "Luxurious Accommodation with Private Swimming Pools U Splash Resort offers a unique experience with some rooms featuring private swimming pools, perfect for a relaxing and exclusive stay. Al",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 29.580101,
+        "lng": 34.961758
+      },
+      "addrEn": "U Splash Resort Eilat, Kibbutz Eilot, Eilat, Israel"
+    },
+    {
+      "id": "lp_lp4bb43",
+      "liteId": "lp4bb43",
+      "source": "liteapi",
+      "city": "haifa",
+      "stars": 4,
+      "rating": "4.60",
+      "price": 719,
+      "livePriceIls": 719,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/217088487.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "The Colony Hotel",
+      "nameEn": "The Colony Hotel",
+      "subHe": "Haifa · 28 Ben Gurion Boulevard",
+      "subEn": "Haifa · 28 Ben Gurion Boulevard",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "boutique",
+        "rooftop"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Charming Boutique Hotel in Haifa's German Colony Historic Elegance Meets Modern Comforts Experience the perfect blend of old-world charm and contemporary conveniences at The Colony Hotel. Ea",
+      "proEn": "Charming Boutique Hotel in Haifa's German Colony Historic Elegance Meets Modern Comforts Experience the perfect blend of old-world charm and contemporary conveniences at The Colony Hotel. Ea",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.820276,
+        "lng": 34.990561
+      },
+      "addrEn": "The Colony Hotel, 28 Ben Gurion Boulevard, Haifa, Israel",
+      "liveTotalIls": 1438
+    },
+    {
+      "id": "lp_lp6554f333",
+      "liteId": "lp6554f333",
+      "source": "liteapi",
+      "city": "haifa",
+      "stars": 4,
+      "rating": "4.96",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/260675099.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Hostel Roks",
+      "nameEn": "Hostel Roks",
+      "subHe": "Haifa · Hassan Shukri st. 8",
+      "subEn": "Haifa · Hassan Shukri st. 8",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Central Location : Located in Haifa, Hostel Roks is conveniently near major attractions like The Bahá’í Gardens and Madatech museum. Comfortable Accommodation : Guests can enjoy rooms with f",
+      "proEn": "Central Location : Located in Haifa, Hostel Roks is conveniently near major attractions like The Bahá’í Gardens and Madatech museum. Comfortable Accommodation : Guests can enjoy rooms with f",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.814064,
+        "lng": 34.998203
+      },
+      "addrEn": "Hostel Roks, Hassan Shukri st. 8, Haifa, Israel"
+    },
+    {
+      "id": "lp_lp6558a41f",
+      "liteId": "lp6558a41f",
+      "source": "liteapi",
+      "city": "haifa",
+      "stars": 4,
+      "rating": "4.96",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_118a85bb_z.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Maya Guest House-GermanColony&BahaiGardn",
+      "nameEn": "Maya Guest House-GermanColony&BahaiGardn",
+      "subHe": "Haifa · Sderot Ben gurion 53",
+      "subEn": "Haifa · Sderot Ben gurion 53",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Terrace with Stunning Views Enjoy breathtaking views from the terrace at Maya Guest House-GermanColony&amp;BahaiGardn. Convenient Amenities Experience express check-in and check-out along wi",
+      "proEn": "Terrace with Stunning Views Enjoy breathtaking views from the terrace at Maya Guest House-GermanColony&amp;BahaiGardn. Convenient Amenities Experience express check-in and check-out along wi",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.818235,
+        "lng": 34.989641
+      },
+      "addrEn": "Maya Guest House-GermanColony&BahaiGardn, Sderot Ben gurion 53, Haifa, Israel"
+    },
+    {
+      "id": "lp_lp214053",
+      "liteId": "lp214053",
+      "source": "liteapi",
+      "city": "haifa",
+      "stars": 4,
+      "rating": "4.80",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/243301641.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Zamarin Hotel & Spa",
+      "nameEn": "Zamarin Hotel & Spa",
+      "subHe": "Zikhron Ya‘aqov · Ha-Meyasdim St 16",
+      "subEn": "Zikhron Ya‘aqov · Ha-Meyasdim St 16",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodation Zamarin Hotel &amp; Spa in Zikhron Ya‘aqov offers air-conditioned rooms with modern amenities, ensuring a comfortable stay. From a coffee machine to a flat-screen TV,",
+      "proEn": "Luxurious Accommodation Zamarin Hotel &amp; Spa in Zikhron Ya‘aqov offers air-conditioned rooms with modern amenities, ensuring a comfortable stay. From a coffee machine to a flat-screen TV,",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.570216,
+        "lng": 34.954312
+      },
+      "addrEn": "Zamarin Hotel & Spa, Ha-Meyasdim St 16, Zikhron Ya‘aqov, Israel"
+    },
+    {
+      "id": "lp_lp6d143",
+      "liteId": "lp6d143",
+      "source": "liteapi",
+      "city": "herzliya",
+      "stars": 4,
+      "rating": "4.60",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_cbc8a1cd_z.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "West All Suite Boutique Ashdod",
+      "nameEn": "West All Suite Boutique Ashdod",
+      "subHe": "Ashdod · 21 Hatayelet st.",
+      "subEn": "Ashdod · 21 Hatayelet st.",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "boutique"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Amenities In the heart of Ashdod Beach, West All Suite Boutique Ashdod offers a health club, terrace, and garden for ultimate relaxation. Indulge in Mediterranean cuisine at the be",
+      "proEn": "Luxurious Amenities In the heart of Ashdod Beach, West All Suite Boutique Ashdod offers a health club, terrace, and garden for ultimate relaxation. Indulge in Mediterranean cuisine at the be",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.809496,
+        "lng": 34.639101
+      },
+      "addrEn": "West All Suite Boutique Ashdod, 21 Hatayelet st., Ashdod, Israel"
+    },
+    {
+      "id": "lp_lpa7761",
+      "liteId": "lpa7761",
+      "source": "liteapi",
+      "city": "herzliya",
+      "stars": 4,
+      "rating": "4.60",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_6ac9bac7_z.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Resort Hadera Hotel By Jacob",
+      "nameEn": "Resort Hadera Hotel By Jacob",
+      "subHe": "Hadera · ישראל",
+      "subEn": "Hadera · Israel",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Spa Services Indulge in massages and body treatments at the on-site spa for a truly rejuvenating experience. Recreational Paradise Enjoy the indoor pool, spa tub, and sauna for ult",
+      "proEn": "Luxurious Spa Services Indulge in massages and body treatments at the on-site spa for a truly rejuvenating experience. Recreational Paradise Enjoy the indoor pool, spa tub, and sauna for ult",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.444024,
+        "lng": 34.880864
+      },
+      "addrEn": "Resort Hadera Hotel By Jacob, Hadera, Israel"
+    },
+    {
+      "id": "lp_lp6564e938",
+      "liteId": "lp6564e938",
+      "source": "liteapi",
+      "city": "herzliya",
+      "stars": 4,
+      "rating": "4.55",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/330428393.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Royal Aparatment on the Sea , Blvd Nitza 34",
+      "nameEn": "Royal Aparatment on the Sea , Blvd Nitza 34",
+      "subHe": "Netanya · 34 Nitsa Boulevard",
+      "subEn": "Netanya · 34 Nitsa Boulevard",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Beachfront Luxury Apartment Spacious and Well-Equipped : This 3-bedroom apartment offers a comfortable stay with modern amenities, a fully equipped kitchen, and a balcony with garden views. ",
+      "proEn": "Beachfront Luxury Apartment Spacious and Well-Equipped : This 3-bedroom apartment offers a comfortable stay with modern amenities, a fully equipped kitchen, and a balcony with garden views. ",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.342244,
+        "lng": 34.853317
+      },
+      "addrEn": "Royal Aparatment on the Sea , Blvd Nitza 34, 34 Nitsa Boulevard, Netanya, Israel"
+    },
+    {
+      "id": "lp_lpad3dc",
+      "liteId": "lpad3dc",
+      "source": "liteapi",
+      "city": "herzliya",
+      "stars": 4,
+      "rating": "4.45",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/351776036.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Vert Lagoon Netanya By AFI Hotels",
+      "nameEn": "Vert Lagoon Netanya By AFI Hotels",
+      "subHe": "Netanya · Kehilat Tzfat Street",
+      "subEn": "Netanya · Kehilat Tzfat Street",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "boutique",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Sea View Accommodations Indulge in the breathtaking views of the Mediterranean Sea from the comfort of your own balcony at the VERT Lagoon Hotel. Our elegantly designed suites and ",
+      "proEn": "Luxurious Sea View Accommodations Indulge in the breathtaking views of the Mediterranean Sea from the comfort of your own balcony at the VERT Lagoon Hotel. Our elegantly designed suites and ",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.305165,
+        "lng": 34.843437
+      },
+      "addrEn": "Vert Lagoon Netanya By AFI Hotels, Kehilat Tzfat Street, Netanya, Israel"
+    },
+    {
+      "id": "lp_lp41263",
+      "liteId": "lp41263",
+      "source": "liteapi",
+      "city": "kinneret",
+      "stars": 4,
+      "rating": "4.15",
+      "price": 558,
+      "livePriceIls": 558,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/152172095.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Leonardo Hotel Tiberias",
+      "nameEn": "Leonardo Hotel Tiberias",
+      "subHe": "Tiberias · Gdud Barak 17",
+      "subEn": "Tiberias · Gdud Barak 17",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Rooms and Amenities Leonardo Hotel Tiberias offers spacious, air-conditioned rooms with modern amenities such as cable TV, a desk, and a minibar. Stay connected with WiFi available",
+      "proEn": "Luxurious Rooms and Amenities Leonardo Hotel Tiberias offers spacious, air-conditioned rooms with modern amenities such as cable TV, a desk, and a minibar. Stay connected with WiFi available",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.792623,
+        "lng": 35.541179
+      },
+      "addrEn": "Leonardo Hotel Tiberias, Gdud Barak 17, Tiberias, Israel",
+      "liveTotalIls": 1117
+    },
+    {
+      "id": "lp_lp3b653",
+      "liteId": "lp3b653",
+      "source": "liteapi",
+      "city": "kinneret",
+      "stars": 4,
+      "rating": "4.60",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_80e9a3b3_z.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Caesar Premier Tiberias",
+      "nameEn": "Caesar Premier Tiberias",
+      "subHe": "Tiberias · The Promenade 103",
+      "subEn": "Tiberias · The Promenade 103",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Spa Services: Indulge in massages, body treatments, and facials at our full-service spa. Enjoy relaxation like never before. Recreational Delights: Unwind at the health club, indoo",
+      "proEn": "Luxurious Spa Services: Indulge in massages, body treatments, and facials at our full-service spa. Enjoy relaxation like never before. Recreational Delights: Unwind at the health club, indoo",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.787658,
+        "lng": 35.542275
+      },
+      "addrEn": "Caesar Premier Tiberias, The Promenade 103, Tiberias, Israel"
+    },
+    {
+      "id": "lp_lp31cda",
+      "liteId": "lp31cda",
+      "source": "liteapi",
+      "city": "kinneret",
+      "stars": 4,
+      "rating": "4.60",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/304943412.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Prima Galil Tiberias Hotel",
+      "nameEn": "Prima Galil Tiberias Hotel",
+      "subHe": "Tiberias · Elhadef 1",
+      "subEn": "Tiberias · Elhadef 1",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "boutique",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Central Location and Stunning Views Located in the heart of historic Tiberias, Prima Galil Tiberias Hotel offers breathtaking views of the city and the Sea of Galilee. Spacious and Family-Fr",
+      "proEn": "Central Location and Stunning Views Located in the heart of historic Tiberias, Prima Galil Tiberias Hotel offers breathtaking views of the city and the Sea of Galilee. Spacious and Family-Fr",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.793863,
+        "lng": 35.532006
+      },
+      "addrEn": "Prima Galil Tiberias Hotel, Elhadef 1, Tiberias, Israel"
+    },
+    {
+      "id": "lp_lp2452d",
+      "liteId": "lp2452d",
+      "source": "liteapi",
+      "city": "dead-sea",
+      "stars": 4,
+      "rating": "4.30",
+      "price": 1251,
+      "livePriceIls": 1251,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/327840902.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Vert Dead Sea by AFI Hotels",
+      "nameEn": "Vert Dead Sea by AFI Hotels",
+      "subHe": "Ein Bokek · Ein Bokek",
+      "subEn": "Ein Bokek · Ein Bokek",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Vacation and Spa Experience Immerse yourself in the breathtaking beauty of the Dead Sea at Vert Dead Sea. Our elegant property offers a tranquil escape where the desert landscape m",
+      "proEn": "Luxurious Vacation and Spa Experience Immerse yourself in the breathtaking beauty of the Dead Sea at Vert Dead Sea. Our elegant property offers a tranquil escape where the desert landscape m",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.200533,
+        "lng": 35.365232
+      },
+      "addrEn": "Vert Dead Sea by AFI Hotels, Ein Bokek, Ein Bokek, Israel",
+      "liveTotalIls": 2502
+    },
+    {
+      "id": "lp_lp6973c",
+      "liteId": "lp6973c",
+      "source": "liteapi",
+      "city": "dead-sea",
+      "stars": 4,
+      "rating": "4.25",
+      "price": 801,
+      "livePriceIls": 801,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/529727977.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Noga by Isrotel Collection",
+      "nameEn": "Noga by Isrotel Collection",
+      "subHe": "Ein Bokek · M.P. Ein Bokek",
+      "subEn": "Ein Bokek · M.P. Ein Bokek",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Spa Facilities Indulge in pampering at Isrotel Ganim Hotel's spa, featuring 2 hot tubs, a dry sauna, and sensory showers. Relax in the outdoor fresh-water swimming pool or the chil",
+      "proEn": "Luxurious Spa Facilities Indulge in pampering at Isrotel Ganim Hotel's spa, featuring 2 hot tubs, a dry sauna, and sensory showers. Relax in the outdoor fresh-water swimming pool or the chil",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.197642,
+        "lng": 35.361439
+      },
+      "addrEn": "Noga by Isrotel Collection, M.P. Ein Bokek, Ein Bokek, Israel",
+      "liveTotalIls": 1602
+    },
+    {
+      "id": "lp_lp29aad",
+      "liteId": "lp29aad",
+      "source": "liteapi",
+      "city": "dead-sea",
+      "stars": 4,
+      "rating": "4.25",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/211372540.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Ein Gedi Kibbutz Hotel",
+      "nameEn": "Ein Gedi Kibbutz Hotel",
+      "subHe": "Ein Gedi · Kibbutz Ein Gedi",
+      "subEn": "Ein Gedi · Kibbutz Ein Gedi",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Oasis at the Dead Sea Botanical Garden Rooms : Immerse yourself in nature with rooms set in lush botanical gardens, equipped with in-room tea/coffee facilities and satellite TV. Sc",
+      "proEn": "Luxurious Oasis at the Dead Sea Botanical Garden Rooms : Immerse yourself in nature with rooms set in lush botanical gardens, equipped with in-room tea/coffee facilities and satellite TV. Sc",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.45206,
+        "lng": 35.380225
+      },
+      "addrEn": "Ein Gedi Kibbutz Hotel, Kibbutz Ein Gedi, Ein Gedi, Israel"
+    },
+    {
+      "id": "lp_lp656d8b90",
+      "liteId": "lp656d8b90",
+      "source": "liteapi",
+      "city": "galilee",
+      "stars": 4,
+      "rating": "4.96",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_09e3aecf_z.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Canaan Hotel - Limited Edition By Fattal",
+      "nameEn": "Canaan Hotel - Limited Edition By Fattal",
+      "subHe": "Safed · Ha-Gdud Ha-Shlishi St 106",
+      "subEn": "Safed · Ha-Gdud Ha-Shlishi St 106",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Spa and Recreation Facilities Indulge in relaxation with a visit to the full-service spa, indoor pool, and steam room provided by Canaan Hotel - Limited Edition By Fattal. Exquisit",
+      "proEn": "Luxurious Spa and Recreation Facilities Indulge in relaxation with a visit to the full-service spa, indoor pool, and steam room provided by Canaan Hotel - Limited Edition By Fattal. Exquisit",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 32.977566,
+        "lng": 35.50701
+      },
+      "addrEn": "Canaan Hotel - Limited Edition By Fattal, Ha-Gdud Ha-Shlishi St 106, Safed, Israel"
+    },
+    {
+      "id": "lp_lp656d8ce7",
+      "liteId": "lp656d8ce7",
+      "source": "liteapi",
+      "city": "galilee",
+      "stars": 4,
+      "rating": "4.90",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_280566b5_z.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Pereh Mountain Resort",
+      "nameEn": "Pereh Mountain Resort",
+      "subHe": "Katzrin · Beit Ha-Mekhes Ha-Elyon",
+      "subEn": "Katzrin · Beit Ha-Mekhes Ha-Elyon",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Spa and Recreation - Unwind at the full-service spa with relaxing massages, or take a dip in the outdoor pool, spa tub, or sauna for recreational enjoyment. Dining and Entertainment - Indulg",
+      "proEn": "Spa and Recreation - Unwind at the full-service spa with relaxing massages, or take a dip in the outdoor pool, spa tub, or sauna for recreational enjoyment. Dining and Entertainment - Indulg",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 33.011902,
+        "lng": 35.651253
+      },
+      "addrEn": "Pereh Mountain Resort, Beit Ha-Mekhes Ha-Elyon, Katzrin, Israel"
+    },
+    {
+      "id": "lp_lp65559598",
+      "liteId": "lp65559598",
+      "source": "liteapi",
+      "city": "negev",
+      "stars": 4,
+      "rating": "4.60",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/ex_cab8b142_z.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Kedma by Isrotel Design",
+      "nameEn": "Kedma by Isrotel Design",
+      "subHe": "Ramat Negev · Ben Gurion",
+      "subEn": "Ramat Negev · Ben Gurion",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "beach",
+        "spa",
+        "boutique",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Spa Experience Immerse yourself in relaxation at the full-service spa with invigorating massages. Unwind further at the outdoor pool, steam room, and 24-hour fitness center for the",
+      "proEn": "Luxurious Spa Experience Immerse yourself in relaxation at the full-service spa with invigorating massages. Unwind further at the outdoor pool, steam room, and 24-hour fitness center for the",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 30.874801,
+        "lng": 34.792497
+      },
+      "addrEn": "Kedma by Isrotel Design, Ben Gurion, Ramat Negev, Israel"
+    },
+    {
+      "id": "lp_lp3cc60",
+      "liteId": "lp3cc60",
+      "source": "liteapi",
+      "city": "negev",
+      "stars": 4,
+      "rating": "4.55",
+      "price": 760,
+      "livePriceIls": null,
+      "liveCurrency": null,
+      "photos": [
+        "https://static.cupid.travel/hotels/38148928.jpg"
+      ],
+      "badgeHe": "מלון 4 כוכבים · זמין",
+      "badgeEn": "4-Star Hotel",
+      "nameHe": "Leonardo Hotel Negev",
+      "nameEn": "Leonardo Hotel Negev",
+      "subHe": "Beer Sheva · 4 Henrietta Zsold St.",
+      "subEn": "Beer Sheva · 4 Henrietta Zsold St.",
+      "boardHe": "לינה / BB / חצי פנסיון (לפי חדר)",
+      "boardEn": "Room Only / BB / Half-Board",
+      "tags": [
+        "spa",
+        "family"
+      ],
+      "parkingHe": "בדקו תנאי חניה בעמוד ההזמנה",
+      "parkingEn": "Check parking details on booking page",
+      "shabbatHe": "לוודא תעודת כשרות ומעלית שבת מול המלון",
+      "shabbatEn": "Confirm kashrut & Shabbat elevator directly",
+      "proHe": "Luxurious Accommodation in Beer-Sheva City Centre Outdoor Swimming Pool and Wellness Area Indulge in relaxation at the outdoor swimming pool or unwind in the sauna and hot tub. Keep up with ",
+      "proEn": "Luxurious Accommodation in Beer-Sheva City Centre Outdoor Swimming Pool and Wellness Area Indulge in relaxation at the outdoor swimming pool or unwind in the sauna and hot tub. Keep up with ",
+      "conHe": "מחירי סופ״ש וחגים משתנים במהירות, מומלץ להשוות בין 3 הספקים.",
+      "conEn": "Weekend and Israeli holiday rates fluctuate; compare across all 3 OTAs before locking in.",
+      "coords": {
+        "lat": 31.247668,
+        "lng": 34.801008
+      },
+      "addrEn": "Leonardo Hotel Negev, 4 Henrietta Zsold St., Beer Sheva, Israel"
+    }
+  ]
+}

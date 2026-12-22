@@ -201,6 +201,9 @@ function renderStaticHotelPage(st) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}" />
   <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="alternate" hreflang="he" href="${esc(canonical)}" />
+  <link rel="alternate" hreflang="en" href="https://israel-hotel.com/en/stay/${esc(st.id)}.html" />
+  <link rel="alternate" hreflang="x-default" href="https://israel-hotel.com/en/stay/${esc(st.id)}.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="IsraelStay" />
   <meta property="og:locale" content="he_IL" />
@@ -319,7 +322,7 @@ function renderStaticHotelPage(st) {
           <span id="savedBadge" style="background:var(--sand);padding:1px 7px;border-radius:999px;font-size:0.75rem;">0</span>
         </a>
         <button type="button" class="util-pill auth-primary" id="headerAuthBtn" onclick="ISAccount && ISAccount.openAuthModal('login')">התחברות</button>
-        <a href="/" class="util-circle" title="English version">EN</a>
+        <a href="/en/stay/${esc(st.id)}.html" hreflang="en" class="util-circle" title="English version">EN</a>
       </div>
     </div>
     <nav class="mobile-nav-strip" aria-label="ניווט מובייל">
@@ -599,8 +602,9 @@ function buildStaticBrowseHtml(isHe) {
     const cards = sec.list.slice(0, 4).map((st) => {
       const priceText = isHe ? `מ-₪${Number(st.price).toLocaleString('he-IL')}` : `From $${Math.round(Number(st.price) / 3.65)}`;
       const nightText = isHe ? 'ללילה' : '/ night';
+      const cardHref = isHe ? `/stay/${esc(st.id)}.html` : `/en/stay/${esc(st.id)}.html`;
       return `<article class="stay-card">
-          <a href="/stay/${esc(st.id)}.html" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
+          <a href="${cardHref}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
             <div class="photo-box"><img src="${esc(st.photos[0])}" alt="${esc(isHe ? st.nameHe : st.nameEn)}" loading="lazy" /><span class="card-pill">${esc(isHe ? st.badgeHe : st.badgeEn)}</span></div>
             <div class="card-meta-top"><div class="card-title">${esc(isHe ? st.nameHe : st.nameEn)}</div><div class="card-rating">★ ${esc(st.rating)}</div></div>
             <div class="card-sub">${esc(isHe ? st.subHe : st.subEn)}</div>
@@ -622,7 +626,7 @@ function buildItemListJsonLd(isHe) {
       '@type': 'ListItem',
       position: idx + 1,
       name: isHe ? st.nameHe : st.nameEn,
-      url: `https://israel-hotel.com/stay/${st.id}.html`
+      url: isHe ? `https://israel-hotel.com/stay/${st.id}.html` : `https://israel-hotel.com/en/stay/${st.id}.html`
     }))
   });
 }
@@ -641,7 +645,7 @@ function updateHomepage(relPath, isHe) {
   if (!s.includes('sameAs')) {
     s = s.replace(/"email":\s*"service@automationbymeir\.com",/, '"email": "service@automationbymeir.com",\n        "sameAs": ["https://www.automationbymeir.com/"],');
   }
-  s = s.replace(/stays-data\.js\?v=\d+/g, 'stays-data.js?v=10').replace(/home-app\.js\?v=\d+/g, 'home-app.js?v=10');
+  s = s.replace(/stays-data\.js\?v=\d+/g, 'stays-data.js?v=11').replace(/home-app\.js\?v=\d+/g, 'home-app.js?v=11');
   fs.writeFileSync(fp, s, 'utf8');
   console.log(`Pre-rendered static hotels & ItemList Schema into ${relPath}`);
 }

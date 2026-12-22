@@ -34,3 +34,4 @@ User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://israel-hotel.com/sitemap.xml
+Sitemap: https://israel-hotel.com/sitemap-weekly.xml

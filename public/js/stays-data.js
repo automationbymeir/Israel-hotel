@@ -703,16 +703,25 @@
     return 'https://www.stay22.com/embed/gm?' + p.toString();
   };
 
+  /* STATIC_LIVE_IDS_START */
+  window.IS_STATIC_LIVE_IDS = new Set(["lp_lp19cd0","lp_lpaee1d","lp_lp38d3f","lp_lp25634","lp_lpc38ba","lp_lpd6a4d","lp_lp991c2","lp_lp23752","lp_lp65576842","lp_lp2e525","lp_lp6557b79b","lp_lp6557d39d","lp_lp67c8e","lp_lpb20c5","lp_lp23750","lp_lp3e67f","lp_lp2206c","lp_lp6b157","lp_lp4f8dc","lp_lp7ce25","lp_lp32151","lp_lpb2623","lp_lp19bd5","lp_lp3bf32","lp_lp2570d","lp_lp89264","lp_lp41e94","lp_lp29c6b","lp_lp3c948","lp_lp655b56c3","lp_lp3c9ec","lp_lp3c98e","lp_lp4bb43","lp_lp6554f333","lp_lp6558a41f","lp_lp214053","lp_lp6d143","lp_lpa7761","lp_lp6564e938","lp_lpad3dc","lp_lp41263","lp_lp3b653","lp_lp31cda","lp_lp2452d","lp_lp6973c","lp_lp29aad","lp_lp656d8b90","lp_lp656d8ce7","lp_lp65559598","lp_lp3cc60"]);
+  /* STATIC_LIVE_IDS_END */
+
   window.buildHotelPageUrl = function (id, opts) {
     var cleanId = String(id || 'dan-tlv');
     var isStatic = (window.IS_STAYS || []).some(function (x) { return x.id === cleanId; });
+    var isStaticLive = window.IS_STATIC_LIVE_IDS && window.IS_STATIC_LIVE_IDS.has(cleanId);
     var p = new URLSearchParams();
     if (opts && opts.checkin) p.set('checkin', opts.checkin);
     if (opts && opts.checkout) p.set('checkout', opts.checkout);
     if (opts && opts.adults) p.set('adults', String(opts.adults));
+    var qs = p.toString();
     if (isStatic) {
-      var qs = p.toString();
-      return '/stay/' + encodeURIComponent(cleanId) + '.html' + (qs ? ('?' + qs) : '');
+      var prefix = (opts && opts.lang === 'en') ? '/en/stay/' : '/stay/';
+      return prefix + encodeURIComponent(cleanId) + '.html' + (qs ? ('?' + qs) : '');
+    }
+    if (isStaticLive) {
+      return '/stay/live/' + encodeURIComponent(cleanId) + '.html' + (qs ? ('?' + qs) : '');
     }
     p.set('id', cleanId);
     if (opts && opts.lang) p.set('lang', opts.lang);
