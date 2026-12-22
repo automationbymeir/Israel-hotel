@@ -583,7 +583,7 @@
             <div class="footer-bottom-meta"><span class="abm-credit"><span>Built by</span><a href="https://www.automationbymeir.com/" target="_blank" rel="noopener" aria-label="ABM - Automation by Meir" title="ABM - Automation by Meir" class="abm-credit-link"><img src="/images/abm_logo.svg?v=1" alt="ABM" class="abm-credit-logo" /></a></span></div>
         </div>
     </footer>
-<script src="/js/stays-data.js?v=9"></script>
+<script src="/js/stays-data.js?v=10"></script>
 <script src="/js/firebase-account.js?v=6"></script>
 <script>
 (function () {
@@ -599,7 +599,7 @@
       if (!posts.length) { grid.innerHTML = '<p style="color:var(--muted);">Weekly editions publish every Sunday at 07:00 Israel time.</p>'; return; }
       grid.innerHTML = posts.map(function (p) {
         var dt = p.publishedIso ? new Date(p.publishedIso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-        return '<a class="weekly-card" href="/weekly-guide.html?slug=' + encodeURIComponent(p.slug) + '">' +
+        return '<a class="weekly-card" href="/weekly/' + encodeURIComponent(p.slug) + '">' +
           '<img src="' + esc(p.coverImage || '/images/stays/dest-tlv.webp') + '" alt="' + esc(p.titleEn) + '" loading="lazy" />' +
           '<div class="weekly-card-body">' +
             '<div>' +

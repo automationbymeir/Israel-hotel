@@ -1,72 +1,87 @@
 # IsraelStay (https://israel-hotel.com/)
 
-> IsraelStay is an independent bilingual (English and Hebrew) Israel hotel recommendation guide, interactive Google Maps explorer, AI trip & neighborhood matcher, and live price-comparison portal covering Tel Aviv, Jerusalem, Eilat, the Dead Sea, Haifa, the Galilee, and the Negev.
+> IsraelStay is an independent bilingual (Hebrew & English) Israel hotel guide, interactive Google Maps explorer, AI trip & neighborhood matcher, and live price-comparison portal covering all 9 major travel regions of Israel: Tel Aviv & Jaffa, Jerusalem, Eilat, the Dead Sea, the Negev & Ramon Crater, the Upper Galilee, the Sea of Galilee (Kinneret), Haifa / Mount Carmel / Zichron Yaakov, and the Herzliya / Caesarea Coast.
 
-## About IsraelStay & Editorial Model
+## About IsraelStay & Verification Methodology
 - Official Website (English): https://israel-hotel.com/
 - Official Website (Hebrew / עברית): https://israel-hotel.com/he/
+- Built & Maintained by: ABM - Automation by Meir (https://www.automationbymeir.com/)
 - Contact Email: service@automationbymeir.com
-- Coverage: Tel Aviv & Jaffa, Jerusalem, Eilat & Red Sea, Dead Sea (Ein Bokek / Neve Zohar / Ein Gedi), Haifa, Acre (Akko), Caesarea, Nazareth, Safed (Tzfat), Rosh Pina, Sea of Galilee (Kinneret), Golan Heights, and Mitzpe Ramon.
-- Booking Transparency: IsraelStay publishes verified neighborhood trade-offs, parking rates, Shabbat & kosher details, and interactive planning tools, linking travelers to live availability and rates via official booking partners at zero extra cost.
-- Full Content Digest for AI Engines: https://israel-hotel.com/llms-full.txt
+- Last Verified Update: 2026-12-22
+- How Hotels Are Vetted: Every flagship hotel listed on IsraelStay includes verified local logistics often omitted by global booking platforms: true beachfront road-crossing status, actual parking costs/garages, kashrut and Shabbat elevator/mechanical key policies, board basis break-even math (BB vs Half-Board vs All-Inclusive), and one honest trade-off per property.
+- Live Price Comparison Partners: Booking.com, Expedia, and Klook (zero markup to travelers).
+- Full Structured Digest (including all 34 flagship hotel profiles): https://israel-hotel.com/llms-full.txt
 - XML Sitemap: https://israel-hotel.com/sitemap.xml
-- Weekly Automated RSS Feed: https://israel-hotel.com/rss.xml
+- Weekly Automated Guides RSS Feed: https://israel-hotel.com/rss.xml
 
-## Interactive Planning Tools & User Account Hub
-- [AI Trip Match (התאמת טיול חכמה)](https://israel-hotel.com/trip-match.html): 4-question AI tool recommending Israeli regions and hotel styles by vibe, group type, budget, and preferred area, with live price checks.
-- [Israel Neighborhood Matcher (איזו שכונה מתאימה לי?)](https://israel-hotel.com/neighborhood-matcher.html): Interactive comparison of neighborhoods per Israeli city (Jerusalem, Tel Aviv, Haifa, Eilat, Tiberias, Dead Sea, Safed) with walking distances and transit trade-offs.
-- [Half-Board vs. Bed & Breakfast Calculator (מחשבון חצי פנסיון מול BB)](https://israel-hotel.com/he/half-board-calculator.html): Hebrew calculator computing the break-even point between hotel half-board (HB) upgrades and dining out in Israel.
-- [Saved Hotels & Searches Hub](https://israel-hotel.com/shortlist.html): Free account sync for saved Israeli hotels, searches, personal notes, and WhatsApp sharing.
+## Interactive Planning Tools
+- [AI Trip Match (התאמת טיול חכמה)](https://israel-hotel.com/trip-match.html): 4-question AI tool matching travelers to Israeli regions and hotel styles with live rate comparison.
+- [Israel Neighborhood Matcher (איזו שכונה מתאימה לי?)](https://israel-hotel.com/neighborhood-matcher.html): Side-by-side comparison of neighborhoods across Jerusalem, Tel Aviv, Haifa, Eilat, Tiberias, Dead Sea, and Safed.
+- [Half-Board vs. Bed & Breakfast Calculator (מחשבון חצי פנסיון מול BB)](https://israel-hotel.com/he/half-board-calculator.html): Interactive calculator showing when upgrading to Half-Board saves money in Israel.
 
-## Hebrew Hotel Guides Hub (מדריכי מלונות בעברית - 2026)
-- [Hebrew Hotel Guides Hub (מדריכי מלונות בישראל)](https://israel-hotel.com/hotels/): Central Hebrew hub organizing all Israeli hotel guides by city and traveler need.
-- [מלונות בתל אביב על הים (2026)](https://israel-hotel.com/hotels/tel-aviv-beach.html): השוואת 5 מלונות מובילים בשורה ראשונה לטיילת וביפו, כולל חניה, מרחקי הליכה וכשרות.
-- [מלונות מומלצים בירושלים לפי שכונה (2026)](https://israel-hotel.com/he/jerusalem-hotels-guide.html): השוואת ממילא, מרכז העיר, רחביה, עין כרם וגבעת רם כולל רכבת קלה, חניה וסידורי שבת.
-- [מלונות בירושלים למשפחות (2026)](https://israel-hotel.com/hotels/jerusalem-family.html): מדריך מעשי למשפחות עם ילדים בירושלים: בריכות, חניה, רכבת קלה וקירבה לעיר העתיקה.
-- [מלונות הכל כלול באילת (2026)](https://israel-hotel.com/hotels/eilat-all-inclusive.html): ההבדל האמיתי בין הכל כלול לחצי פנסיון והשוואת 5 ריזורטים מומלצים באילת.
-- [מלונות מומלצים באילת: חוף צפוני מול חוף האלמוגים (2026)](https://israel-hotel.com/he/eilat-hotels-guide.html): השוואת 6 מלונות באילת למשפחות, זוגות ללא ילדים וצוללנים.
-- [מלונות ספא בים המלח (2026)](https://israel-hotel.com/he/dead-sea-spa-hotels.html): עין בוקק מול נווה זוהר, חופים פרטיים, בריכות גופרית ומי מלח, וחצי פנסיון.
-- [מלונות בוטיק בצפון ובגליל (2026)](https://israel-hotel.com/he/galilee-north-boutique-hotels.html): ראש פינה, הכנרת, הכרמל ועכו העתיקה: מלונות בוטיק וספא שמנצחים צימרים.
-- [מלונות כשרים ושומרי שבת בישראל (2026)](https://israel-hotel.com/he/kosher-shabbat-hotels-israel.html): צ׳ק-ליסט מפתחות מכניים, מעליות שבת והיפוך שבת + 6 מלונות מומלצים בכל הארץ.
-- [מלונות מומלצים למשפחות וילדים בישראל (2026)](https://israel-hotel.com/he/family-hotels-israel.html): השוואה ארצית של פארקי מים, מועדוני ילדים וסוויטות משפחתיות באילת, ים המלח, תל אביב, ירושלים והצפון.
-- [בתי מלון בטיילת תל אביב: מי באמת על הים](https://israel-hotel.com/he/tel-aviv-promenade-hotels.html): ההבדלים בין צפון, מרכז ודרום הטיילת ואיך מזהים חדר עם נוף אמיתי לים.
-- [מלונות בתל אביב על הים בחצי פנסיון](https://israel-hotel.com/he/tel-aviv-beach-half-board.html): מתי חצי פנסיון בתל אביב משתלם ומתי עדיף BB.
-- [מלון בוטיק על הים בתל אביב](https://israel-hotel.com/he/tel-aviv-beach-boutique.html): מלונות הבוטיק הטובים ביותר ביפו, נווה צדק והרחובות הסמוכים לחוף.
-- [דירת נופש ליד הים בתל אביב](https://israel-hotel.com/he/tel-aviv-beach-apartments.html): למי דירת נופש מתאימה ומה חובה לבדוק לפני הזמנה.
+## 34 Vetted Flagship Israeli Hotels (Direct Static Review Pages)
+- [Dan Tel Aviv · Front-Row Sea / דן תל אביב · קו ראשון לטיילת](https://israel-hotel.com/stay/dan-tlv.html) (Tel Aviv & Jaffa, 5★, from ₪1240/night): Zero road crossing to Frishman Beach, iconic seawater pool and direct sea views. Trade-off: 25-35% weekend premium for direct ocean-facing rooms.
+- [The David Kempinski Tel Aviv / דיוויד קמפינסקי תל אביב](https://israel-hotel.com/stay/kempinski-tlv.html) (Tel Aviv & Jaffa, 5★, from ₪1950/night): Newest flagship luxury tower on the promenade with floor-to-ceiling sea views and OKOA Spa. Trade-off: Top-tier pricing in Israel, especially on higher sea-view floors.
+- [The Setai Tel Aviv · Old Jaffa / דה סטאי תל אביב · כיכר השעון](https://israel-hotel.com/stay/setai-tlv.html) (Tel Aviv & Jaffa, 5★, from ₪1680/night): Restored Ottoman fortress with Turkish hammam and iconic rooftop infinity pool. Trade-off: 15-minute ride south of central Gordon/Frishman beaches.
+- [The Jaffa, a Luxury Collection Hotel / דה ג׳אפה (The Jaffa) · יפו העתיקה](https://israel-hotel.com/stay/jaffa-tlv.html) (Tel Aviv & Jaffa, 5★, from ₪1790/night): 19th-century hospital transformed by John Pawson with a breathtaking courtyard pool. Trade-off: Non-kosher kitchen; best suited for couples and design lovers.
+- [The Norman Tel Aviv · White City / דה נורמן תל אביב · לב העיר](https://israel-hotel.com/stay/norman-tlv.html) (Tel Aviv & Jaffa, 5★, from ₪1890/night): Two restored 1920s buildings, world-class service and a serene rooftop infinity pool. Trade-off: 15-minute walk to the beach; aimed primarily at adults and culinary travelers.
+- [Hilton Tel Aviv · Independence Park / הילטון תל אביב · פארק העצמאות](https://israel-hotel.com/stay/hilton-tlv.html) (Tel Aviv & Jaffa, 5★, from ₪1450/night): Cliffside park setting above Hilton Beach with huge saltwater pool and balconies on all rooms. Trade-off: Entry-level rooms feel more classic than newer boutique builds.
+- [Royal Beach Tel Aviv by Isrotel / רויאל ביץ׳ תל אביב · ישרוטל](https://israel-hotel.com/stay/royal-beach-tlv.html) (Tel Aviv & Jaffa, 5★, from ₪1380/night): Elevated sea-facing pool deck, Carmel Forest Spa and prime walk to Neve Tzedek & Carmel Market. Trade-off: Short promenade road crossing to sand; busy pool deck in August.
+- [Neve Tzedek Boutique Villa / אחוזת בוטיק בנווה צדק](https://israel-hotel.com/stay/neve-boutique.html) (Tel Aviv & Jaffa, 5★, from ₪980/night): Tranquil sandstone courtyard pool framed by citrus trees, steps from top dining. Trade-off: Intimate pool suited more for couples than active young kids.
+- [Sunlit Sea-View Suites · Old North / סוויטות מואר על הים · הצפון הישן](https://israel-hotel.com/stay/frishman-suites.html) (Tel Aviv & Jaffa, 4★, from ₪790/night): Airy balconies overlooking the sea on calm, stroller-friendly streets. Trade-off: Longer walk south to Rothschild Blvd and Old Jaffa.
+- [Orient Jerusalem · German Colony / אוריינט ירושלים · המושבה הגרמנית](https://israel-hotel.com/stay/orient-jlm.html) (Jerusalem, 5★, from ₪1320/night): Heated rooftop pool facing Old City views plus spacious family suites. Trade-off: 20-minute walk to Jaffa Gate (5 min by taxi).
+- [The King David Jerusalem / המלך דוד ירושלים · מלונות דן](https://israel-hotel.com/stay/king-david-jlm.html) (Jerusalem, 5★, from ₪2150/night): Israel’s legendary 1931 diplomatic landmark with sweeping gardens facing the Old City. Trade-off: Ultra-premium pricing with formal classic service style.
+- [Waldorf Astoria Jerusalem / וולדורף אסטוריה ירושלים](https://israel-hotel.com/stay/waldorf-jlm.html) (Jerusalem, 5★, from ₪1980/night): Monumental stone palace with oversized suites, Guerlain spa and Mehadrin fine dining. Trade-off: Substantial holiday surcharges during Passover and Sukkot.
+- [Mamilla Hotel · Old City Steps / מלון ממילא · טרסת אבן ירושלמית](https://israel-hotel.com/stay/mamilla-stone.html) (Jerusalem, 5★, from ₪1490/night): Unmatched walking location right between Mamilla Avenue and Jaffa Gate with rooftop dining. Trade-off: Highest seasonal rates during major holidays.
+- [The Inbal Jerusalem · Liberty Bell Park / מלון ענבל ירושלים · גן הפעמון](https://israel-hotel.com/stay/inbal-jlm.html) (Jerusalem, 5★, from ₪1390/night): Steps from Yemin Moshe and German Colony with a heated semi-Olympic pool enclosed in winter. Trade-off: About 18 minutes on foot to Jaffa Gate.
+- [The American Colony Hotel Jerusalem / אמריקן קולוני ירושלים · פאשה](https://israel-hotel.com/stay/american-colony-jlm.html) (Jerusalem, 5★, from ₪1160/night): 19th-century Pasha’s palace with tranquil courtyard fountains, cellar bar and garden pool. Trade-off: Non-kosher; 15 min walk or quick Light Rail ride to West Jerusalem center.
+- [Arched Stone Boutique · Rehavia / סוויטות אבן וקשתות · רחביה](https://israel-hotel.com/stay/colony-suite.html) (Jerusalem, 4★, from ₪840/night): Authentic arched Jerusalem limestone rooms within easy walk of Mahane Yehuda. Trade-off: No swimming pool on property.
+- [Villa Brown Jerusalem · HaNeviim / וילה בראון ירושלים · רחוב הנביאים](https://israel-hotel.com/stay/villa-brown-jlm.html) (Jerusalem, 4★, from ₪760/night): Restored 19th-century villa with underground cave bar and rooftop jacuzzi at great value. Trade-off: Compact classic rooms; designed primarily for couples and solo travelers.
+- [Ibis Jerusalem City Center / איביס ירושלים מרכז העיר · כיכר ציון](https://israel-hotel.com/stay/ibis-jlm.html) (Jerusalem, 3★, from ₪540/night): Crisp, modern, ultra-reliable value steps from the Light Rail, cafés and Mahane Yehuda. Trade-off: Compact European-style rooms with no pool or spa.
+- [Royal Beach Eilat · North Beach / רויאל ביץ׳ · החוף הצפוני אילת](https://israel-hotel.com/stay/royal-eilat.html) (Eilat, 5★, from ₪1290/night): Best all-round Red Sea resort balancing private beach, pools and calm service. Trade-off: Books out early in July-August and holidays.
+- [Dan Eilat Hotel · North Beach / דן אילת · טיילת החוף הצפוני](https://israel-hotel.com/stay/dan-eilat.html) (Eilat, 5★, from ₪1480/night): Longtime gold standard for Eilat family hospitality, culinary buffets and direct beach access. Trade-off: Priciest resort on North Beach; book early for holidays.
+- [Herods Palace Eilat · Seafront / הרודס פאלאס אילת · קו ראשון לים](https://israel-hotel.com/stay/herods-palace-eilat.html) (Eilat, 5★, from ₪1340/night): Dramatic palace design, adjacent Vitalis Spa wing and direct bridge to the beach. Trade-off: About 10 minutes on foot to Mall Hayam.
+- [Isrotel Agamim · Chill Lagoon Resort / ישרוטל אגמים · חדרים על המים](https://israel-hotel.com/stay/agamin-eilat.html) (Eilat, 4★, from ₪960/night): Breakfast served until noon, hammocks and coveted ground-floor swim-up lagoon rooms. Trade-off: 7-minute walk to the sea; swim-up rooms sell out weeks ahead.
+- [Queen of Sheba Eilat / מלכת שבא אילת · החוף הצפוני](https://israel-hotel.com/stay/queen-sheba-eilat.html) (Eilat, 5★, from ₪1260/night): Heart of the Eilat boardwalk with expansive pool deck, roomy interiors and sea balconies. Trade-off: Bustling boardwalk energy during peak family periods.
+- [Coral Reef Suites · South Beach Eilat / סוויטות חוף האלמוגים · אילת](https://israel-hotel.com/stay/coral-deck.html) (Eilat, 4★, from ₪1180/night): Direct Red Sea coral snorkeling and peaceful mountain views away from crowds. Trade-off: 10-minute drive from central Eilat boardwalk.
+- [Nevo by Isrotel · Ein Bokek Dead Sea / נבו ישרוטל · עין בוקק ים המלח](https://israel-hotel.com/stay/nevo-ds.html) (Dead Sea, 5★, from ₪1140/night): Expansive Esprit mineral & sulfur spa circuit overlooking crystalline Dead Sea shores. Trade-off: Midweek stays are significantly calmer than Thu-Sat.
+- [Herods Dead Sea · Hamei Zohar / הרודס ים המלח · חמי זוהר](https://israel-hotel.com/stay/herods-ds.html) (Dead Sea, 5★, from ₪1290/night): Direct private shore in calmer Hamei Zohar with sulfur pools, Turkish bath and spacious rooms. Trade-off: 5-minute drive south of Ein Bokek dining/shopping strip.
+- [David Dead Sea Resort & Spa / דיוויד ים המלח · ריזורט וספא](https://israel-hotel.com/stay/david-ds.html) (Dead Sea, 5★, from ₪1180/night): Sweeping multi-level pool grounds, oversized rooms and frequent shuttle to private shore. Trade-off: Across the coastal road from the shore (2-min shuttle).
+- [Beresheet by Isrotel · Ramon Crater / מלון בראשית · ישרוטל אקסקלוסיב מצפה רמון](https://israel-hotel.com/stay/beresheet-ramon.html) (Negev & Ramon Crater, 5★, from ₪2250/night): Israel’s most iconic luxury resort: cliffside infinity pool suspended above Ramon Crater. Trade-off: Ultra-luxury rates and cool desert breezes after sunset.
+- [Mizpe Hayamim by Isrotel Exclusive / מצפה הימים · ישרוטל אקסקלוסיב](https://israel-hotel.com/stay/mizpe-hayamim.html) (Galilee & Rosh Pina, 5★, from ₪1890/night): World-renowned farm-to-table spa sanctuary with organic dairy, orchards and Muscat dining. Trade-off: Guests aged 10+ only and top-tier luxury rates.
+- [The Setai Sea of Galilee · Villas / דה סטאי כנרת · וילות על שפת האגם](https://israel-hotel.com/stay/setai-kinneret.html) (Sea of Galilee (Kinneret), 5★, from ₪1690/night): Standout lakeside resort offering private-pool & hot-tub villas plus a huge thermal spa. Trade-off: Eastern shore location requires a car for off-resort dining.
+- [Carmel Forest Spa Resort · Isrotel / יערות הכרמל · אחוזת בריאות וספא](https://israel-hotel.com/stay/carmel-forest.html) (Carmel Forest & Zichron, 5★, from ₪1980/night): Israel’s #1 wellness sanctuary spanning 15 acres of pine forest with full-board gourmet meals. Trade-off: Adults 16+ only with luxury full-board pricing.
+- [Elma Hotel & Art Complex · Zichron Yaakov / מלון אלמא · זכרון יעקב](https://israel-hotel.com/stay/elma-zichron.html) (Carmel Forest & Zichron, 5★, from ₪1390/night): Prize-winning modernist landmark overlooking the coast with galleries, live concerts and pool. Trade-off: 15-minute uphill walk from central Zichron cafés.
+- [Rosh Pina Vineyard Estate / אחוזת האבן והכרמים · ראש פינה](https://israel-hotel.com/stay/galilee-estate.html) (Galilee & Rosh Pina, 5★, from ₪1090/night): Restored 19th-century stone architecture with heated infinity pool facing the hills. Trade-off: Car recommended to explore the Galilee and Golan.
+- [The Ritz-Carlton, Herzliya · Marina / ריץ-קרלטון הרצליה · המרינה](https://israel-hotel.com/stay/ritz-carlton-herzliya.html) (Herzliya Marina & Coast, 5★, from ₪1850/night): World’s first kosher Ritz-Carlton featuring a dazzling marina rooftop pool and beach steps away. Trade-off: Top-tier 5-star pricing; 20-minute drive north of central Tel Aviv.
 
-## English Hotel & Travel Guides (2026)
-- [All Israel Travel Guides & Weekly Blog](https://israel-hotel.com/blog.html): Complete index of English hotel comparisons, weekly auto-published guides, and regional itineraries across Israel.
-- [Best Eilat Family Resorts (2026)](https://israel-hotel.com/articles/eilat-family-resorts.html): Comparison of 5 top Eilat family resorts across North Beach and Coral Beach with kids' clubs, pools, and board basis.
-- [Best 5-Star Hotels in Eilat (2026)](https://israel-hotel.com/articles/eilat-5-star-hotels.html): Honest comparison of Dan Eilat, Royal Beach, Herods Vitalis, Queen of Sheba, and Orchid Reef.
-- [Best Dead Sea Spa Hotels in Israel (2026)](https://israel-hotel.com/articles/dead-sea-spa-hotels.html): Ein Bokek and Neve Zohar spa resorts compared by private beach access, sulfur pools, and half-board value.
-- [Best Boutique Hotels in the Galilee & North Israel (2026)](https://israel-hotel.com/articles/galilee-north-boutique-hotels.html): Top boutique & spa stays in Rosh Pina, Sea of Galilee, Mount Carmel, and Old Acre.
-- [Best Kosher & Shabbat-Friendly Hotels in Israel (2026)](https://israel-hotel.com/articles/kosher-shabbat-hotels-israel.html): Mechanical room keys, Shabbat elevators, Mehadrin options, and top picks in Jerusalem, Tel Aviv, Dead Sea, and Eilat.
-- [Eilat All-Inclusive Resorts](https://israel-hotel.com/articles/eilat-all-inclusive.html): What Eilat all-inclusive packages really cover and when half-board or BB makes more sense.
-- [Top 5 Luxury Retreats in Eilat](https://israel-hotel.com/articles/eilat-resorts.html): Curated overview of luxury Red Sea resorts in southern Israel.
-- [Where to Stay in Ancient Jerusalem](https://israel-hotel.com/articles/jerusalem-boutique.html): Best boutique hotels within walking distance of Jerusalem's Old City walls.
-- [The Ultimate Tel Aviv Weekend Itinerary](https://israel-hotel.com/articles/tel-aviv-itinerary.html): Beachfront strolls, Bauhaus architecture, markets, and dining across Tel Aviv and Jaffa.
+## Hebrew Regional & Specialty Hotel Guides (2026)
+- [Hebrew Hotel Guides Hub (מדריכי מלונות בישראל)](https://israel-hotel.com/hotels/)
+- [מלונות בתל אביב על הים](https://israel-hotel.com/hotels/tel-aviv-beach.html)
+- [מלונות מומלצים בירושלים לפי שכונה](https://israel-hotel.com/he/jerusalem-hotels-guide.html)
+- [מלונות בירושלים למשפחות](https://israel-hotel.com/hotels/jerusalem-family.html)
+- [מלונות מומלצים באילת](https://israel-hotel.com/he/eilat-hotels-guide.html)
+- [מלונות הכל כלול באילת](https://israel-hotel.com/hotels/eilat-all-inclusive.html)
+- [מלונות ספא בים המלח](https://israel-hotel.com/he/dead-sea-spa-hotels.html)
+- [מלונות בוטיק בצפון ובגליל](https://israel-hotel.com/he/galilee-north-boutique-hotels.html)
+- [מלונות בכנרת וטבריה](https://israel-hotel.com/he/kinneret-tiberias-hotels.html)
+- [מלונות בחיפה, הכרמל וזכרון יעקב](https://israel-hotel.com/he/haifa-carmel-hotels.html)
+- [מלונות במצפה רמון והנגב](https://israel-hotel.com/he/mitzpe-ramon-negev-hotels.html)
+- [מלונות בהרצליה, נתניה וקיסריה](https://israel-hotel.com/he/herzliya-coast-hotels.html)
+- [מלונות כשרים ושומרי שבת בישראל](https://israel-hotel.com/he/kosher-shabbat-hotels-israel.html)
+- [מלונות מומלצים למשפחות וילדים בישראל](https://israel-hotel.com/he/family-hotels-israel.html)
+- [בתי מלון בטיילת תל אביב](https://israel-hotel.com/he/tel-aviv-promenade-hotels.html)
+- [מלונות בתל אביב בחצי פנסיון](https://israel-hotel.com/he/tel-aviv-beach-half-board.html)
+- [מלון בוטיק על הים בתל אביב](https://israel-hotel.com/he/tel-aviv-beach-boutique.html)
+- [דירת נופש ליד הים בתל אביב](https://israel-hotel.com/he/tel-aviv-beach-apartments.html)
 
-## Regional & Activity Guides
-- [The Coral Reefs of Eilat](https://israel-hotel.com/articles/article-12.html): Snorkeling, diving, and marine reserve tips on the Red Sea.
-- [The Best Vegan Restaurants in Tel Aviv](https://israel-hotel.com/articles/article-14.html): Markets, plant-based dining, and street food in Tel Aviv.
-- [Tel Aviv Museum of Art](https://israel-hotel.com/articles/article-16.html): Practical visitor guide to Israel's premier modern art museum.
-- [Jaffa's Best Hummus and Street Food](https://israel-hotel.com/articles/article-21.html): Classic hummus institutions and flea-market dining in Jaffa.
-- [Mahane Yehuda Market Culinary Tour](https://israel-hotel.com/articles/article-8.html): Navigating Jerusalem's iconic food market by day and night.
-- [The Israel Museum](https://israel-hotel.com/articles/article-22.html): Dead Sea Scrolls, Second Temple model, and museum planning tips.
-- [Exploring the Dead Sea's Healing Waters](https://israel-hotel.com/articles/article-4.html): Practical guide to floating, mineral mud, and desert logistics.
-- [Masada Sunrise Guide](https://israel-hotel.com/articles/article-6.html): Snake Path vs cable car timing above the Dead Sea.
-- [Ein Gedi Nature Reserve](https://israel-hotel.com/articles/article-18.html): Desert waterfalls, trails, and seasonal flash-flood safety.
-- [Rappelling in the Ramon Crater](https://israel-hotel.com/articles/article-15.html): Negev desert adventures and Mitzpe Ramon rim viewpoints.
-- [Haifa & Mount Carmel](https://israel-hotel.com/articles/article-5.html): Practical guide to Haifa's neighborhoods, beaches, and Bahai Gardens.
-- [The Bahai Gardens of Haifa](https://israel-hotel.com/articles/article-19.html): Terraced gardens viewpoints and tour logistics.
-- [A Day in Acre (Akko)](https://israel-hotel.com/articles/article-11.html): Crusader tunnels, fishing port, and coastal dining.
-- [Caesarea National Park](https://israel-hotel.com/articles/article-13.html): Ancient Roman harbor ruins along the Mediterranean coast.
-- [Nazareth Travel Guide](https://israel-hotel.com/articles/article-17.html): Historic old city, markets, and Galilean cuisine.
-- [Discovering Safed (Tzfat)](https://israel-hotel.com/articles/article-9.html): Mountain artists' quarter and historic synagogues in the Upper Galilee.
-- [Rosh Pina Historic Colony](https://israel-hotel.com/articles/article-23.html): 1882 stone village and boutique base for the Upper Galilee and Golan.
-- [Hiking the Golan Heights](https://israel-hotel.com/articles/article-7.html): Waterfalls, nature reserves, and safe trail planning in northern Israel.
-
-## Weekly Automated Blog & Policies
-- [Weekly Auto-Updated Guides RSS](https://israel-hotel.com/rss.xml): New bilingual Israel hotel & neighborhood guide published automatically every Sunday.
-- [Weekly Guide Reader](https://israel-hotel.com/weekly-guide.html): Latest seasonal guide with verified hotel links and FAQs.
-- [About IsraelStay](https://israel-hotel.com/about.html) | [Contact](https://israel-hotel.com/contact.html) | [Privacy & Affiliate Disclosure](https://israel-hotel.com/privacy.html)
+## English Hotel Guides (2026)
+- [All Israel Travel Guides & Weekly Blog](https://israel-hotel.com/blog.html)
+- [Best Eilat Family Resorts](https://israel-hotel.com/articles/eilat-family-resorts.html)
+- [Best 5-Star Hotels in Eilat](https://israel-hotel.com/articles/eilat-5-star-hotels.html)
+- [Best Dead Sea Spa Hotels in Israel](https://israel-hotel.com/articles/dead-sea-spa-hotels.html)
+- [Best Boutique Hotels in the Galilee & North Israel](https://israel-hotel.com/articles/galilee-north-boutique-hotels.html)
+- [Best Kosher & Shabbat-Friendly Hotels in Israel](https://israel-hotel.com/articles/kosher-shabbat-hotels-israel.html)
+- [Eilat All-Inclusive Resorts](https://israel-hotel.com/articles/eilat-all-inclusive.html)
+- [Where to Stay in Ancient Jerusalem](https://israel-hotel.com/articles/jerusalem-boutique.html)
+- [The Ultimate Tel Aviv Weekend Itinerary](https://israel-hotel.com/articles/tel-aviv-itinerary.html)

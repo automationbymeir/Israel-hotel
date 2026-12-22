@@ -551,7 +551,7 @@
       if (!posts.length) return;
       grid.innerHTML = posts.map(function (p) {
         var dateTxt = p.publishedIso ? new Date(p.publishedIso).toLocaleDateString(IS_HE ? 'he-IL' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-        return '<a class="weekly-card" href="/weekly-guide.html?slug=' + encodeURIComponent(p.slug) + '">' +
+        return '<a class="weekly-card" href="/weekly/' + encodeURIComponent(p.slug) + '">' +
           '<img src="' + esc(p.coverImage || '/images/stays/dest-tlv.webp') + '" alt="' + esc(IS_HE ? p.titleHe : p.titleEn) + '" loading="lazy" />' +
           '<div class="weekly-card-body">' +
             '<div>' +

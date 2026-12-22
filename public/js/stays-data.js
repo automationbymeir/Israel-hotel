@@ -704,11 +704,17 @@
   };
 
   window.buildHotelPageUrl = function (id, opts) {
+    var cleanId = String(id || 'dan-tlv');
+    var isStatic = (window.IS_STAYS || []).some(function (x) { return x.id === cleanId; });
     var p = new URLSearchParams();
-    p.set('id', String(id || 'dan-tlv'));
     if (opts && opts.checkin) p.set('checkin', opts.checkin);
     if (opts && opts.checkout) p.set('checkout', opts.checkout);
     if (opts && opts.adults) p.set('adults', String(opts.adults));
+    if (isStatic) {
+      var qs = p.toString();
+      return '/stay/' + encodeURIComponent(cleanId) + '.html' + (qs ? ('?' + qs) : '');
+    }
+    p.set('id', cleanId);
     if (opts && opts.lang) p.set('lang', opts.lang);
     return '/hotel.html?' + p.toString();
   };

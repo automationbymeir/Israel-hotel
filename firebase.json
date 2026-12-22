@@ -363,6 +363,26 @@
         "source": "/articles/kosher-shabbat-hotels-israel",
         "destination": "/articles/kosher-shabbat-hotels-israel.html",
         "type": 301
+      },
+      {
+        "source": "/he/kinneret-tiberias-hotels",
+        "destination": "/he/kinneret-tiberias-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/he/haifa-carmel-hotels",
+        "destination": "/he/haifa-carmel-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/he/mitzpe-ramon-negev-hotels",
+        "destination": "/he/mitzpe-ramon-negev-hotels.html",
+        "type": 301
+      },
+      {
+        "source": "/he/herzliya-coast-hotels",
+        "destination": "/he/herzliya-coast-hotels.html",
+        "type": 301
       }
     ],
     "rewrites": [
@@ -376,6 +396,14 @@
       },
       {
         "source": "/api/weekly-posts",
+        "function": "weeklyPostsFeed"
+      },
+      {
+        "source": "/weekly/**",
+        "function": "weeklyPostsFeed"
+      },
+      {
+        "source": "/weekly",
         "function": "weeklyPostsFeed"
       },
       {
