@@ -891,3 +891,39 @@ html[dir="rtl"] body, [dir="rtl"] body {
 .faq-item { border-top: 1px solid #D9E7F7; padding: 1.15rem 0; }
 .faq-item h3 { font-size: 1.1rem; margin: 0 0 0.45rem; color: var(--primary-color); }
 .faq-item p { margin: 0; font-size: 0.98rem; }
+
+/* Built by ABM Footer Credit */
+.footer-bottom-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+    margin-top: 8px;
+}
+.abm-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    color: #526A8A;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+footer a.abm-credit-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    text-decoration: none;
+    opacity: 0.92;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+footer a.abm-credit-link:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+.abm-credit-logo {
+    height: 15px;
+    width: auto;
+    display: block;
+}
