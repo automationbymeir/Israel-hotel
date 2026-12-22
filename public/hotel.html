@@ -386,7 +386,7 @@
 
         var facHtml = (st.facilities && st.facilities.length)
           ? '<div class="hp-card"><h2>' + (isHe ? 'מתקנים ושירותים במלון' : 'Hotel Facilities') + '</h2><div class="hp-tags">' +
-              st.facilities.map(function (f) { return '<span class="hp-tag">' + esc(f) + '</span>'; }).join('') +
+              st.facilities.map(function (f) { return '<span class="hp-tag" dir="ltr">' + esc(f) + '</span>'; }).join('') +
             '</div></div>'
           : '';
 
