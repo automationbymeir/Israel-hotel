@@ -454,7 +454,7 @@
               '<div class="hp-price-line">' +
                 '<span style="font-size:0.82rem;color:var(--muted);">' + (isHe ? 'החל מ-' : 'From') + '</span>' +
                 '<span class="hp-price-num">' + priceStr + '</span>' +
-                '<span style="font-size:0.84rem;color:var(--muted);">' + (isHe ? 'ללילה (מחיר משוער)' : '/ night (est.)') + '</span>' +
+                '<span style="font-size:0.84rem;color:var(--muted);">' + (st.livePriceIls ? (isHe ? 'ללילה (מחיר חי)' : '/ night (live rate)') : (isHe ? 'ללילה (מחיר משוער)' : '/ night (est.)')) + '</span>' +
               '</div>' +
               '<div class="hp-date-grid">' +
                 '<div class="hp-field"><label for="hpCheckin">' + (isHe ? 'צ׳ק-אין' : 'Check-in') + '</label><input type="date" id="hpCheckin" value="' + esc(checkin) + '" onchange="hpSyncBooking()" /></div>' +

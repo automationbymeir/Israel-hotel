@@ -505,38 +505,60 @@
     });
   }
 
+  function coreHotelKey(name, city) {
+    var cleaned = String(name || '')
+      .split('·')[0]
+      .split('–')[0]
+      .split('-')[0]
+      .toLowerCase()
+      .replace(/\b(the|hotel|hotels|resort|spa|boutique|by|isrotel|exclusive|collection|design|luxury|on|beach|tel|aviv|jerusalem|eilat|dead|sea|haifa|tiberias|herzliya|herzlia|netanya|ihg|a|an|and|of|in|israel)\b/g, ' ')
+      .replace(/[^a-z0-9]/g, '');
+    return (city || '') + ':' + cleaned;
+  }
+
   async function loadLiteApiLiveInventory() {
     try {
-      var resp = await fetch('/api/hotels?city=all');
+      var url = '/api/hotels?city=all&rates=1&checkin=' + encodeURIComponent(S.checkin) + '&checkout=' + encodeURIComponent(S.checkout) + '&adults=' + encodeURIComponent(S.adults + S.kids);
+      var resp = await fetch(url);
       if (!resp.ok) return;
       var data = await resp.json();
       if (!data || !data.live || !Array.isArray(data.hotels) || !data.hotels.length) return;
       var existingByNorm = {};
+      var existingByCore = {};
       var usedPhotos = new Set();
+      var usedNames = new Set();
       BASE_STAYS.forEach(function (s) {
         var norm = String(s.nameEn || '').split('·')[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (norm) existingByNorm[norm] = s;
+        if (norm) { existingByNorm[norm] = s; usedNames.add(norm); }
+        var ck = coreHotelKey(s.nameEn, s.city);
+        if (ck.split(':')[1] && ck.split(':')[1].length >= 3) existingByCore[ck] = s;
         if (s.photos && s.photos[0]) usedPhotos.add(s.photos[0]);
       });
       LIVE_STAYS = [];
       data.hotels.forEach(function (h) {
         var norm = String(h.nameEn || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        var ck = coreHotelKey(h.nameEn, h.city);
         var p0 = h.photos && h.photos[0];
         if (!p0 || usedPhotos.has(p0)) return;
-        if (norm && existingByNorm[norm]) {
-          // Upgrade flagship hotel with real LiteAPI photos & live nightly rate!
-          existingByNorm[norm].photos = h.photos;
-          if (h.livePriceIls) existingByNorm[norm].price = h.livePriceIls;
+        var matched = (norm && existingByNorm[norm]) || (ck.split(':')[1] && ck.split(':')[1].length >= 3 && existingByCore[ck]);
+        if (matched) {
+          // Keep our bespoke editorial photo on flagship cards while syncing live nightly price if returned!
+          if (h.livePriceIls) {
+            matched.price = h.livePriceIls;
+            matched.livePriceIls = h.livePriceIls;
+          }
           usedPhotos.add(p0);
           return;
         }
+        if (norm && usedNames.has(norm)) return;
+        if (norm) usedNames.add(norm);
         usedPhotos.add(p0);
         LIVE_STAYS.push(h);
       });
       LIVE_MODE = LIVE_STAYS.length > 0;
       if (LIVE_MODE) renderAll();
     } catch (e) {
-      // Curated 67-hotel catalog stays seamlessly active
+      // Curated flagship catalog stays seamlessly active
     }
   }
 
@@ -696,6 +718,7 @@
       S.checkout = document.getElementById('outDate').value || S.checkout;
       S.dateLabel = formatShortRange(S.checkin, S.checkout);
       renderAll();
+      loadLiteApiLiveInventory();
     },
     pickFlex: function (lbl, off1, off2) {
       S.checkin = defaultDate(off1);
@@ -704,6 +727,7 @@
       S.openPop = null;
       renderPopovers();
       renderAll();
+      loadLiteApiLiveInventory();
     },
     stepGuest: function (type, delta) {
       if (type === 'adults') S.adults = Math.max(1, Math.min(12, S.adults + delta));
