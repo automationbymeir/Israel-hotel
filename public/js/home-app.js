@@ -1,9 +1,15 @@
-/* IsraelStay Production Homepage Interactive Controller (shared by /he/ RTL and / LTR) */
+/* IsraelStay Production Homepage Interactive Controller (67+ Curated Stays + LiteAPI Live Merge + Stay22 1,000+ Map Drawer) */
 (function () {
   window.__IS_HOME_APP__ = true;
   var IS_HE = (document.documentElement.lang || 'he').indexOf('he') === 0;
-  var STAYS = window.IS_STAYS || [];
+  var BASE_STAYS = (window.IS_STAYS || []).slice();
+  var LIVE_STAYS = [];
+  var LIVE_MODE = false;
   var DESTS = window.IS_DESTS || [];
+
+  function allStays() {
+    return LIVE_STAYS.length ? BASE_STAYS.concat(LIVE_STAYS) : BASE_STAYS;
+  }
 
   function defaultDate(offsetDays) {
     var d = new Date();
@@ -17,6 +23,9 @@
     openPop: null,
     destFilter: 'all',
     vibeFilter: 'all',
+    searchQuery: '',
+    sortBy: 'recommended',
+    visibleLimit: 24,
     aiMood: 'beach',
     aiActive: false,
     aiSummaryText: '',
@@ -42,12 +51,13 @@
   }
   S.dateLabel = formatShortRange(S.checkin, S.checkout);
 
-  // Restore saved search from query params (e.g. /he/?dest=eilat&vibe=family&adults=2&kids=2&shabbat=1)
   (function applyUrlParams() {
     try {
       var q = new URLSearchParams(window.location.search);
       if (q.get('dest')) S.destFilter = q.get('dest');
       if (q.get('vibe')) S.vibeFilter = q.get('vibe');
+      if (q.get('q')) S.searchQuery = q.get('q');
+      if (q.get('sort')) S.sortBy = q.get('sort');
       if (q.get('checkin')) S.checkin = q.get('checkin');
       if (q.get('checkout')) S.checkout = q.get('checkout');
       if (q.get('adults')) S.adults = Math.max(1, parseInt(q.get('adults'), 10) || 2);
@@ -67,16 +77,19 @@
     { id: 'spa', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 4 6 7.2 6 10.5a6 6 0 1 1-12 0C6 10.2 8 7 12 3z"/></svg>', he: 'ספא ורוגע', en: 'Spa' },
     { id: 'shabbat', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M6 20h12"/></svg>', he: 'שבת וכשרות', en: 'Kosher & Shabbat' },
     { id: 'rooftop', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17v-5h14v5M12 4v5M9 7l3-3 3 3"/></svg>', he: 'בריכת גג', en: 'Rooftop pool' },
-    { id: 'nature', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9h-4l4 6H6l4-6H6l6-9z"/><path d="M12 18v3"/></svg>', he: 'צפון וטבע', en: 'Galilee' },
-    { id: 'all-inclusive', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 11a8 8 0 0 1 16 0v2H4v-2z"/><path d="M2 16h20M12 3v2"/></svg>', he: 'חצי פנסיון', en: 'Half-Board' }
+    { id: 'adults', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>', he: 'זוגות / 16+', en: 'Adults / Couples' },
+    { id: 'all-inclusive', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 11a8 8 0 0 1 16 0v2H4v-2z"/><path d="M2 16h20M12 3v2"/></svg>', he: 'הכל כלול / פנסיון', en: 'All-Inclusive' },
+    { id: 'nature', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9h-4l4 6H6l4-6H6l6-9z"/><path d="M12 18v3"/></svg>', he: 'צפון, מדבר וטבע', en: 'Nature & Desert' },
+    { id: 'budget', icon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>', he: 'עד ₪800', en: 'Value <₪800' }
   ];
 
   var AI_MOODS = [
     { id: 'beach', he: 'חוף וים בתל אביב/אילת', en: 'Beach & sea escape' },
     { id: 'boutique', he: 'בוטיק שקט לזוג', en: 'Quiet couple boutique' },
     { id: 'family', he: 'משפחה עם ילדים', en: 'Family with kids' },
-    { id: 'spa', he: 'ספא, מדבר ורוגע', en: 'Desert spa reset' },
-    { id: 'shabbat', he: 'סופ״ש שבת וכשרות', en: 'Kosher Shabbat stay' }
+    { id: 'spa', he: 'ספא, מדבר ורוגע', en: 'Desert & forest spa' },
+    { id: 'shabbat', he: 'סופ״ש שבת וכשרות', en: 'Kosher Shabbat stay' },
+    { id: 'budget', he: 'תמורה מעולה עד ₪800', en: 'Great value stays' }
   ];
 
   function showToast(msg) {
@@ -108,12 +121,40 @@
   }
 
   function getFiltered() {
-    return STAYS.filter(function (st) {
-      if (S.destFilter !== 'all' && st.city !== S.destFilter) return false;
-      if (S.vibeFilter !== 'all' && st.tags.indexOf(S.vibeFilter) === -1) return false;
-      if (S.shabbat && st.tags.indexOf('shabbat') === -1) return false;
+    var q = (S.searchQuery || '').trim().toLowerCase();
+    var list = allStays().filter(function (st) {
+      if (S.destFilter !== 'all') {
+        if (S.destFilter === 'north-combo') {
+          if (st.city !== 'galilee' && st.city !== 'kinneret') return false;
+        } else if (S.destFilter === 'coast-desert-combo') {
+          if (st.city !== 'negev' && st.city !== 'haifa' && st.city !== 'herzliya') return false;
+        } else if (st.city !== S.destFilter) {
+          return false;
+        }
+      }
+      if (S.vibeFilter !== 'all') {
+        if (S.vibeFilter === 'budget') {
+          if (Number(st.price) > 820 && (st.tags || []).indexOf('budget') === -1) return false;
+        } else if ((st.tags || []).indexOf(S.vibeFilter) === -1) {
+          return false;
+        }
+      }
+      if (S.shabbat && (st.tags || []).indexOf('shabbat') === -1) return false;
+      if (q) {
+        var hay = [st.nameHe, st.nameEn, st.subHe, st.subEn, st.badgeHe, st.badgeEn, st.city, st.addrEn].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
       return true;
     });
+
+    if (S.sortBy === 'rating') {
+      list = list.slice().sort(function (a, b) { return parseFloat(b.rating) - parseFloat(a.rating); });
+    } else if (S.sortBy === 'price-asc') {
+      list = list.slice().sort(function (a, b) { return Number(a.price) - Number(b.price); });
+    } else if (S.sortBy === 'price-desc') {
+      list = list.slice().sort(function (a, b) { return Number(b.price) - Number(a.price); });
+    }
+    return list;
   }
 
   function esc(s) {
@@ -123,25 +164,32 @@
   function stayCardHTML(st) {
     var saved = isSaved(st.id);
     var pIdx = S.photoIdx[st.id] || 0;
-    var priceText = IS_HE ? ('מ-₪' + st.price.toLocaleString('he-IL')) : ('From $' + Math.round(st.price / 3.65));
-    var nightText = IS_HE ? 'ללילה · בדיקת מחיר חי' : '/ night · live rate';
+    var photos = (st.photos && st.photos.length) ? st.photos : ['/images/stays/dest-tlv.webp'];
+    var priceText = IS_HE ? ('מ-₪' + Number(st.price).toLocaleString('he-IL')) : ('From $' + Math.round(Number(st.price) / 3.65));
+    var nightText = IS_HE ? 'ללילה' : '/ night';
+    var pageHref = window.buildHotelPageUrl
+      ? window.buildHotelPageUrl(st.id, { checkin: S.checkin, checkout: S.checkout, adults: S.adults + S.kids, lang: IS_HE ? 'he' : 'en' })
+      : ('/hotel.html?id=' + encodeURIComponent(st.id));
 
-    return '<article class="stay-card" onclick="ISHome.openStay(\'' + st.id + '\')" onmouseenter="ISHome.highlightPin(\'' + st.id + '\')">' +
+    return '<article class="stay-card" onclick="ISHome.openStay(\'' + esc(st.id) + '\')" onmouseenter="ISHome.highlightPin(\'' + esc(st.id) + '\')">' +
       '<div class="photo-box">' +
-        '<img src="' + st.photos[pIdx] + '" alt="' + esc(IS_HE ? st.nameHe : st.nameEn) + '" loading="lazy" />' +
+        '<img src="' + esc(photos[pIdx] || photos[0]) + '" alt="' + esc(IS_HE ? st.nameHe : st.nameEn) + '" loading="lazy" />' +
         '<span class="card-pill">' + esc(IS_HE ? st.badgeHe : st.badgeEn) + '</span>' +
-        '<button type="button" class="card-heart ' + (saved ? 'saved' : '') + '" onclick="ISHome.toggleHeart(event,\'' + st.id + '\')" aria-label="' + (IS_HE ? 'שמור מלון' : 'Save stay') + '">' +
+        '<button type="button" class="card-heart ' + (saved ? 'saved' : '') + '" onclick="ISHome.toggleHeart(event,\'' + esc(st.id) + '\')" aria-label="' + (IS_HE ? 'שמור מלון' : 'Save stay') + '">' +
           '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' +
         '</button>' +
-        (st.photos.length > 1 ? (
-          '<button type="button" class="photo-nav prev" onclick="ISHome.cyclePhoto(event,\'' + st.id + '\',-1)" aria-label="Previous">‹</button>' +
-          '<button type="button" class="photo-nav next" onclick="ISHome.cyclePhoto(event,\'' + st.id + '\',1)" aria-label="Next">›</button>' +
-          '<div class="photo-dots">' + st.photos.map(function (_, i) { return '<span class="p-dot ' + (i === pIdx ? 'on' : '') + '"></span>'; }).join('') + '</div>'
+        (photos.length > 1 ? (
+          '<button type="button" class="photo-nav prev" onclick="ISHome.cyclePhoto(event,\'' + esc(st.id) + '\',-1)" aria-label="Previous">‹</button>' +
+          '<button type="button" class="photo-nav next" onclick="ISHome.cyclePhoto(event,\'' + esc(st.id) + '\',1)" aria-label="Next">›</button>' +
+          '<div class="photo-dots">' + photos.slice(0, 5).map(function (_, i) { return '<span class="p-dot ' + (i === pIdx ? 'on' : '') + '"></span>'; }).join('') + '</div>'
         ) : '') +
       '</div>' +
-      '<div class="card-meta-top"><div class="card-title">' + esc(IS_HE ? st.nameHe : st.nameEn) + '</div><div class="card-rating">★ ' + st.rating + '</div></div>' +
+      '<div class="card-meta-top"><div class="card-title">' + esc(IS_HE ? st.nameHe : st.nameEn) + '</div><div class="card-rating">★ ' + esc(st.rating) + '</div></div>' +
       '<div class="card-sub">' + esc(IS_HE ? st.subHe : st.subEn) + '</div>' +
-      '<div class="card-price-row"><strong>' + priceText + '</strong> ' + nightText + '</div>' +
+      '<div class="card-price-row">' +
+        '<span><strong>' + priceText + '</strong> ' + nightText + '</span>' +
+        '<a class="card-page-link" href="' + esc(pageHref) + '" onclick="event.stopPropagation()">' + (IS_HE ? 'לעמוד המלון ←' : 'Full page →') + '</a>' +
+      '</div>' +
     '</article>';
   }
 
@@ -160,8 +208,49 @@
     }
   }
 
+  function renderCatalogToolbar(filteredCount) {
+    var bar = document.getElementById('catalogToolbar');
+    if (!bar) return;
+    var he = IS_HE;
+    var totalCount = allStays().length;
+    var countLabel = he
+      ? (LIVE_MODE ? (filteredCount + ' מלונות · מלאי חי (' + totalCount + '+)') : ('מציג ' + filteredCount + ' מתוך ' + totalCount + ' מלונות בישראל'))
+      : (LIVE_MODE ? (filteredCount + ' stays · Live (' + totalCount + '+)') : ('Showing ' + filteredCount + ' of ' + totalCount + ' Israel stays'));
+
+    var inputEl = document.getElementById('catSearchInput');
+    if (!inputEl) {
+      bar.innerHTML =
+        '<div class="cat-search-box">' +
+          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#526A8A" stroke-width="2.2" style="flex-shrink:0;"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+          '<input type="search" id="catSearchInput" class="cat-search-input" placeholder="' + (he ? 'חיפוש חופשי לפי שם מלון, עיר או שכונה (למשל בראשית, סטאי, אילת)...' : 'Search hotel name, neighborhood or city (e.g. Beresheet, Setai, Eilat)...') + '" oninput="ISHome.setQuery(this.value)" />' +
+          '<button type="button" id="catClearBtn" class="cat-clear-btn" style="display:none;" onclick="ISHome.setQuery(\'\')" aria-label="Clear">✕</button>' +
+        '</div>' +
+        '<div class="cat-controls-right">' +
+          '<span class="cat-count-pill" id="catCountPill"></span>' +
+          '<select id="catSortSelect" class="cat-sort-select" onchange="ISHome.setSort(this.value)" aria-label="' + (he ? 'מיון מלונות' : 'Sort stays') + '">' +
+            '<option value="recommended">' + (he ? 'מיון: מומלצים' : 'Sort: Recommended') + '</option>' +
+            '<option value="rating">' + (he ? 'דירוג גבוה ביותר' : 'Highest rated') + '</option>' +
+            '<option value="price-asc">' + (he ? 'מחיר: מהנמוך לגבוה' : 'Price: Low to High') + '</option>' +
+            '<option value="price-desc">' + (he ? 'מחיר: מהגבוה לנמוך' : 'Price: High to Low') + '</option>' +
+          '</select>' +
+          '<button type="button" class="s22-live-btn" onclick="ISHome.openStay22Map()">' +
+            '<span>🗺️</span><span>' + (he ? 'עוד 1,000+ נכסים (מפת Stay22)' : '1,000+ Live Stays (Stay22 Map)') + '</span>' +
+          '</button>' +
+        '</div>';
+      inputEl = document.getElementById('catSearchInput');
+    }
+    if (inputEl && inputEl.value !== S.searchQuery) inputEl.value = S.searchQuery;
+    var clrBtn = document.getElementById('catClearBtn');
+    if (clrBtn) clrBtn.style.display = S.searchQuery ? 'inline-flex' : 'none';
+    var pill = document.getElementById('catCountPill');
+    if (pill) pill.textContent = countLabel;
+    var sortEl = document.getElementById('catSortSelect');
+    if (sortEl) sortEl.value = S.sortBy;
+  }
+
   function renderAll() {
     var he = IS_HE;
+    var staysAll = allStays();
     document.getElementById('tabStays').classList.toggle('active', S.topTab === 'stays');
     document.getElementById('tabMap').classList.toggle('active', S.topTab === 'map');
     document.getElementById('tabAi').classList.toggle('active', S.topTab === 'ai');
@@ -173,7 +262,7 @@
 
     var destObj = DESTS.find(function (d) { return d.id === S.destFilter; }) || DESTS[0];
     var valW = document.getElementById('valWhere');
-    valW.textContent = S.destFilter === 'all' ? (he ? 'חיפוש עיר או שכונה בישראל' : 'Search Israeli cities & areas') : (he ? destObj.he : destObj.en);
+    valW.textContent = S.destFilter === 'all' ? (he ? 'כל 9 האזורים בישראל' : 'All 9 regions in Israel') : (he ? destObj.he : destObj.en);
     valW.classList.toggle('filled', S.destFilter !== 'all');
 
     var valWhen = document.getElementById('valWhen');
@@ -195,9 +284,10 @@
     document.getElementById('mobSearchSub').textContent = S.dateLabel + ' · ' + guestStr;
 
     document.getElementById('destPopList').innerHTML = DESTS.map(function (d) {
+      var cnt = d.id === 'all' ? staysAll.length : staysAll.filter(function (x) { return x.city === d.id; }).length;
       return '<button type="button" class="dest-item" onclick="ISHome.pickDest(\'' + d.id + '\')">' +
         '<img src="' + d.img + '" class="dest-thumb" alt="' + esc(he ? d.he : d.en) + '" loading="eager" />' +
-        '<div><strong>' + esc(he ? d.he : d.en) + '</strong><span>' + esc(he ? d.subHe : d.subEn) + '</span></div>' +
+        '<div style="flex:1;min-width:0;"><strong>' + esc(he ? d.he : d.en) + ' <span style="font-weight:600;color:var(--blue);font-size:0.78rem;">(' + cnt + ')</span></strong><span>' + esc(he ? d.subHe : d.subEn) + '</span></div>' +
       '</button>';
     }).join('');
 
@@ -222,14 +312,16 @@
     document.getElementById('lblFloatMap').textContent = S.mapMode ? (he ? 'הצג רשימה' : 'Show list') : (he ? 'הצג מפה' : 'Show map');
 
     var filtered = getFiltered();
-    var hasFilter = S.destFilter !== 'all' || S.vibeFilter !== 'all' || S.shabbat || S.aiActive;
+    renderCatalogToolbar(filtered.length);
+
+    var hasFilter = S.destFilter !== 'all' || S.vibeFilter !== 'all' || S.shabbat || S.aiActive || Boolean(S.searchQuery.trim()) || S.sortBy !== 'recommended';
     var ribbon = document.getElementById('aiRibbon');
     ribbon.classList.toggle('show', hasFilter);
     if (hasFilter) {
       var moodObj = AI_MOODS.find(function (m) { return m.id === S.aiMood; }) || AI_MOODS[0];
       document.getElementById('aiRibbonText').textContent = S.aiActive
         ? (S.aiSummaryText || (he ? ('✦ התאמת AI: נמצאו ' + filtered.length + ' מלונות שמתאימים בול ל-"' + moodObj.he + '" (' + guestStr + ')') : ('✦ AI Match: ' + filtered.length + ' curated stays for "' + moodObj.en + '" (' + guestStr + ')')))
-        : (he ? ('מציג ' + filtered.length + ' מלונות מאומתים לפי הסינון שבחרתם') : ('Showing ' + filtered.length + ' verified stays matching your filters'));
+        : (he ? ('מציג ' + filtered.length + ' מלונות מאומתים לפי הסינון והחיפוש שבחרתם') : ('Showing ' + filtered.length + ' verified stays matching your selection'));
     }
 
     var browseEl = document.getElementById('browseView');
@@ -239,29 +331,84 @@
 
     if (!S.mapMode) {
       if (hasFilter) {
-        browseEl.innerHTML = !filtered.length
-          ? '<div style="text-align:center;padding:56px 20px;color:var(--muted);"><p style="font-size:1.05rem;margin-bottom:14px;">' + (he ? 'לא נמצאו מלונות בשילוב הסינונים הזה.' : 'No stays match this exact combination.') + '</p><button type="button" class="search-go" onclick="ISHome.clearFilters()">' + (he ? 'אפס סינונים' : 'Reset filters') + '</button></div>'
-          : '<section class="city-row"><div class="cards-grid">' + filtered.map(stayCardHTML).join('') + '</div></section>';
+        if (!filtered.length) {
+          browseEl.innerHTML =
+            '<div style="text-align:center;padding:52px 20px;color:var(--muted);">' +
+              '<p style="font-size:1.05rem;margin-bottom:14px;">' + (he ? 'לא נמצאו מלונות במאגר הנבחר עבור הסינון הזה.' : 'No curated stays match this exact filter.') + '</p>' +
+              '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+                '<button type="button" class="search-go" onclick="ISHome.clearFilters()">' + (he ? 'אפס סינונים' : 'Reset filters') + '</button>' +
+                '<button type="button" class="s22-live-btn" onclick="ISHome.openStay22Map()">' + (he ? '🗺️ חפשו ב-1,000+ נכסים חיים (Stay22)' : '🗺️ Search 1,000+ Live Stays (Stay22)') + '</button>' +
+              '</div>' +
+            '</div>';
+        } else {
+          var visible = filtered.slice(0, S.visibleLimit);
+          var moreBtn = filtered.length > visible.length
+            ? '<div class="load-more-wrap"><button type="button" class="search-go" onclick="ISHome.loadMore()">' +
+                (he ? ('טען עוד מלונות (' + visible.length + ' מתוך ' + filtered.length + ')') : ('Load more stays (' + visible.length + ' of ' + filtered.length + ')')) +
+              '</button></div>'
+            : '';
+          browseEl.innerHTML = '<section class="city-row"><div class="cards-grid">' + visible.map(stayCardHTML).join('') + '</div>' + moreBtn + '</section>';
+        }
       } else {
         var sections = [
-          { key: 'tel-aviv', title: he ? 'קו ראשון לים ובוטיק נבחר בתל אביב' : 'Beachfront & boutique stays in Tel Aviv', list: STAYS.filter(function (x) { return x.city === 'tel-aviv'; }) },
-          { key: 'jerusalem', title: he ? 'הפנינים הכי מבוקשות בירושלים' : 'Top-rated stays in Jerusalem', list: STAYS.filter(function (x) { return x.city === 'jerusalem'; }) },
-          { key: 'all', title: he ? 'שמש, ספא וטבע: אילת, ים המלח והגליל' : 'Sun, spa & nature: Eilat, Dead Sea & Galilee', list: STAYS.filter(function (x) { return ['eilat', 'dead-sea', 'galilee'].indexOf(x.city) >= 0; }) }
+          {
+            key: 'tel-aviv',
+            title: he ? 'תל אביב ויפו · קו ראשון לים ובוטיק' : 'Tel Aviv & Jaffa · Beachfront & Boutique',
+            list: staysAll.filter(function (x) { return x.city === 'tel-aviv'; })
+          },
+          {
+            key: 'jerusalem',
+            title: he ? 'ירושלים · ממילא, המלך דוד, המושבה ושבת' : 'Jerusalem · Old City, King David & Boutique',
+            list: staysAll.filter(function (x) { return x.city === 'jerusalem'; })
+          },
+          {
+            key: 'eilat',
+            title: he ? 'אילת · החוף הצפוני 5★, הכל כלול והאלמוגים' : 'Eilat · Red Sea 5-Star, All-Inclusive & Reef',
+            list: staysAll.filter(function (x) { return x.city === 'eilat'; })
+          },
+          {
+            key: 'dead-sea',
+            title: he ? 'ים המלח · עין בוקק, חמי זוהר וספא מינרלי' : 'Dead Sea · Ein Bokek & Mineral Spa Resorts',
+            list: staysAll.filter(function (x) { return x.city === 'dead-sea'; })
+          },
+          {
+            key: 'north-combo',
+            mapKey: 'galilee',
+            title: he ? 'הגליל, הגולן, עכו והכנרת · אחוזות ווילות' : 'Galilee, Golan, Akko & Sea of Galilee',
+            list: staysAll.filter(function (x) { return x.city === 'galilee' || x.city === 'kinneret'; })
+          },
+          {
+            key: 'coast-desert-combo',
+            mapKey: 'all',
+            title: he ? 'הנגב, הכרמל והשרון · בראשית, יערות הכרמל וריץ-קרלטון' : 'Negev Crater, Carmel Forest & Herzliya Coast',
+            list: staysAll.filter(function (x) { return x.city === 'negev' || x.city === 'haifa' || x.city === 'herzliya'; })
+          }
         ];
+
         browseEl.innerHTML = sections.map(function (sec) {
+          var preview = sec.list.slice(0, 4);
+          var mapTarget = sec.mapKey || sec.key;
           return '<section class="city-row"><div class="row-head">' +
-            '<h2 class="row-title" onclick="ISHome.openMapFor(\'' + sec.key + '\')"><span>' + esc(sec.title) + '</span><span class="chev">' + (he ? '‹' : '›') + '</span></h2>' +
-            '<button type="button" class="row-map-btn" onclick="ISHome.openMapFor(\'' + sec.key + '\')">' +
-              '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>' +
-              '<span>' + (he ? 'על המפה' : 'Map view') + '</span>' +
-            '</button></div><div class="cards-grid">' + sec.list.map(stayCardHTML).join('') + '</div></section>';
+            '<h2 class="row-title" onclick="ISHome.pickDest(\'' + sec.key + '\')"><span>' + esc(sec.title) + '</span><span class="chev">' + (he ? '‹' : '›') + '</span></h2>' +
+            '<div class="row-actions">' +
+              (sec.list.length > 4
+                ? '<button type="button" class="row-expand-btn" onclick="ISHome.pickDest(\'' + sec.key + '\')">' +
+                    (he ? ('כל ' + sec.list.length + ' המלונות ←') : ('All ' + sec.list.length + ' stays →')) +
+                  '</button>'
+                : '') +
+              '<button type="button" class="row-map-btn" onclick="ISHome.openMapFor(\'' + mapTarget + '\')">' +
+                '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>' +
+                '<span>' + (he ? 'מפה' : 'Map') + '</span>' +
+              '</button>' +
+            '</div>' +
+          '</div><div class="cards-grid">' + preview.map(stayCardHTML).join('') + '</div></section>';
         }).join('');
       }
     } else {
-      var mapList = filtered.length ? filtered : STAYS;
+      var mapList = filtered.length ? filtered : staysAll;
       var activePin = mapList.find(function (x) { return x.id === S.activePinId; }) || mapList[0];
-      S.activePinId = activePin.id;
-      document.getElementById('splitCards').innerHTML = mapList.map(stayCardHTML).join('');
+      S.activePinId = activePin ? activePin.id : 'dan-tlv';
+      document.getElementById('splitCards').innerHTML = mapList.slice(0, 40).map(stayCardHTML).join('');
       renderSplitMap(mapList, activePin);
     }
   }
@@ -271,15 +418,18 @@
     var popEl = document.getElementById('gmapPopup');
     if (!popEl || !activePin) return;
     var gmUrl = window.buildGoogleMapsUrl ? window.buildGoogleMapsUrl(activePin) : 'https://maps.google.com';
+    var pageHref = window.buildHotelPageUrl
+      ? window.buildHotelPageUrl(activePin.id, { checkin: S.checkin, checkout: S.checkout, adults: S.adults + S.kids, lang: he ? 'he' : 'en' })
+      : ('/hotel.html?id=' + encodeURIComponent(activePin.id));
     popEl.innerHTML =
-      '<img src="' + activePin.photos[0] + '" alt="" onclick="ISHome.openStay(\'' + activePin.id + '\')" />' +
-      '<div style="min-width:0;flex:1;" onclick="ISHome.openStay(\'' + activePin.id + '\')">' +
-        '<div style="font-size:0.74rem;color:var(--blue);font-weight:700;">' + esc(he ? activePin.badgeHe : activePin.badgeEn) + ' · ★ ' + activePin.rating + '</div>' +
+      '<img src="' + esc((activePin.photos && activePin.photos[0]) || '/images/stays/dest-tlv.webp') + '" alt="" onclick="ISHome.openStay(\'' + esc(activePin.id) + '\')" />' +
+      '<div style="min-width:0;flex:1;" onclick="ISHome.openStay(\'' + esc(activePin.id) + '\')">' +
+        '<div style="font-size:0.74rem;color:var(--blue);font-weight:700;">' + esc(he ? activePin.badgeHe : activePin.badgeEn) + ' · ★ ' + esc(activePin.rating) + '</div>' +
         '<div style="font-size:0.9rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(he ? activePin.nameHe : activePin.nameEn) + '</div>' +
         '<div style="font-size:0.77rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(he ? activePin.subHe : activePin.subEn) + '</div>' +
       '</div>' +
       '<div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0;">' +
-        '<button type="button" onclick="ISHome.openStay(\'' + activePin.id + '\')" style="border:0;background:var(--blue);color:#fff;padding:5px 11px;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;">' + (he ? 'פרטים' : 'Details') + '</button>' +
+        '<a href="' + esc(pageHref) + '" onclick="event.stopPropagation()" style="text-decoration:none;background:var(--blue);color:#fff;padding:5px 11px;border-radius:999px;font-size:0.76rem;font-weight:700;">' + (he ? 'למלון ←' : 'View →') + '</a>' +
         '<a href="' + esc(gmUrl) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:0.71rem;font-weight:700;color:var(--azure);text-decoration:none;">Google Maps ↗</a>' +
       '</div>';
   }
@@ -289,14 +439,17 @@
     var sticky = document.getElementById('mapSticky');
     var mapCities = [
       ['all', he ? 'כל ישראל' : 'All Israel'],
-      ['tel-aviv', he ? 'תל אביב' : 'Tel Aviv'],
+      ['tel-aviv', he ? 'ת״א' : 'Tel Aviv'],
       ['jerusalem', he ? 'ירושלים' : 'Jerusalem'],
       ['eilat', he ? 'אילת' : 'Eilat'],
       ['dead-sea', he ? 'ים המלח' : 'Dead Sea'],
-      ['galilee', he ? 'הגליל' : 'Galilee']
+      ['galilee', he ? 'גליל' : 'Galilee'],
+      ['kinneret', he ? 'כנרת' : 'Kinneret'],
+      ['haifa', he ? 'כרמל' : 'Haifa'],
+      ['negev', he ? 'נגב' : 'Negev'],
+      ['herzliya', he ? 'שרון' : 'Coast']
     ];
 
-    // Preserve persistent #gmapCanvas so Google Maps doesn't reload or flicker on every state change!
     if (!document.getElementById('gmapCanvas')) {
       sticky.innerHTML =
         '<div id="gmapCanvas" class="gmap-canvas"></div>' +
@@ -315,7 +468,7 @@
         lang: he ? 'he' : 'en',
         stays: mapList,
         destFilter: S.destFilter,
-        activePinId: activePin.id,
+        activePinId: activePin ? activePin.id : '',
         onSelect: function (id) {
           S.activePinId = id;
           window.ISGoogleMaps.highlightPin(id, true);
@@ -339,9 +492,9 @@
         '<ellipse cx="77" cy="58" rx="4.8" ry="10" fill="#7CC0F2"/>' +
         '<ellipse cx="67" cy="22" rx="3" ry="4.2" fill="#7CC0F2"/>' +
       '</svg>' +
-      mapList.map(function (st) {
-        return '<button type="button" class="price-pin ' + (st.id === activePin.id ? 'active' : '') + '" data-pin="' + st.id + '" style="left:' + st.map.x + '%;top:' + st.map.y + '%;" onclick="ISHome.selectPin(\'' + st.id + '\')">' +
-          (he ? ('₪' + st.price.toLocaleString('he-IL')) : ('$' + Math.round(st.price / 3.65))) + '</button>';
+      mapList.filter(function (st) { return st.map; }).slice(0, 35).map(function (st) {
+        return '<button type="button" class="price-pin ' + (activePin && st.id === activePin.id ? 'active' : '') + '" data-pin="' + esc(st.id) + '" style="left:' + st.map.x + '%;top:' + st.map.y + '%;" onclick="ISHome.selectPin(\'' + esc(st.id) + '\')">' +
+          (he ? ('₪' + Number(st.price).toLocaleString('he-IL')) : ('$' + Math.round(Number(st.price) / 3.65))) + '</button>';
       }).join('');
   }
 
@@ -355,6 +508,26 @@
       if (sEl) sEl.classList.toggle('open', S.openPop === k);
       if (pEl) pEl.classList.toggle('open', S.openPop === k);
     });
+  }
+
+  async function loadLiteApiLiveInventory() {
+    try {
+      var resp = await fetch('/api/hotels?city=all');
+      if (!resp.ok) return;
+      var data = await resp.json();
+      if (!data || !data.live || !Array.isArray(data.hotels) || !data.hotels.length) return;
+      var existingNames = new Set(BASE_STAYS.map(function (s) {
+        return String(s.nameEn || '').split('·')[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      }));
+      LIVE_STAYS = data.hotels.filter(function (h) {
+        var norm = String(h.nameEn || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        return norm && !existingNames.has(norm);
+      });
+      LIVE_MODE = LIVE_STAYS.length > 0;
+      if (LIVE_MODE) renderAll();
+    } catch (e) {
+      // Curated 67-hotel catalog stays seamlessly active
+    }
   }
 
   async function loadWeeklyPostsStrip() {
@@ -380,13 +553,11 @@
           '</div>' +
         '</a>';
       }).join('');
-    } catch (e) {
-      // Static fallback cards already in HTML remain cleanly visible
-    }
+    } catch (e) {}
   }
 
   function openStay(id) {
-    var st = STAYS.find(function (x) { return x.id === id; });
+    var st = allStays().find(function (x) { return x.id === id; });
     if (!st) return;
     var he = IS_HE;
     var saved = isSaved(st.id);
@@ -400,25 +571,32 @@
     };
     var bookingUrl = window.buildStay22Url ? window.buildStay22Url('booking', s22Opts) : klookUrl;
     var expediaUrl = window.buildStay22Url ? window.buildStay22Url('expedia', s22Opts) : klookUrl;
+    var pageHref = window.buildHotelPageUrl
+      ? window.buildHotelPageUrl(st.id, { checkin: S.checkin, checkout: S.checkout, adults: S.adults + S.kids, lang: he ? 'he' : 'en' })
+      : ('/hotel.html?id=' + encodeURIComponent(st.id));
     var guestsTxt = he ? (S.adults + ' מבוגרים' + (S.kids ? ' + ' + S.kids + ' ילדים' : '')) : (S.adults + ' adults' + (S.kids ? ' + ' + S.kids + ' kids' : ''));
+    var photos = (st.photos && st.photos.length) ? st.photos : ['/images/stays/dest-tlv.webp'];
 
     document.getElementById('modalCard').innerHTML =
       '<div class="modal-gallery">' +
-        '<img src="' + st.photos[0] + '" alt="' + esc(he ? st.nameHe : st.nameEn) + '" />' +
-        '<img src="' + (st.photos[1] || st.photos[0]) + '" alt="" />' +
+        '<img src="' + esc(photos[0]) + '" alt="' + esc(he ? st.nameHe : st.nameEn) + '" />' +
+        '<img src="' + esc(photos[1] || photos[0]) + '" alt="" />' +
         '<button type="button" class="modal-close" onclick="ISHome.closeModal()">✕</button>' +
       '</div>' +
       '<div class="modal-body">' +
-        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">' +
+        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
           '<div>' +
             '<span style="display:inline-block;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);font-size:0.74rem;font-weight:700;margin-bottom:6px;">' + esc(he ? st.badgeHe : st.badgeEn) + '</span>' +
             '<h2 style="font-size:1.4rem;font-weight:800;margin-bottom:4px;">' + esc(he ? st.nameHe : st.nameEn) + '</h2>' +
-            '<p style="font-size:0.88rem;color:var(--muted);">' + esc(he ? st.subHe : st.subEn) + ' · ★ ' + st.rating + '</p>' +
+            '<p style="font-size:0.88rem;color:var(--muted);">' + esc(he ? st.subHe : st.subEn) + ' · ★ ' + esc(st.rating) + '</p>' +
           '</div>' +
-          '<button type="button" class="util-pill" onclick="ISHome.toggleHeart(event,\'' + st.id + '\');ISHome.openStay(\'' + st.id + '\');">' +
-            '<span style="color:' + (saved ? 'var(--blue)' : 'var(--ink)') + ';">' + (saved ? '♥' : '♡') + '</span> ' +
-            (he ? (saved ? 'נשמר' : 'שמור') : (saved ? 'Saved' : 'Save')) +
-          '</button>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+            '<a href="' + esc(pageHref) + '" class="util-pill" style="border-color:var(--blue);color:var(--blue-dark);font-weight:700;">' + (he ? 'לעמוד המלון המלא ↗' : 'Full Hotel Page ↗') + '</a>' +
+            '<button type="button" class="util-pill" onclick="ISHome.toggleHeart(event,\'' + esc(st.id) + '\');ISHome.openStay(\'' + esc(st.id) + '\');">' +
+              '<span style="color:' + (saved ? 'var(--blue)' : 'var(--ink)') + ';">' + (saved ? '♥' : '♡') + '</span> ' +
+              (he ? (saved ? 'נשמר' : 'שמור') : (saved ? 'Saved' : 'Save')) +
+            '</button>' +
+          '</div>' +
         '</div>' +
         '<div class="fact-grid">' +
           '<div class="fact-box"><strong>' + (he ? 'בסיס אירוח' : 'Board') + '</strong>' + esc(he ? st.boardHe : st.boardEn) + '</div>' +
@@ -436,7 +614,7 @@
         '<div class="modal-cta-row">' +
           '<div>' +
             '<div style="font-size:0.78rem;color:var(--muted);">' + (he ? 'מסונכרן לחיפוש שלכם:' : 'Synced to your dates:') + ' ' + esc(S.dateLabel) + ' · ' + esc(guestsTxt) + '</div>' +
-            '<div style="font-size:1.08rem;font-weight:800;">' + (he ? ('החל מ-₪' + st.price.toLocaleString('he-IL') + ' ללילה') : ('From $' + Math.round(st.price / 3.65) + ' / night')) + ' <span style="font-size:0.78rem;font-weight:400;color:var(--muted);">(' + (he ? 'השוואת מחירים חיים ב-3 ספקים' : 'compare live rates across 3 OTAs') + ')</span></div>' +
+            '<div style="font-size:1.08rem;font-weight:800;">' + (he ? ('החל מ-₪' + Number(st.price).toLocaleString('he-IL') + ' ללילה') : ('From $' + Math.round(Number(st.price) / 3.65) + ' / night')) + ' <span style="font-size:0.78rem;font-weight:400;color:var(--muted);">(' + (he ? 'השוואת מחירים חיים ב-3 ספקים' : 'compare live rates across 3 OTAs') + ')</span></div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
             '<a href="' + esc(bookingUrl) + '" target="_blank" rel="nofollow sponsored noopener" class="search-go" onclick="if(typeof trackEvent===\'function\')trackEvent(\'affiliate_click\',{partner:\'stay22_booking\',hotel:\'' + esc(st.id) + '\',placement:\'stay_modal\'});">' +
@@ -462,14 +640,46 @@
     document.getElementById('modalBg').classList.add('open');
   }
 
+  function openStay22Map() {
+    var modal = document.getElementById('s22ModalBg');
+    var frame = document.getElementById('s22MapFrame');
+    var title = document.getElementById('s22ModalTitle');
+    if (!modal || !frame || !window.buildStay22MapUrl) return;
+    var cityKey = (S.destFilter === 'north-combo') ? 'galilee' : ((S.destFilter === 'coast-desert-combo') ? 'negev' : S.destFilter);
+    var destObj = DESTS.find(function (d) { return d.id === cityKey; }) || DESTS[0];
+    if (title) {
+      title.textContent = IS_HE
+        ? ('מפת 1,000+ נכסים ודירות חיים: ' + destObj.he + ' (Booking, Expedia, Vrbo)')
+        : ('1,000+ Live Properties & Rentals: ' + destObj.en + ' (Booking, Expedia, Vrbo)');
+    }
+    frame.src = window.buildStay22MapUrl({
+      city: cityKey,
+      checkin: S.checkin,
+      checkout: S.checkout,
+      guests: S.adults + S.kids
+    });
+    modal.classList.add('open');
+    if (typeof trackEvent === 'function') {
+      trackEvent('stay22_map_open', { city: cityKey, guests: S.adults + S.kids });
+    }
+  }
+
+  function closeStay22Map() {
+    var modal = document.getElementById('s22ModalBg');
+    if (modal) modal.classList.remove('open');
+  }
+
   window.ISHome = {
-    resetAll: function () { S.destFilter = 'all'; S.vibeFilter = 'all'; S.aiActive = false; S.aiSummaryText = ''; S.mapMode = false; S.topTab = 'stays'; S.openPop = null; renderPopovers(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
-    clearFilters: function () { S.destFilter = 'all'; S.vibeFilter = 'all'; S.aiActive = false; S.aiSummaryText = ''; S.shabbat = false; renderAll(); },
+    resetAll: function () { S.destFilter = 'all'; S.vibeFilter = 'all'; S.searchQuery = ''; S.sortBy = 'recommended'; S.visibleLimit = 24; S.aiActive = false; S.aiSummaryText = ''; S.mapMode = false; S.topTab = 'stays'; S.openPop = null; renderPopovers(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+    clearFilters: function () { S.destFilter = 'all'; S.vibeFilter = 'all'; S.searchQuery = ''; S.sortBy = 'recommended'; S.visibleLimit = 24; S.aiActive = false; S.aiSummaryText = ''; S.shabbat = false; renderAll(); },
+    setQuery: function (val) { S.searchQuery = String(val || ''); S.visibleLimit = 24; renderAll(); },
+    setSort: function (val) { S.sortBy = val || 'recommended'; S.visibleLimit = 24; renderAll(); },
+    loadMore: function () { S.visibleLimit += 24; renderAll(); },
     switchTopTab: function (tab) { S.topTab = tab; S.openPop = null; renderPopovers(); if (tab === 'map') S.mapMode = true; else if (tab === 'stays') S.mapMode = false; renderAll(); },
     toggleMapMode: function () { S.mapMode = !S.mapMode; S.topTab = S.mapMode ? 'map' : 'stays'; S.openPop = null; renderPopovers(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
     openMapFor: function (cityKey) { S.destFilter = cityKey; S.mapMode = true; S.topTab = 'map'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
     togglePop: function (name) { S.openPop = S.openPop === name ? null : name; renderPopovers(); },
-    pickDest: function (id) { S.destFilter = id; S.openPop = null; renderPopovers(); renderAll(); },
+    pickDest: function (id) { S.destFilter = id; S.visibleLimit = 24; S.openPop = null; renderPopovers(); renderAll(); },
     syncDates: function () {
       S.checkin = document.getElementById('inDate').value || S.checkin;
       S.checkout = document.getElementById('outDate').value || S.checkout;
@@ -490,7 +700,7 @@
       renderAll();
     },
     toggleShabbat: function (checked) { S.shabbat = Boolean(checked); renderAll(); },
-    pickVibe: function (id) { S.vibeFilter = id; S.aiActive = false; S.aiSummaryText = ''; renderAll(); },
+    pickVibe: function (id) { S.vibeFilter = id; S.visibleLimit = 24; S.aiActive = false; S.aiSummaryText = ''; renderAll(); },
     pickAiMood: function (id) { S.aiMood = id; renderAll(); },
     executeSearch: function () {
       S.openPop = null; renderPopovers(); renderAll();
@@ -498,7 +708,7 @@
     },
     saveCurrentSearch: async function () {
       var destObj = DESTS.find(function (d) { return d.id === S.destFilter; }) || DESTS[0];
-      var qTxt = (document.getElementById('aiPromptInput') && document.getElementById('aiPromptInput').value || '').trim();
+      var qTxt = (document.getElementById('aiPromptInput') && document.getElementById('aiPromptInput').value || S.searchQuery || '').trim();
       var label = (IS_HE ? destObj.he : destObj.en) + ' · ' + S.dateLabel + ' · ' + S.adults + (IS_HE ? ' מבוגרים' : ' adults') + (S.shabbat ? (IS_HE ? ' · כשר' : ' · Kosher') : '');
       if (window.ISAccount) {
         await window.ISAccount.saveSearch({
@@ -516,16 +726,21 @@
       var low = q.toLowerCase();
       S.destFilter = 'all';
       if (low) {
-        if (/תל אביב|tel aviv|tlv|טיילת|נווה צדק/.test(low)) S.destFilter = 'tel-aviv';
+        if (/תל אביב|tel aviv|tlv|טיילת|נווה צדק|יפו/.test(low)) S.destFilter = 'tel-aviv';
         else if (/ירושלים|jerusalem|ממילא|כותל/.test(low)) S.destFilter = 'jerusalem';
         else if (/אילת|eilat|אלמוג/.test(low)) S.destFilter = 'eilat';
-        else if (/ים המלח|dead sea|בוץ|גופרית/.test(low)) S.destFilter = 'dead-sea';
-        else if (/גליל|צפון|ראש פינה|galilee/.test(low)) S.destFilter = 'galilee';
+        else if (/ים המלח|dead sea|בוץ|גופרית|עין בוקק/.test(low)) S.destFilter = 'dead-sea';
+        else if (/כנרת|טבריה|kinneret|tiberias/.test(low)) S.destFilter = 'kinneret';
+        else if (/חיפה|כרמל|זכרון|haifa|carmel|zichron/.test(low)) S.destFilter = 'haifa';
+        else if (/נגב|רמון|בראשית|מדבר|שחרות|negev|ramon/.test(low)) S.destFilter = 'negev';
+        else if (/הרצליה|נתניה|קיסריה|herzliya|netanya|caesarea/.test(low)) S.destFilter = 'herzliya';
+        else if (/גליל|צפון|גולן|ראש פינה|צפת|עכו|galilee|golan/.test(low)) S.destFilter = 'galilee';
 
         if (/שבת|כשר|kosher|shabbat/.test(low)) S.aiMood = 'shabbat';
         else if (/ספא|רגוע|מדבר|spa|quiet/.test(low)) S.aiMood = 'spa';
         else if (/משפח|ילד|family|kids/.test(low)) S.aiMood = 'family';
         else if (/בוטיק|זוג|רומנט|boutique|couple/.test(low)) S.aiMood = 'boutique';
+        else if (/זול|משתלם|תקציב|800|budget|value/.test(low)) S.aiMood = 'budget';
         else if (/ים|חוף|beach|sea/.test(low)) S.aiMood = 'beach';
       }
       S.vibeFilter = S.aiMood;
@@ -548,11 +763,11 @@
     },
     toggleHeart: async function (ev, id) {
       ev.stopPropagation();
-      var st = STAYS.find(function (x) { return x.id === id; });
+      var st = allStays().find(function (x) { return x.id === id; });
       if (!st || !window.ISAccount) return;
       var added = await window.ISAccount.toggleSavedHotel({
         id: st.id, nameHe: st.nameHe, nameEn: st.nameEn, city: st.city,
-        subHe: st.subHe, subEn: st.subEn, photo: st.photos[0], price: st.price,
+        subHe: st.subHe, subEn: st.subEn, photo: (st.photos && st.photos[0]) || '/images/stays/dest-tlv.webp', price: st.price,
         url: partnerUrl(st, 'saved_' + st.id)
       });
       showToast(added ? (IS_HE ? '♥ נשמר ברשימת המלונות שלך' : '♥ Saved to your shortlist') : (IS_HE ? 'הוסר מרשימת השמורים' : 'Removed from shortlist'));
@@ -560,8 +775,8 @@
     },
     cyclePhoto: function (ev, id, delta) {
       ev.stopPropagation();
-      var st = STAYS.find(function (x) { return x.id === id; });
-      if (!st) return;
+      var st = allStays().find(function (x) { return x.id === id; });
+      if (!st || !st.photos || st.photos.length < 2) return;
       var cur = S.photoIdx[id] || 0;
       S.photoIdx[id] = (cur + delta + st.photos.length) % st.photos.length;
       renderAll();
@@ -573,17 +788,19 @@
       document.querySelectorAll('.price-pin, .gmap-price-pin').forEach(function (el) {
         el.classList.toggle('active', el.getAttribute('data-pin') === id);
       });
-      var st = STAYS.find(function (x) { return x.id === id; });
+      var st = allStays().find(function (x) { return x.id === id; });
       if (st) renderMapPopup(st);
     },
     selectPin: function (id) {
       S.activePinId = id;
       if (window.ISGoogleMaps) window.ISGoogleMaps.highlightPin(id, true);
-      var st = STAYS.find(function (x) { return x.id === id; });
+      var st = allStays().find(function (x) { return x.id === id; });
       if (st) renderMapPopup(st);
     },
     openStay: openStay,
-    closeModal: function () { document.getElementById('modalBg').classList.remove('open'); }
+    closeModal: function () { document.getElementById('modalBg').classList.remove('open'); },
+    openStay22Map: openStay22Map,
+    closeStay22Map: closeStay22Map
   };
 
   document.addEventListener('click', function (e) {
@@ -593,6 +810,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       ISHome.closeModal();
+      ISHome.closeStay22Map();
       S.openPop = null;
       renderPopovers();
     }
@@ -605,6 +823,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderAll();
     loadWeeklyPostsStrip();
+    loadLiteApiLiveInventory();
     if (window.ISAccount && window.ISAccount.onChange) {
       window.ISAccount.onChange(function (st) {
         renderHeaderAuth(st);

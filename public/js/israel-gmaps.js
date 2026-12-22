@@ -24,12 +24,16 @@
   ];
 
   var CITY_VIEWS = {
-    'all': { lat: 31.42, lng: 35.02, zoom: 8 },
+    'all': { lat: 31.48, lng: 35.02, zoom: 8 },
     'tel-aviv': { lat: 32.076, lng: 34.769, zoom: 13 },
-    'jerusalem': { lat: 31.773, lng: 35.220, zoom: 14 },
-    'eilat': { lat: 29.530, lng: 34.945, zoom: 12 },
-    'dead-sea': { lat: 31.199, lng: 35.363, zoom: 14 },
-    'galilee': { lat: 32.972, lng: 35.538, zoom: 13 }
+    'jerusalem': { lat: 31.775, lng: 35.221, zoom: 14 },
+    'eilat': { lat: 29.532, lng: 34.946, zoom: 12 },
+    'dead-sea': { lat: 31.196, lng: 35.363, zoom: 13 },
+    'galilee': { lat: 33.010, lng: 35.480, zoom: 10 },
+    'kinneret': { lat: 32.815, lng: 35.565, zoom: 12 },
+    'haifa': { lat: 32.720, lng: 34.985, zoom: 11 },
+    'negev': { lat: 30.610, lng: 34.805, zoom: 10 },
+    'herzliya': { lat: 32.255, lng: 34.840, zoom: 11 }
   };
 
   window.gm_authFailure = function () {

@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/israelstay-ui.css?v=6" />
+  <link rel="stylesheet" href="/css/israelstay-ui.css?v=8" />
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -164,7 +164,7 @@
 
     <div class="hero-headline-bar">
       <h1 class="hero-h1">מוצאים את המלון הנכון בישראל, <span class="hero-accent">במקום שמתאים לכם</span></h1>
-      <p class="hero-sub">מלונות קו ראשון לים, בוטיק נבחר וריזורטים עם נתוני חניה, מרחקי הליכה וכשרות שנבדקו באמת.</p>
+      <p class="hero-sub">67 מלונות מאומתים ב-9 אזורים בישראל ועוד 1,000+ נכסים חיים עם נתוני חניה, כשרות והשוואת מחירים ב-Booking, Expedia ו-Klook.</p>
     </div>
 
     <div class="search-shell" id="searchShell">
@@ -272,6 +272,8 @@
   </div>
 
   <main class="main-wrap" id="featured">
+    <div class="catalog-toolbar" id="catalogToolbar"></div>
+
     <div class="ai-banner-ribbon" id="aiRibbon">
       <span id="aiRibbonText"></span>
       <div style="display:flex;gap:12px;align-items:center;">
@@ -448,11 +450,22 @@
     <div class="modal-card" id="modalCard"></div>
   </div>
 
-  <script src="/js/stays-data.js?v=7"></script>
-  <script src="/js/israel-gmaps.js?v=6"></script>
+  <!-- Optional Stay22 1,000+ Live Properties Map Modal -->
+  <div class="modal-bg" id="s22ModalBg" onclick="if(event.target===this)ISHome.closeStay22Map()">
+    <div class="modal-card" style="width:min(1060px,96vw);height:min(84vh,780px);display:flex;flex-direction:column;overflow:hidden;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--hairline);background:var(--sand);">
+        <strong id="s22ModalTitle" style="font-size:0.98rem;color:var(--ink);">מפת 1,000+ נכסים חיים בישראל (Booking, Expedia, Vrbo)</strong>
+        <button type="button" onclick="ISHome.closeStay22Map()" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--border-strong);background:#fff;cursor:pointer;font-weight:700;">✕</button>
+      </div>
+      <iframe id="s22MapFrame" title="Stay22 Live Israel Map" style="flex:1;width:100%;border:0;" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <script src="/js/stays-data.js?v=8"></script>
+  <script src="/js/israel-gmaps.js?v=8"></script>
   <script src="/js/app.js?v=6"></script>
   <script src="/js/firebase-account.js?v=6"></script>
-  <script src="/js/home-app.js?v=7"></script>
+  <script src="/js/home-app.js?v=8"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var g = document.getElementById('tripExtrasGrid');

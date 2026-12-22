@@ -86,12 +86,7 @@
       },
       {
         "source": "/hotel",
-        "destination": "/hotels/",
-        "type": 301
-      },
-      {
-        "source": "/hotel.html",
-        "destination": "/hotels/",
+        "destination": "/hotel.html",
         "type": 301
       },
       {
@@ -325,36 +320,6 @@
         "type": 301
       },
       {
-        "source": "/packages",
-        "destination": "/hotels/",
-        "type": 301
-      },
-      {
-        "source": "/flights",
-        "destination": "/",
-        "type": 301
-      },
-      {
-        "source": "/flights.html",
-        "destination": "/",
-        "type": 301
-      },
-      {
-        "source": "/ai-planner",
-        "destination": "/trip-match.html",
-        "type": 301
-      },
-      {
-        "source": "/search",
-        "destination": "/",
-        "type": 301
-      },
-      {
-        "source": "/search.html",
-        "destination": "/",
-        "type": 301
-      },
-      {
         "source": "/he/jerusalem-hotels-guide",
         "destination": "/he/jerusalem-hotels-guide.html",
         "type": 301
@@ -401,6 +366,10 @@
       }
     ],
     "rewrites": [
+      {
+        "source": "/api/hotels",
+        "function": "hotelsCatalog"
+      },
       {
         "source": "/api/ai-match",
         "function": "aiTripMatch"
