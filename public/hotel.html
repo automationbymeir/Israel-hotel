@@ -60,10 +60,11 @@
     .hp-title { font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 800; color: var(--ink); letter-spacing: -0.025em; line-height: 1.22; margin: 6px 0; }
     .hp-sub { font-size: 0.94rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .hp-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .hp-gallery { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; height: 420px; border-radius: 24px; overflow: hidden; margin-bottom: 28px; background: var(--sand); }
-    .hp-gallery-main { height: 100%; overflow: hidden; }
-    .hp-gallery-side { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; height: 100%; }
-    .hp-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hp-gallery { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 420px; gap: 10px; height: 420px; border-radius: 24px; overflow: hidden; margin-bottom: 28px; background: var(--sand); }
+    .hp-gallery-main { height: 100%; min-height: 0; overflow: hidden; }
+    .hp-gallery-side { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; height: 100%; min-height: 0; overflow: hidden; }
+    .hp-gallery-side.single { grid-template-rows: minmax(0, 1fr); }
+    .hp-gallery img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
     .hp-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr); gap: 32px; align-items: start; }
     .hp-card { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 18px rgba(14, 31, 58, 0.04); }
     .hp-card h2 { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
@@ -189,7 +190,7 @@
         <strong id="s22ModalTitle" style="font-size:0.98rem;color:var(--ink);">מפת נכסים חיים באזור (Booking, Expedia, Vrbo)</strong>
         <button type="button" onclick="closeS22Map()" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--border-strong);background:#fff;cursor:pointer;font-weight:700;">✕</button>
       </div>
-      <iframe id="s22MapFrame" title="Stay22 Live Israel Map" style="flex:1;width:100%;border:0;" loading="lazy"></iframe>
+      <iframe id="s22MapFrame" title="Stay22 Live Israel Map" style="flex:1;width:100%;border:0;background:#F4F9FF;" loading="lazy"></iframe>
     </div>
   </div>
 
@@ -354,7 +355,10 @@
         var photos = (st.photos && st.photos.length) ? st.photos : ['/images/stays/dest-tlv.webp'];
         var p1 = photos[0];
         var p2 = photos[1] || photos[0];
-        var p3 = photos[2] || photos[1] || photos[0];
+        var hasThird = photos.length >= 3 && photos[2] && photos[2] !== p2;
+        var sideGalleryHtml = hasThird
+          ? ('<div class="hp-gallery-side"><img src="' + esc(p2) + '" alt="' + esc(titleTxt) + '" /><img src="' + esc(photos[2]) + '" alt="' + esc(titleTxt) + '" /></div>')
+          : ('<div class="hp-gallery-side single"><img src="' + esc(p2) + '" alt="' + esc(titleTxt) + '" /></div>');
 
         document.title = titleTxt + ' | ' + (isHe ? 'סקירה והשוואת מחירים - IsraelStay' : 'Review & Live Rate Comparison - IsraelStay');
         injectHotelSchema(st);
@@ -402,10 +406,7 @@
           '</div>' +
           '<div class="hp-gallery">' +
             '<div class="hp-gallery-main"><img src="' + esc(p1) + '" alt="' + esc(titleTxt) + '" /></div>' +
-            '<div class="hp-gallery-side">' +
-              '<img src="' + esc(p2) + '" alt="' + esc(titleTxt) + '" />' +
-              '<img src="' + esc(p3) + '" alt="' + esc(titleTxt) + '" />' +
-            '</div>' +
+            sideGalleryHtml +
           '</div>' +
           '<div class="hp-layout">' +
             '<div>' +
