@@ -124,10 +124,10 @@
     var q = (S.searchQuery || '').trim().toLowerCase();
     var list = allStays().filter(function (st) {
       if (S.destFilter !== 'all') {
-        if (S.destFilter === 'north-combo') {
-          if (st.city !== 'galilee' && st.city !== 'kinneret') return false;
-        } else if (S.destFilter === 'coast-desert-combo') {
-          if (st.city !== 'negev' && st.city !== 'haifa' && st.city !== 'herzliya') return false;
+        if (S.destFilter === 'desert-combo') {
+          if (st.city !== 'dead-sea' && st.city !== 'negev') return false;
+        } else if (S.destFilter === 'north-coast-combo') {
+          if (['galilee', 'kinneret', 'haifa', 'herzliya'].indexOf(st.city) === -1) return false;
         } else if (st.city !== S.destFilter) {
           return false;
         }
@@ -363,25 +363,20 @@
           },
           {
             key: 'eilat',
-            title: he ? 'אילת · החוף הצפוני 5★, הכל כלול והאלמוגים' : 'Eilat · Red Sea 5-Star, All-Inclusive & Reef',
+            title: he ? 'אילת · החוף הצפוני 5★, אגמים וחוף האלמוגים' : 'Eilat · Red Sea 5-Star, Lagoon & Reef',
             list: staysAll.filter(function (x) { return x.city === 'eilat'; })
           },
           {
-            key: 'dead-sea',
-            title: he ? 'ים המלח · עין בוקק, חמי זוהר וספא מינרלי' : 'Dead Sea · Ein Bokek & Mineral Spa Resorts',
-            list: staysAll.filter(function (x) { return x.city === 'dead-sea'; })
+            key: 'desert-combo',
+            mapKey: 'dead-sea',
+            title: he ? 'ים המלח ומצפה רמון · ספא מינרלי ומדבר' : 'Dead Sea & Ramon Crater · Mineral Spa & Desert',
+            list: staysAll.filter(function (x) { return x.city === 'dead-sea' || x.city === 'negev'; })
           },
           {
-            key: 'north-combo',
+            key: 'north-coast-combo',
             mapKey: 'galilee',
-            title: he ? 'הגליל, הגולן, עכו והכנרת · אחוזות ווילות' : 'Galilee, Golan, Akko & Sea of Galilee',
-            list: staysAll.filter(function (x) { return x.city === 'galilee' || x.city === 'kinneret'; })
-          },
-          {
-            key: 'coast-desert-combo',
-            mapKey: 'all',
-            title: he ? 'הנגב, הכרמל והשרון · בראשית, יערות הכרמל וריץ-קרלטון' : 'Negev Crater, Carmel Forest & Herzliya Coast',
-            list: staysAll.filter(function (x) { return x.city === 'negev' || x.city === 'haifa' || x.city === 'herzliya'; })
+            title: he ? 'הגליל, הכנרת, הכרמל והשרון · אחוזות, וילות ויוקרה' : 'Galilee, Kinneret, Carmel Forest & Herzliya Coast',
+            list: staysAll.filter(function (x) { return ['galilee', 'kinneret', 'haifa', 'herzliya'].indexOf(x.city) >= 0; })
           }
         ];
 
@@ -516,12 +511,27 @@
       if (!resp.ok) return;
       var data = await resp.json();
       if (!data || !data.live || !Array.isArray(data.hotels) || !data.hotels.length) return;
-      var existingNames = new Set(BASE_STAYS.map(function (s) {
-        return String(s.nameEn || '').split('·')[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-      }));
-      LIVE_STAYS = data.hotels.filter(function (h) {
+      var existingByNorm = {};
+      var usedPhotos = new Set();
+      BASE_STAYS.forEach(function (s) {
+        var norm = String(s.nameEn || '').split('·')[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (norm) existingByNorm[norm] = s;
+        if (s.photos && s.photos[0]) usedPhotos.add(s.photos[0]);
+      });
+      LIVE_STAYS = [];
+      data.hotels.forEach(function (h) {
         var norm = String(h.nameEn || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-        return norm && !existingNames.has(norm);
+        var p0 = h.photos && h.photos[0];
+        if (!p0 || usedPhotos.has(p0)) return;
+        if (norm && existingByNorm[norm]) {
+          // Upgrade flagship hotel with real LiteAPI photos & live nightly rate!
+          existingByNorm[norm].photos = h.photos;
+          if (h.livePriceIls) existingByNorm[norm].price = h.livePriceIls;
+          usedPhotos.add(p0);
+          return;
+        }
+        usedPhotos.add(p0);
+        LIVE_STAYS.push(h);
       });
       LIVE_MODE = LIVE_STAYS.length > 0;
       if (LIVE_MODE) renderAll();
@@ -577,10 +587,11 @@
     var guestsTxt = he ? (S.adults + ' מבוגרים' + (S.kids ? ' + ' + S.kids + ' ילדים' : '')) : (S.adults + ' adults' + (S.kids ? ' + ' + S.kids + ' kids' : ''));
     var photos = (st.photos && st.photos.length) ? st.photos : ['/images/stays/dest-tlv.webp'];
 
+    var hasSecondPhoto = photos.length > 1 && photos[1] && photos[1] !== photos[0];
     document.getElementById('modalCard').innerHTML =
-      '<div class="modal-gallery">' +
+      '<div class="modal-gallery' + (hasSecondPhoto ? '' : ' single') + '">' +
         '<img src="' + esc(photos[0]) + '" alt="' + esc(he ? st.nameHe : st.nameEn) + '" />' +
-        '<img src="' + esc(photos[1] || photos[0]) + '" alt="" />' +
+        (hasSecondPhoto ? ('<img src="' + esc(photos[1]) + '" alt="" />') : '') +
         '<button type="button" class="modal-close" onclick="ISHome.closeModal()">✕</button>' +
       '</div>' +
       '<div class="modal-body">' +
@@ -645,7 +656,7 @@
     var frame = document.getElementById('s22MapFrame');
     var title = document.getElementById('s22ModalTitle');
     if (!modal || !frame || !window.buildStay22MapUrl) return;
-    var cityKey = (S.destFilter === 'north-combo') ? 'galilee' : ((S.destFilter === 'coast-desert-combo') ? 'negev' : S.destFilter);
+    var cityKey = (S.destFilter === 'desert-combo') ? 'dead-sea' : ((S.destFilter === 'north-coast-combo') ? 'galilee' : S.destFilter);
     var destObj = DESTS.find(function (d) { return d.id === cityKey; }) || DESTS[0];
     if (title) {
       title.textContent = IS_HE

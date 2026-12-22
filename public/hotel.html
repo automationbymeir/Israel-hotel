@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/israelstay-ui.css?v=8" />
+  <link rel="stylesheet" href="/css/israelstay-ui.css?v=9" />
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -61,6 +61,7 @@
     .hp-sub { font-size: 0.94rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .hp-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .hp-gallery { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 420px; gap: 10px; height: 420px; border-radius: 24px; overflow: hidden; margin-bottom: 28px; background: var(--sand); }
+    .hp-gallery.single-hero { grid-template-columns: 1fr; }
     .hp-gallery-main { height: 100%; min-height: 0; overflow: hidden; }
     .hp-gallery-side { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; height: 100%; min-height: 0; overflow: hidden; }
     .hp-gallery-side.single { grid-template-rows: minmax(0, 1fr); }
@@ -194,7 +195,7 @@
     </div>
   </div>
 
-  <script src="/js/stays-data.js?v=8"></script>
+  <script src="/js/stays-data.js?v=9"></script>
   <script src="/js/israel-gmaps.js?v=8"></script>
   <script src="/js/app.js?v=6"></script>
   <script src="/js/firebase-account.js?v=6"></script>
@@ -354,11 +355,17 @@
         var priceStr = isHe ? ('₪' + Number(st.price || 900).toLocaleString('he-IL')) : ('$' + Math.round((st.price || 900) / 3.65));
         var photos = (st.photos && st.photos.length) ? st.photos : ['/images/stays/dest-tlv.webp'];
         var p1 = photos[0];
-        var p2 = photos[1] || photos[0];
-        var hasThird = photos.length >= 3 && photos[2] && photos[2] !== p2;
-        var sideGalleryHtml = hasThird
-          ? ('<div class="hp-gallery-side"><img src="' + esc(p2) + '" alt="' + esc(titleTxt) + '" /><img src="' + esc(photos[2]) + '" alt="' + esc(titleTxt) + '" /></div>')
-          : ('<div class="hp-gallery-side single"><img src="' + esc(p2) + '" alt="' + esc(titleTxt) + '" /></div>');
+        var galleryHtml;
+        if (photos.length === 1) {
+          galleryHtml = '<div class="hp-gallery single-hero"><div class="hp-gallery-main"><img src="' + esc(p1) + '" alt="' + esc(titleTxt) + '" /></div></div>';
+        } else {
+          var p2 = photos[1];
+          var hasThird = photos.length >= 3 && photos[2] && photos[2] !== p2;
+          var sideGalleryHtml = hasThird
+            ? ('<div class="hp-gallery-side"><img src="' + esc(p2) + '" alt="' + esc(titleTxt) + '" /><img src="' + esc(photos[2]) + '" alt="' + esc(titleTxt) + '" /></div>')
+            : ('<div class="hp-gallery-side single"><img src="' + esc(p2) + '" alt="' + esc(titleTxt) + '" /></div>');
+          galleryHtml = '<div class="hp-gallery"><div class="hp-gallery-main"><img src="' + esc(p1) + '" alt="' + esc(titleTxt) + '" /></div>' + sideGalleryHtml + '</div>';
+        }
 
         document.title = titleTxt + ' | ' + (isHe ? 'סקירה והשוואת מחירים - IsraelStay' : 'Review & Live Rate Comparison - IsraelStay');
         injectHotelSchema(st);
@@ -404,10 +411,7 @@
               '<a href="' + esc(gmUrl) + '" target="_blank" rel="noopener" class="util-pill">Google Maps ↗</a>' +
             '</div>' +
           '</div>' +
-          '<div class="hp-gallery">' +
-            '<div class="hp-gallery-main"><img src="' + esc(p1) + '" alt="' + esc(titleTxt) + '" /></div>' +
-            sideGalleryHtml +
-          '</div>' +
+          galleryHtml +
           '<div class="hp-layout">' +
             '<div>' +
               '<div class="hp-card">' +
