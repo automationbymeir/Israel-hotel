@@ -12,7 +12,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
-const TODAY = '2026-12-22';
+const TODAY = '2026-12-24';
 
 global.window = {};
 require(path.join(PUB, 'js', 'stays-data.js'));
@@ -531,7 +531,7 @@ function renderEnglishStayPage(st) {
             </div>
           </div>
           <p style="margin-top:16px;font-size:0.9rem;color:var(--muted);line-height:1.7;">
-            Planning a trip to ${esc(reg.en)}? Check our <a href="/israel-hotel-prices-index.html" style="color:var(--blue-dark);font-weight:700;">2026 Israel Hotel Prices Index</a> or browse <a href="/compare/" style="color:var(--blue-dark);font-weight:700;">head-to-head Israel hotel comparisons</a>.
+            Planning a trip to ${esc(reg.en)}? Check our <a href="/israel-hotel-prices-index.html" style="color:var(--blue-dark);font-weight:700;">2026 Israel Hotel Prices Index</a>${st.city === 'eilat' ? ', <a href="/articles/eilat-family-resorts.html" style="color:var(--blue-dark);font-weight:700;">Best Eilat Family Resorts</a>, <a href="/articles/eilat-5-star-hotels.html" style="color:var(--blue-dark);font-weight:700;">5-Star Hotels in Eilat</a>, and <a href="/articles/eilat-resorts.html" style="color:var(--blue-dark);font-weight:700;">Top Red Sea Resorts</a>' : ''} or browse <a href="/compare/" style="color:var(--blue-dark);font-weight:700;">head-to-head Israel hotel comparisons</a>.
           </p>
         </section>
         <section class="hp-card">
@@ -1149,6 +1149,16 @@ function renderComparisonPage(cmp) {
     </div>
 
     <section class="ed-section">
+      <h2>מדריכים משלימים לאזור ${esc(reg.he)}</h2>
+      <div class="ota-row">
+        <a href="${esc(reg.guideHe)}" class="cta-outline blue">מדריך מלונות ב${esc(reg.he)} ←</a>
+        ${stA.city === 'tel-aviv' ? '<a href="/he/tel-aviv-promenade-hotels.html" class="cta-outline">מפת מלונות בטיילת תל אביב ←</a>' : ''}
+        ${stA.city === 'eilat' ? '<a href="/hotels/eilat-all-inclusive.html" class="cta-outline">מלונות הכל כלול באילת (2026) ←</a>' : ''}
+        <a href="/he/israel-hotel-prices-index.html" class="cta-outline">מדד מחירי מלונות בישראל 2026 ←</a>
+      </div>
+    </section>
+
+    <section class="ed-section">
       <h2>שאלות נפוצות</h2>
       ${faqs.map((f) => `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('\n')}
     </section>
@@ -1426,7 +1436,9 @@ function renderPricesIndex(isHe) {
       </div>
       <div class="ota-row">
         <a href="${isHe ? '/he/' : '/'}" class="cta-primary">${isHe ? 'להשוואת 365+ מלונות ומחירים חיים ←' : 'Explore 365+ Live Israel Hotels →'}</a>
-        <a href="/he/half-board-calculator.html" class="cta-outline blue">${isHe ? 'מחשבון חצי פנסיון מול BB' : 'Half-Board Calculator'}</a>
+        ${isHe
+          ? '<a href="/hotels/tel-aviv-beach.html" class="cta-outline blue">מלונות בתל אביב על הים</a><a href="/he/tel-aviv-promenade-hotels.html" class="cta-outline">מלונות בטיילת תל אביב</a><a href="/hotels/eilat-all-inclusive.html" class="cta-outline">מלונות הכל כלול באילת</a>'
+          : '<a href="/articles/eilat-family-resorts.html" class="cta-outline blue">Best Eilat Family Resorts</a><a href="/articles/eilat-resorts.html" class="cta-outline">Top 5 Eilat Resorts</a><a href="/articles/eilat-5-star-hotels.html" class="cta-outline">5-Star Hotels in Eilat</a>'}
         <a href="/compare/" class="cta-outline">${isHe ? 'השוואות מלון מול מלון' : 'Head-to-Head Comparisons'}</a>
       </div>
     </section>
@@ -1612,6 +1624,17 @@ function renderNicheGuide(g) {
       <h2>סקירה מהירה של המלונות הנבחרים</h2>
       <div class="card-grid-3">${cardsHtml}</div>
     </section>
+    <section class="ed-section">
+      <h2>מדריכים מובילים נוספים בישראל</h2>
+      <div class="ota-row">
+        <a href="/hotels/tel-aviv-beach.html" class="cta-outline blue">מלונות בתל אביב על הים ←</a>
+        <a href="/he/tel-aviv-promenade-hotels.html" class="cta-outline">מפת מלונות בטיילת תל אביב ←</a>
+        <a href="/hotels/eilat-all-inclusive.html" class="cta-outline">מלונות הכל כלול באילת ←</a>
+        <a href="/he/israel-hotel-prices-index.html" class="cta-outline">מדד מחירי מלונות 2026 ←</a>
+        <a href="/compare/" class="cta-outline">השוואות מלון מול מלון ←</a>
+      </div>
+    </section>
+
     <section class="ed-section">
       <h2>שאלות נפוצות</h2>
       ${g.faqs.map((f) => `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('\n')}
