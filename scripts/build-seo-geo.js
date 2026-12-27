@@ -163,7 +163,7 @@ function renderStaticHotelPage(st) {
   const extrasHtml = EXTRAS.slice(0, 3)
     .map((ex) => {
       const href = window.buildTpPartnerLink(ex.program, ex.targetUrl, `staypage_${ex.id}`);
-      return `<a href="${esc(href)}" target="_blank" rel="nofollow sponsored noopener" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--sand);text-decoration:none;font-size:0.82rem;font-weight:700;color:var(--blue-dark);"><span>${esc(ex.titleHe)}</span><span>↗</span></a>`;
+      return `<a href="#compare-deal" data-tp-aff="${esc(href)}" target="_blank" rel="nofollow sponsored noopener" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--sand);text-decoration:none;font-size:0.82rem;font-weight:700;color:var(--blue-dark);"><span>${esc(ex.titleHe)}</span><span>↗</span></a>`;
     })
     .join('\n');
 
@@ -439,7 +439,7 @@ function renderStaticHotelPage(st) {
           <a id="hpExpediaBtn" href="${esc(defaultLinks.expedia)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn secondary" onclick="if(typeof trackEvent==='function')trackEvent('affiliate_click',{partner:'stay22_expedia',hotel:'${esc(st.id)}',placement:'static_stay_page'});">
             <span>השוו מחיר ב-Expedia</span><span>↗</span>
           </a>
-          <a id="hpKlookBtn" href="${esc(defaultLinks.klook)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary" onclick="if(typeof trackEvent==='function')trackEvent('affiliate_click',{partner:'klook_hotels',hotel:'${esc(st.id)}',placement:'static_stay_page'});">
+          <a id="hpKlookBtn" href="#compare-deal" data-tp-aff="${esc(defaultLinks.klook)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary" onclick="if(typeof trackEvent==='function')trackEvent('affiliate_click',{partner:'klook_hotels',hotel:'${esc(st.id)}',placement:'static_stay_page'});">
             <span>בדקו מבצעים ב-Klook</span><span>↗</span>
           </a>
         </div>
@@ -512,6 +512,7 @@ function renderStaticHotelPage(st) {
   <script src="/js/app.js?v=6"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
   <script>
     (function () {
       var STAY_ID = ${JSON.stringify(st.id)};
@@ -538,7 +539,8 @@ function renderStaticHotelPage(st) {
         });
         document.getElementById('hpBookingBtn').href = links.booking;
         document.getElementById('hpExpediaBtn').href = links.expedia;
-        document.getElementById('hpKlookBtn').href = links.klook;
+        var klBtn = document.getElementById('hpKlookBtn');
+        if (klBtn) { klBtn.setAttribute('data-tp-aff', links.klook); klBtn.setAttribute('href', '#compare-deal'); }
       };
 
       window.hpToggleSave = async function () {

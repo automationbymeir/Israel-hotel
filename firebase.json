@@ -422,6 +422,10 @@
     ],
     "rewrites": [
       {
+        "source": "/api/price-alert",
+        "function": "priceAlert"
+      },
+      {
         "source": "/api/hotels",
         "function": "hotelsCatalog"
       },

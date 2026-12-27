@@ -52,6 +52,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     syncSavedBadges();
     initHeaderScroll();
+    if (!window.__IS_CRO_BOOST_INIT__ && !document.querySelector('script[src*="/js/cro-boost.js"]')) {
+      loadScript('/js/cro-boost.js?v=1');
+    }
   });
   window.addEventListener('storage', syncSavedBadges);
 })();

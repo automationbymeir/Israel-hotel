@@ -200,7 +200,7 @@
         <div class="hp-ota-stack">
           <a id="hpBookingBtn" href="https://www.stay22.com/allez/booking?aid=israelstay&amp;address=Tal+By+The+Beach+-+An+Atlas+Boutique+Hotel%2C+287+Hayarkon+Street%2C+Tel+Aviv%2C+Israel&amp;adults=2&amp;campaign=live_lp_lp23752" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn primary"><span>בדקו מחיר וזמינות ב-Booking.com</span><span>↗</span></a>
           <a id="hpExpediaBtn" href="https://www.stay22.com/allez/expedia?aid=israelstay&amp;address=Tal+By+The+Beach+-+An+Atlas+Boutique+Hotel%2C+287+Hayarkon+Street%2C+Tel+Aviv%2C+Israel&amp;adults=2&amp;campaign=live_lp_lp23752" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn secondary"><span>השוו מחיר ב-Expedia</span><span>↗</span></a>
-          <a id="hpKlookBtn" href="https://tp.media/r?campaign_id=137&amp;marker=720382&amp;p=4110&amp;sub_id=live_lp_lp23752&amp;trs=520067&amp;u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fsearch%2Fresult%2F%3Fquery%3DTal%2520By%2520The%2520Beach%2520-%2520An%2520Atlas%2520Boutique%2520Hotel%2520Israel%2520hotel" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>בדקו מבצעים ב-Klook</span><span>↗</span></a>
+          <a id="hpKlookBtn" href="#compare-deal" data-tp-aff="https://tp.media/r?campaign_id=137&amp;marker=720382&amp;p=4110&amp;sub_id=live_lp_lp23752&amp;trs=520067&amp;u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fsearch%2Fresult%2F%3Fquery%3DTal%2520By%2520The%2520Beach%2520-%2520An%2520Atlas%2520Boutique%2520Hotel%2520Israel%2520hotel" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>בדקו מבצעים ב-Klook</span><span>↗</span></a>
         </div>
         <p style="font-size:0.75rem;color:var(--muted);margin-top:12px;line-height:1.5;">השוואה ישירה מול 3 ספקים ללא עמלה נוספת. למידע רחב על מחירים באזור ראו את <a href="/he/israel-hotel-prices-index.html" style="color:var(--blue-dark);font-weight:700;">מדד מחירי המלונות 2026</a>.</p>
       </aside>
@@ -263,6 +263,7 @@
   <script src="/js/israel-gmaps.js?v=8"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
   <script>
     (function () {
       var STAY_OBJ = {"id":"lp_lp23752","nameHe":"Tal By The Beach - An Atlas Boutique Hotel","nameEn":"Tal By The Beach - An Atlas Boutique Hotel","city":"tel-aviv","price":824,"coords":{"lat":32.094159,"lng":34.773477},"addrEn":"Tal By The Beach - An Atlas Boutique Hotel, 287 Hayarkon Street, Tel Aviv, Israel"};
@@ -287,7 +288,8 @@
         });
         document.getElementById('hpBookingBtn').href = links.booking;
         document.getElementById('hpExpediaBtn').href = links.expedia;
-        document.getElementById('hpKlookBtn').href = links.klook;
+        var klBtn = document.getElementById('hpKlookBtn');
+        if (klBtn) { klBtn.setAttribute('data-tp-aff', links.klook); klBtn.setAttribute('href', '#compare-deal'); }
       };
       document.addEventListener('DOMContentLoaded', function () {
         window.hpSyncBooking();

@@ -200,7 +200,7 @@
         <div class="hp-ota-stack">
           <a id="hpBookingBtn" href="https://www.stay22.com/allez/booking?aid=israelstay&amp;address=Embassy+Hotel+Tel+Aviv%2C+5+Shalom+Aleichem+St.%2C+Tel+Aviv%2C+Israel&amp;adults=2&amp;campaign=live_lp_lp67c8e" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn primary"><span>בדקו מחיר וזמינות ב-Booking.com</span><span>↗</span></a>
           <a id="hpExpediaBtn" href="https://www.stay22.com/allez/expedia?aid=israelstay&amp;address=Embassy+Hotel+Tel+Aviv%2C+5+Shalom+Aleichem+St.%2C+Tel+Aviv%2C+Israel&amp;adults=2&amp;campaign=live_lp_lp67c8e" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn secondary"><span>השוו מחיר ב-Expedia</span><span>↗</span></a>
-          <a id="hpKlookBtn" href="https://tp.media/r?campaign_id=137&amp;marker=720382&amp;p=4110&amp;sub_id=live_lp_lp67c8e&amp;trs=520067&amp;u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc191-tel-aviv%2F3-hotel%2F" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>בדקו מבצעים ב-Klook</span><span>↗</span></a>
+          <a id="hpKlookBtn" href="#compare-deal" data-tp-aff="https://tp.media/r?campaign_id=137&amp;marker=720382&amp;p=4110&amp;sub_id=live_lp_lp67c8e&amp;trs=520067&amp;u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc191-tel-aviv%2F3-hotel%2F" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>בדקו מבצעים ב-Klook</span><span>↗</span></a>
         </div>
         <p style="font-size:0.75rem;color:var(--muted);margin-top:12px;line-height:1.5;">השוואה ישירה מול 3 ספקים ללא עמלה נוספת. למידע רחב על מחירים באזור ראו את <a href="/he/israel-hotel-prices-index.html" style="color:var(--blue-dark);font-weight:700;">מדד מחירי המלונות 2026</a>.</p>
       </aside>
@@ -263,6 +263,7 @@
   <script src="/js/israel-gmaps.js?v=8"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
   <script>
     (function () {
       var STAY_OBJ = {"id":"lp_lp67c8e","nameHe":"Embassy Hotel Tel Aviv","nameEn":"Embassy Hotel Tel Aviv","city":"tel-aviv","price":575,"coords":{"lat":32.076341,"lng":34.767413},"addrEn":"Embassy Hotel Tel Aviv, 5 Shalom Aleichem St., Tel Aviv, Israel"};
@@ -287,7 +288,8 @@
         });
         document.getElementById('hpBookingBtn').href = links.booking;
         document.getElementById('hpExpediaBtn').href = links.expedia;
-        document.getElementById('hpKlookBtn').href = links.klook;
+        var klBtn = document.getElementById('hpKlookBtn');
+        if (klBtn) { klBtn.setAttribute('data-tp-aff', links.klook); klBtn.setAttribute('href', '#compare-deal'); }
       };
       document.addEventListener('DOMContentLoaded', function () {
         window.hpSyncBooking();

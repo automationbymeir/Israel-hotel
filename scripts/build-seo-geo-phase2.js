@@ -449,7 +449,7 @@ function renderEnglishStayPage(st) {
   const tagsHtml = (st.tags || []).map((t) => `<span class="hp-tag">${esc(TAG_EN[t] || t)}</span>`).join('');
   const extrasHtml = EXTRAS.slice(0, 3).map((ex) => {
     const href = window.buildTpPartnerLink(ex.program, ex.targetUrl, `en_stay_${ex.id}`);
-    return `<a href="${esc(href)}" target="_blank" rel="nofollow sponsored noopener" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--sand);text-decoration:none;font-size:0.82rem;font-weight:700;color:var(--blue-dark);"><span>${esc(ex.titleEn)}</span><span>↗</span></a>`;
+    return `<a href="#compare-deal" data-tp-aff="${esc(href)}" target="_blank" rel="nofollow sponsored noopener" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--sand);text-decoration:none;font-size:0.82rem;font-weight:700;color:var(--blue-dark);"><span>${esc(ex.titleEn)}</span><span>↗</span></a>`;
   }).join('\n');
 
   const similarHtml = similar.map((sim) => `<a class="hp-sim-card" href="/en/stay/${esc(sim.id)}.html">
@@ -570,7 +570,7 @@ function renderEnglishStayPage(st) {
         <div class="hp-ota-stack">
           <a id="hpBookingBtn" href="${esc(links.booking)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn primary"><span>Check live rate on Booking.com</span><span>↗</span></a>
           <a id="hpExpediaBtn" href="${esc(links.expedia)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn secondary"><span>Compare rate on Expedia</span><span>↗</span></a>
-          <a id="hpKlookBtn" href="${esc(links.klook)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>Check deals on Klook</span><span>↗</span></a>
+          <a id="hpKlookBtn" href="#compare-deal" data-tp-aff="${esc(links.klook)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>Check deals on Klook</span><span>↗</span></a>
         </div>
         <p style="font-size:0.75rem;color:var(--muted);margin-top:12px;line-height:1.5;">Direct zero-markup comparison. Final room availability and rate are confirmed on the booking partner site.</p>
         <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:8px;">
@@ -589,6 +589,7 @@ function renderEnglishStayPage(st) {
   <script src="/js/israel-gmaps.js?v=8"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
   <script>
     (function () {
       var STAY_ID = ${JSON.stringify(st.id)};
@@ -614,7 +615,8 @@ function renderEnglishStayPage(st) {
         });
         document.getElementById('hpBookingBtn').href = links.booking;
         document.getElementById('hpExpediaBtn').href = links.expedia;
-        document.getElementById('hpKlookBtn').href = links.klook;
+        var klBtn = document.getElementById('hpKlookBtn');
+        if (klBtn) { klBtn.setAttribute('data-tp-aff', links.klook); klBtn.setAttribute('href', '#compare-deal'); }
       };
       document.addEventListener('DOMContentLoaded', function () {
         window.hpSyncBooking();
@@ -821,7 +823,7 @@ function renderLiveStaticHotelPage(h) {
         <div class="hp-ota-stack">
           <a id="hpBookingBtn" href="${esc(links.booking)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn primary"><span>בדקו מחיר וזמינות ב-Booking.com</span><span>↗</span></a>
           <a id="hpExpediaBtn" href="${esc(links.expedia)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn secondary"><span>השוו מחיר ב-Expedia</span><span>↗</span></a>
-          <a id="hpKlookBtn" href="${esc(links.klook)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>בדקו מבצעים ב-Klook</span><span>↗</span></a>
+          <a id="hpKlookBtn" href="#compare-deal" data-tp-aff="${esc(links.klook)}" target="_blank" rel="nofollow sponsored noopener" class="hp-ota-btn tertiary"><span>בדקו מבצעים ב-Klook</span><span>↗</span></a>
         </div>
         <p style="font-size:0.75rem;color:var(--muted);margin-top:12px;line-height:1.5;">השוואה ישירה מול 3 ספקים ללא עמלה נוספת. למידע רחב על מחירים באזור ראו את <a href="/he/israel-hotel-prices-index.html" style="color:var(--blue-dark);font-weight:700;">מדד מחירי המלונות 2026</a>.</p>
       </aside>
@@ -833,6 +835,7 @@ function renderLiveStaticHotelPage(h) {
   <script src="/js/israel-gmaps.js?v=8"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
   <script>
     (function () {
       var STAY_OBJ = ${JSON.stringify(safeHotelClient)};
@@ -857,7 +860,8 @@ function renderLiveStaticHotelPage(h) {
         });
         document.getElementById('hpBookingBtn').href = links.booking;
         document.getElementById('hpExpediaBtn').href = links.expedia;
-        document.getElementById('hpKlookBtn').href = links.klook;
+        var klBtn = document.getElementById('hpKlookBtn');
+        if (klBtn) { klBtn.setAttribute('data-tp-aff', links.klook); klBtn.setAttribute('href', '#compare-deal'); }
       };
       document.addEventListener('DOMContentLoaded', function () {
         window.hpSyncBooking();
@@ -1172,6 +1176,7 @@ function renderComparisonPage(cmp) {
   <script src="/js/stays-data.js?v=11"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
 </body>
 </html>`;
 }
@@ -1246,6 +1251,7 @@ function renderCompareHub() {
   <script src="/js/stays-data.js?v=11"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
 </body>
 </html>`;
 }
@@ -1452,6 +1458,7 @@ function renderPricesIndex(isHe) {
   <script src="/js/stays-data.js?v=11"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
 </body>
 </html>`;
 }
@@ -1644,6 +1651,7 @@ function renderNicheGuide(g) {
   <script src="/js/stays-data.js?v=11"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
 </body>
 </html>`;
 }
@@ -1716,6 +1724,7 @@ function renderLiveDirectoryHub() {
   <script src="/js/stays-data.js?v=11"></script>
   <script src="/js/firebase-account.js?v=6"></script>
   <script src="/js/nav-sync.js?v=2"></script>
+  <script src="/js/cro-boost.js?v=1" defer></script>
 </body>
 </html>`;
 }
