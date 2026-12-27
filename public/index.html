@@ -69,9 +69,32 @@
         "@type": "Organization",
         "@id": "https://israel-hotel.com/#organization",
         "name": "IsraelStay",
+        "alternateName": "Israel Hotel Guide",
         "url": "https://israel-hotel.com/",
         "email": "service@automationbymeir.com",
-        "sameAs": ["https://www.automationbymeir.com/"],
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "ABM - Automation by Meir",
+          "url": "https://www.automationbymeir.com/"
+        },
+        "sameAs": [
+          "https://github.com/automationbymeir/Israel-hotel",
+          "https://www.automationbymeir.com/showcase-israelstay.html",
+          "https://www.automationbymeir.com/he/showcase-israelstay.html",
+          "https://www.automationbymeir.com/"
+        ],
+        "subjectOf": [
+          {
+            "@type": "NewsArticle",
+            "name": "How Vertical AI Travel Engines Are Disrupting Generic Hotel Aggregators: Inside IsraelStay's GEO & Live-Rate Stack",
+            "url": "https://www.trendingtechdaily.com/ai/vertical-ai-travel-discovery-israelstay-geo-architecture"
+          },
+          {
+            "@type": "NewsArticle",
+            "name": "עידן ה-AI הוורטיקלי בתיירות: כך IsraelStay משלבת מחירים חיים, מפות גוגל ו-GEO מול אגרגטורי המלונות",
+            "url": "https://www.trendingtechdaily.com/he/ai/vertical-ai-travel-discovery-israelstay-geo-architecture"
+          }
+        ],
         "logo": {
           "@type": "ImageObject",
           "url": "https://israel-hotel.com/favicon-512x512.png",

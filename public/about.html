@@ -62,10 +62,40 @@
     },
     {
       "@type": "Organization",
+      "@id": "https://israel-hotel.com/#organization",
       "name": "IsraelStay",
+      "alternateName": "Israel Hotel Guide",
       "url": "https://israel-hotel.com/",
       "email": "service@automationbymeir.com",
-      "logo": "https://israel-hotel.com/favicon-512x512.png"
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "ABM - Automation by Meir",
+        "url": "https://www.automationbymeir.com/"
+      },
+      "sameAs": [
+        "https://github.com/automationbymeir/Israel-hotel",
+        "https://www.automationbymeir.com/showcase-israelstay.html",
+        "https://www.automationbymeir.com/he/showcase-israelstay.html",
+        "https://www.automationbymeir.com/"
+      ],
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "name": "How Vertical AI Travel Engines Are Disrupting Generic Hotel Aggregators: Inside IsraelStay's GEO & Live-Rate Stack",
+          "url": "https://www.trendingtechdaily.com/ai/vertical-ai-travel-discovery-israelstay-geo-architecture"
+        },
+        {
+          "@type": "NewsArticle",
+          "name": "עידן ה-AI הוורטיקלי בתיירות: כך IsraelStay משלבת מחירים חיים, מפות גוגל ו-GEO מול אגרגטורי המלונות",
+          "url": "https://www.trendingtechdaily.com/he/ai/vertical-ai-travel-discovery-israelstay-geo-architecture"
+        }
+      ],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://israel-hotel.com/favicon-512x512.png",
+        "width": 512,
+        "height": 512
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,10 +165,14 @@
         <a href="/blog.html" class="mobile-nav-pill">Blog &amp; Guides</a>
       </nav>
     </header>
-    <div class="page-container">
-        <h1>About IsraelStay</h1>
-        <p>IsraelStay was born out of a passion for the diverse, beautiful, and historical landscapes of Israel. From the ancient stones of Jerusalem to the modern skyline of Tel Aviv and the tranquil resorts of Eilat, we believe that finding the perfect accommodation is the key to an unforgettable journey.</p>
-        <p>Our goal is to provide a transparent, easy-to-use platform that aggregates the best hotel deals across the web, ensuring you get premium experiences at the best possible prices. We curate authentic travel guides and partner with global travel networks to bring the magic of Israel directly to your screen.</p>
+    <div class="page-container" style="text-align:left; max-width:860px;">
+        <h1 style="text-align:center;">About IsraelStay</h1>
+        <p>IsraelStay is an independent bilingual (English and Hebrew) hotel intelligence and neighborhood-matching platform built exclusively for travel across Israel. Instead of burying travelers under generic global filters and paid placements, we verify the local facts that actually shape a stay: real beachfront road crossings, nightly garage fees, kosher and Shabbat elevator logistics, and honest trade-offs for every property.</p>
+        <p>Our live catalog combines <strong>365+ active Israeli properties</strong> across 9 regions (Tel Aviv &amp; Jaffa, Jerusalem, Eilat, the Dead Sea, the Galilee, Sea of Galilee, Haifa &amp; Carmel, Negev &amp; Ramon Crater, and Herzliya) powered by live LiteAPI v3.0 availability and 34 deeply vetted flagship hotels, alongside interactive Google Maps exploration, an <a href="/trip-match.html" style="color:var(--blue);font-weight:600;">AI Trip &amp; Neighborhood Matcher</a>, head-to-head comparisons, and the original <a href="/israel-hotel-prices-index.html" style="color:var(--blue);font-weight:600;">Israel Hotel Prices Index 2026</a>.</p>
+        <h2 style="margin:2rem 0 0.8rem; font-size:1.35rem; color:#0E1F3A;">How We Operate &amp; Monetize Transparently</h2>
+        <p>IsraelStay does not add booking fees or markups. When you choose dates, we sync them directly across Booking.com, Expedia, and Klook so you can compare final availability and cancelation terms directly with the booking provider. If you complete a booking via one of our partner links, we may earn a referral commission at zero extra cost to you.</p>
+        <h2 style="margin:2rem 0 0.8rem; font-size:1.35rem; color:#0E1F3A;">Engineering, Press &amp; Open Data</h2>
+        <p>IsraelStay is engineered and maintained by <a href="https://www.automationbymeir.com/showcase-israelstay.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;">ABM (Automation by Meir)</a>, led by Principal AI &amp; Automation Architect Meir Horwitz. Our architecture and 2026 market dataset have been featured on <a href="https://www.trendingtechdaily.com/ai/vertical-ai-travel-discovery-israelstay-geo-architecture" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;">TrendingTechDaily</a>, and our machine-readable guides are openly accessible via <a href="/llms.txt" style="color:var(--blue);font-weight:600;">/llms.txt</a> and <a href="/rss.xml" style="color:var(--blue);font-weight:600;">/rss.xml</a>. For press inquiries, data citations, or hotel corrections, contact <a href="mailto:service@automationbymeir.com" style="color:var(--blue);font-weight:600;">service@automationbymeir.com</a>.</p>
     </div>
 <footer>
         <div class="footer-content">
